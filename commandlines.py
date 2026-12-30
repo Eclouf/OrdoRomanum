@@ -499,6 +499,8 @@ def _render_sanctoral(model: ModelManager, fest: dict[str, Any]) -> str:
 
     parts: list[str] = []
     parts.append(f"{_h('Titre')}: {fest.get('title','')}")
+    if fest.get('transferred_from'):
+        parts.append(f"{_lbl('Fête transférée du')}: {fest['transferred_from']}")
     if cat_label:
         parts.append(f"{_lbl('Catégorie')}: {cat_label}")
     if col_label:

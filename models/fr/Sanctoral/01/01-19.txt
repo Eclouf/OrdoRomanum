@@ -21,7 +21,7 @@ En Afrique, les saints martyrs Paul, Gerontius, Januarius, Saturninus, Successus
 #office: 
     ##common:
     ##matins: 
-    ##laudes: Commémoration: Saints Marius, Marthe Audifax et Abachum
+    ##laudes: Commémoration: Saints Marius, Marthe Audifax et Abachum; Saint Canut, Roi et Martyr
     ##prime: 
     ##terce: 
     ##sext: 
@@ -31,7 +31,7 @@ En Afrique, les saints martyrs Paul, Gerontius, Januarius, Saturninus, Successus
 
 
 #messe: 5
-    ##commemoration: Saints Marius, Marthe Audifax et Abachum
+    ##commemoration: Saints Marius, Marthe Audifax et Abachum; Saint Canut, Roi et Martyr
     ##gloria: oui
     ##credo:
     

@@ -178,7 +178,8 @@ def code_do(identifiant: str) -> str | None:
              'mon_rogations': 'Pasc5-1', 'tue_rogations': 'Pasc5-2', 'wed_rogations': 'Pasc5-3',
              'thur_ascension': 'Pasc5-4', 'pentecost': 'Pasc7-0', 'thur_corpus_christi': 'Pent01-4',
              'vigil_pentecost': 'Pasc6-6', 'sacred_heart': 'Pent02-5', 'sun_christmas': 'Nat1-0',
-             'holy_name': 'Nat2-0', 'christ_king': 'Sancti/10-DUr'}
+             'holy_name': 'Nat2-0', 'christ_king': 'Sancti/10-DUr',
+             'sat_bmv': 'Sancti/07-16sab'}
     if identifiant in fixes:
         return fixes[identifiant]
     jour, _, reste = identifiant.partition('_')

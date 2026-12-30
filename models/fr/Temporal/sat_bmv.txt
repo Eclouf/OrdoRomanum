@@ -1,0 +1,28 @@
+#title: Bienheureuse Vierge Marie le samedi
+#degree: 4
+#category:
+#occ:
+#con:
+#rank:
+#type: Temporal
+#color: 0
+
+#office:
+    ##common: 15
+    ##matins:
+    ##laudes:
+    ##prime:
+    ##terce:
+    ##sext:
+    ##none:
+    ##vespers:
+    ##compline:
+
+
+#messe:
+    ##commemoration:
+    ##gloria:
+    ##credo:
+    ##preface:
+
+#notes:

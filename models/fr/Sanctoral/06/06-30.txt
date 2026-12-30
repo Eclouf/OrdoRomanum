@@ -23,7 +23,7 @@ Dans le Vivarais, en Gaule, saint Ostian, Prêtre et Confesseur.
 #office: 
     ##common: commun des apôtres
     ##matins: 
-    ##laudes: 
+    ##laudes: Mémoire: Saint Pierre (même conclusion)
     ##prime: 
     ##terce: 
     ##sext: 

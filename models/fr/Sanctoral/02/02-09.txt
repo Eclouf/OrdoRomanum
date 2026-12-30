@@ -23,7 +23,7 @@ Au monastère de Fontenelle (aujourd’hui Saint-Wandrille), en France, saint An
 #office: 
     ##common: 7
     ##matins: 
-    ##laudes: 
+    ##laudes: Commémoration: Sainte Apollonie, Vierge et Martyre
     ##prime: 
     ##terce: 
     ##sext: 
@@ -33,7 +33,7 @@ Au monastère de Fontenelle (aujourd’hui Saint-Wandrille), en France, saint An
 
 
 #messe: 8
-    ##commemoration: 
+    ##commemoration: Sainte Apollonie, Vierge et Martyre
     ##gloria: oui
     ##credo:
     

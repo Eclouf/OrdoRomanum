@@ -30,7 +30,13 @@ class TemporalCtrl:
         """
         if self.dao is None:
             return None
-        fiche = self.dao.get_by_date(day)
+        return self._format_fest(self.dao.get_by_date(day))
+
+    def get_by_id(self, id_: str):
+        """Comme get_fest(), pour une fiche sans date propre."""
+        return self._format_fest(self.dao.get_by_id(id_))
+
+    def _format_fest(self, fiche):
         if fiche is None:
             return None
         # helper to safely access attributes
@@ -49,7 +55,7 @@ class TemporalCtrl:
             'little_hours': self.office_dao.get_little_hours(ga('little_hours')),
             'vespers': self.office_dao.get_vespers(ga('vespers')),
             'compline': self.office_dao.get_compline(ga('compline')),
-            'mass': ga('mass'),
+            'mass': ga('mass') or {},
             'com': ga('com', ''),
             'note': ga('note', ''),
             'degree': ga('degree'),

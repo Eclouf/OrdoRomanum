@@ -24,7 +24,7 @@ En Arabie, la commémoraison de nombreux saints martyrs, qui furent très cruell
 #office: 
     ##common: commun des apôtres
     ##matins: 
-    ##laudes: 
+    ##laudes: Mémoire: Saint Paul (même conclusion)
     ##prime: 
     ##terce: 
     ##sext: 

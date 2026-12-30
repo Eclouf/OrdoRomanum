@@ -13,8 +13,9 @@ Ni réseau ni Perl. Vérifié sous Windows avec Python 3.13 et 3.15.
 - `xfailed` : défaut connu ; la raison indique l'étape qui doit le corriger (`pytest -rx` pour la liste).
 - `XPASS(strict)` : un défaut connu est corrigé. Retirer la marque `xfail` du test.
 
-`PLANCHER`, dans `test_moteur.py`, compte les jours dont la classe concorde avec Divinum Officium.
-Relever ces nombres à chaque progrès, ne jamais les baisser.
+`test_moteur.py` compare chaque jour de huit années à Divinum Officium : office, classe, commémoraisons, vêpres.
+`ECARTS` y liste les seuls jours où le projet s'en sépare, avec le numéro des Rubriques générales qui le justifie.
+Ne rien y ajouter sans cette justification. `test_rubriques.py` vérifie les règles seules, fêtes propres comprises.
 
 ## Fichiers de référence
 
@@ -34,7 +35,7 @@ commit `12e1f4aa3d54dd2c6ba338758ef51cd54d8171c7`. Ils servent à vérifier, pas
 | 1939 | Divino Afflatu - 1939 |
 | 1954 | Divino Afflatu - 1954 |
 | 1955 | Reduced - 1955 |
-| 1960 | Rubrics 1960 - 1960 |
+| 1960 | Rubrics 1960 - 1960 (avec trois années de plus : 2000, 2011, 2023) |
 
 Divinum Officium peut se tromper : en cas d'écart, le texte des rubriques tranche.
 

@@ -24,14 +24,14 @@ A_COMPLETER = 'À compléter avec le texte du martyrologe.'
 BLANC, ROUGE, VERT, VIOLET = '0', '1', '2', '3'  # models/fr/Color
 
 # Codes d'occurrence et de concurrence, couleur. Les couleurs viennent de liturgical_color() de DO.
-# Rogations : DO donne le violet de la messe ; l'office est celui du temps pascal, la couleur reste à décider.
+# Rogations : le violet de la messe, comme DO (décision du propriétaire).
 CODES = {
     '1': ('D2', 'D2', BLANC),
     'septuagesima': ('D2', 'D2', VIOLET), 'sexagesima': ('D2', 'D2', VIOLET), 'quinquagesima': ('D2', 'D2', VIOLET),
     'ash_wednesday': ('f1', 'f1', VIOLET), 'easter_sunday': ('D1', 'D1', BLANC), 'sun_easter': ('D1', 'D1', BLANC),
     **{f'{j}_easter': ('O1', '', BLANC) for j in ('mon', 'tue', 'wed', 'thur', 'fri', 'sat')},
     **{f'sun_easter_{n}': ('D2', 'D2', BLANC) for n in range(2, 7)},
-    'mon_rogations': ('f4', 'f4', ''), 'tue_rogations': ('f4', 'f4', ''), 'wed_rogations': ('V2', '', BLANC),
+    'mon_rogations': ('f4', 'f4', VIOLET), 'tue_rogations': ('f4', 'f4', VIOLET), 'wed_rogations': ('V2', '', BLANC),
     'thur_ascension': ('F1U', 'F1', BLANC), 'thur_corpus_christi': ('F1U', 'F1', BLANC),
     'pentecost': ('D1', 'D1', ROUGE), 'fri_4tps_pentecost': ('f2', 'f2', VIOLET),
 }

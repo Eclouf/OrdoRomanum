@@ -13,6 +13,7 @@ DO = REFERENCE / 'divinum_officium'
 
 RUBRIQUES = ('1888', '1906', '1939', '1954', '1955', '1960')
 ANNEES = (2008, 2024, 2025, 2026, 2038)
+ANNEES_1960 = (2000, *ANNEES[:1], 2011, 2023, *ANNEES[1:])  # trois années de plus pour le moteur
 
 
 def _lire(chemin: Path) -> list[dict]:

@@ -5,7 +5,7 @@
 #con: f4
 #rank: 
 #type: Temporal
-#color: 
+#color: 3
 
 #office: 
     ##common: 

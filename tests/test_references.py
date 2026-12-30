@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from references import ANNEES, RUBRIQUES, classe_1960, ordo, semaines
+from references import ANNEES, ANNEES_1960, RUBRIQUES, classe_1960, ordo, semaines
 
 
 def jours(debut: int, fin: int) -> list[str]:
@@ -12,8 +12,8 @@ def jours(debut: int, fin: int) -> list[str]:
     return [(premier + timedelta(n)).isoformat() for n in range((dernier - premier).days + 1)]
 
 
-@pytest.mark.parametrize('annee', ANNEES)
-@pytest.mark.parametrize('rubrique', RUBRIQUES)
+@pytest.mark.parametrize('rubrique, annee', [
+    (r, a) for r in RUBRIQUES for a in (ANNEES_1960 if r == '1960' else ANNEES)])
 def test_ordo_complet(rubrique, annee):
     lignes = ordo(rubrique, annee)
     assert list(lignes) == jours(annee, annee)

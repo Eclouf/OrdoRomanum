@@ -61,9 +61,13 @@ def test_format_apres_la_commande(lancer):
     json.loads(lancer('temporal', '2025-04-20', '--format', 'json'))
 
 
-@a_corriger('lignes « debug » dans la sortie', json.JSONDecodeError)
 def test_ordinarium_json(lancer):
-    json.loads(lancer('--format', 'json', 'ordinarium', '2025-09-28'))
+    fete = json.loads(lancer('--format', 'json', 'ordinarium', '2025-09-28'))
+    assert '16e Dimanche' in fete['title'] and fete['vespers_of'] == 'tomorrow'  # saint Michel
+
+
+def test_ordinarium_transfert(lancer):
+    assert 'Fête transférée du: 2024-03-25' in lancer('ordinarium', '2024-04-08')
 
 
 @a_corriger('fiches diocésaines jamais trouvées')
