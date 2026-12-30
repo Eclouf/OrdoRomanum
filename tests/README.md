@@ -41,6 +41,19 @@ Divinum Officium peut se tromper : en cas d'écart, le texte des rubriques tranc
 `reference/projet/martyrologes.json` contient l'empreinte des 40 martyrologes saisis dans le projet.
 Un test échoue si l'un d'eux est modifié.
 
+## Données importées
+
+`test_import_do.py` confronte `models/do/` aux fichiers de référence. Ces deux jeux viennent de chemins différents :
+les références sont calculées par Divinum Officium, `models/do/` est lu par `models/utils/do_parser.py`.
+Pour refaire l'import et le rapport, avec une copie locale de Divinum Officium :
+
+```
+python scripts/import_divinum_officium.py <copie de Divinum Officium>
+python scripts/comparer_fiches_do.py
+```
+
+L'import remplace `models/do/`. Le rapport conserve les décisions écrites dans `doc/import/corrections.csv`.
+
 ## Mettre à jour les références
 
 Opération rare, hors du projet, avec Perl et une copie de Divinum Officium :

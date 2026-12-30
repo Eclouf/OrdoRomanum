@@ -1,0 +1,7 @@
+{
+"depot": "https://github.com/DivinumOfficium/divinum-officium",
+"commit": "12e1f4aa3d54dd2c6ba338758ef51cd54d8171c7",
+"licence": "MIT",
+"rubriques": {"1888": "Tridentine - 1888", "1906": "Tridentine - 1906", "1939": "Divino Afflatu - 1939", "1954": "Divino Afflatu - 1954", "1955": "Reduced - 1955", "1960": "Rubrics 1960 - 1960"},
+"ecartes": ["1955 : Latin/Commune/Propaganda : pas de rang", "1960 : Latin/Commune/Propaganda : pas de rang"]
+}
