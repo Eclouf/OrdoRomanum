@@ -1,0 +1,28 @@
+#title: Dimanche dans l'Octave de la Nativité
+#degree: 2
+#category:
+#occ: D2
+#con: D2
+#rank:
+#type: Temporal
+#color: 0
+
+#office:
+    ##common:
+    ##matins:
+    ##laudes:
+    ##prime:
+    ##terce:
+    ##sext:
+    ##none:
+    ##vespers:
+    ##compline:
+
+
+#messe:
+    ##commemoration:
+    ##gloria:
+    ##credo:
+    ##preface:
+
+#notes:

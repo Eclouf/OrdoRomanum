@@ -52,6 +52,9 @@ python scripts/import_divinum_officium.py <copie de Divinum Officium>
 python scripts/comparer_fiches_do.py
 ```
 
+`python scripts/appliquer_corrections_do.py` applique le tableau validé aux fiches et note chaque valeur remplacée
+dans `doc/import/journal.csv`. Relancer ensuite `comparer_fiches_do.py`.
+
 L'import remplace `models/do/`. Le rapport conserve les décisions écrites dans `doc/import/corrections.csv`.
 
 ## Mettre à jour les références

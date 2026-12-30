@@ -1,0 +1,28 @@
+#title: Notre-Seigneur Jésus-Christ Roi
+#degree: 1
+#category:
+#occ: F1U
+#con: F1
+#rank:
+#type: Temporal
+#color: 0
+
+#office:
+    ##common:
+    ##matins:
+    ##laudes:
+    ##prime:
+    ##terce:
+    ##sext:
+    ##none:
+    ##vespers:
+    ##compline:
+
+
+#messe:
+    ##commemoration:
+    ##gloria:
+    ##credo:
+    ##preface:
+
+#notes:

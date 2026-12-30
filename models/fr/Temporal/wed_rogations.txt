@@ -1,9 +1,11 @@
-#title: 
-#degree: 
+#title: Vigile de l'Ascension
+#degree: 2
 #category: 
+#occ: V2
+#con:
 #rank: 
 #type: Temporal
-#color: 
+#color: 0
 
 #office: 
     ##common: 

@@ -1,9 +1,11 @@
-#title: 
-#degree: 
+#title: Dimanche de la Sexagésime
+#degree: 2
 #category: 
+#occ: D2
+#con: D2
 #rank: 
 #type: Temporal
-#color: 
+#color: 3
 
 #office: 
     ##common: 

@@ -1,22 +1,28 @@
-#title: Jeudi de la Pentecôte
+#title: Saint Jean de Saint-Facond, Confesseur
 #date: 
     ##day: 12
     ##month: 6
-#degree: 1
+#degree: 3
 #category: 
-#rank: 1
-#type: Temporal
+#rank: 3
+#type: Sanctoral
 #color: 
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+Saint Jean de Saint-Facond, de l’Ordre des Ermites de saint Augustin, Confesseur. Il s’en alla au Ciel la veille de ce jour.
+À Rome, sur la voie Aurélienne, l’anniversaire des saints Martyrs Basilide, Cyrin, Nabor et Nazaire, soldats. Durant la persécution de Dioclétien et Maximien, sous le préfet Aurèle, pour avoir confessé le Nom du Christ, ils furent jetés en prison, déchirés avec des scorpions et enfin décapités.
+À Nicée, en Bithynie, sainte Antonine, Martyre. Durant la même persécution, elle fut, par ordre du préfet Priscillien, meurtrie à coups de bâton, étendue sur le chevalet, écorchée aux flancs, brûlée par les flammes. Elle périt enfin par le glaive.
+À Rome, dans la basilique vaticane, le pape saint Léon III, à qui Dieu rendit miraculeusement les yeux que des impies lui avaient arrachés et la langue qu’ils lui avaient coupée.
+En Thrace, saint Olympe, Évêque, qui fut chassé de son siège par les ariens, et mourut en vrai confesseur.
+En Cilicie, saint Amphion, Évêque, qui confessa généreusement le Nom du Christ, à l’époque de Galère Maximien.
+En Égypte, saint Onuphre, Anachorète. Pendant soixante ans, il mena une sainte vie dans un vaste désert, puis il s’en alla au ciel, chargé de mérites et de vertus. L’abbé Paphnuce a consigné par écrit ses actions glorieuses.
 
 
 #office: 
     ##common: 
     ##matins: 
-    ##laudes: Commémoration: Saint Jean de Saint-Facond, Confesseur; Saints Basilide, Cyrin, Nabor et Nazaire, Martyrs
+    ##laudes: Commémoration: Saints Basilide, Cyrin, Nabor et Nazaire, Martyrs
     ##prime: 
     ##terce: 
     ##sext: 
@@ -26,7 +32,7 @@
 
 
 #messe: 
-    ##commemoration: Saint Jean de Saint-Facond, Confesseur; Saints Basilide, Cyrin, Nabor et Nazaire, Martyrs
+    ##commemoration: Saints Basilide, Cyrin, Nabor et Nazaire, Martyrs
     ##gloria: oui
     ##credo:
     

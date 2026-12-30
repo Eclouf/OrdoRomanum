@@ -1,16 +1,20 @@
-#title: Vendredi de la deuxième semaine de l'Avent
+#title: Férie
 #date: 
     ##day: 12
     ##month: 12
-#degree: 3
+#degree: 4
 #category: 
-#rank: 3
+#rank: 4
 #type: Temporal
 #color: 
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Alexandrie, les saints Martyrs Épimaque et Alexandre. Sous l’empereur Dèce, ils restèrent longtemps dans les chaînes et souffrirent diverses sortes de supplices. Demeurant fermes dans la foi, ils furent livrés aux flammes. Saint Épimaque a sa fête commune avec le martyr saint Gordien, le 6 des ides de mai (10 mai).
+À Rome, saint Synèse, Martyr, qui fut ordonné lecteur au temps du bienheureux pape Sixte II. Comme il convertissait au Christ beaucoup d’infidèles, il fut accusé devant l’empereur Aurélien. Frappé d’un coup d’épée, il reçut la couronne du martyre.
+Le même jour, les saints Hermogène, Donat et vingt-deux autres martyrs.
+À Trèves, les saints Maxence, Constance, Crescent, Justin et leurs compagnons, Martyrs. Ils souffrirent durant la persécution de Dioclétien sous le préfet Rictiovare.
+À Alexandrie, les saintes Ammonaria, Vierge, Mercurie, Denise et une autre Ammonaria. La première, pendant la persécution de Dèce, surmonta toutes sortes de tourments inouïs et termina heureusement sa vie par le glaive. Quant aux trois autres, honteux de se voir vaincu par des femmes, et craignant que, s’il exerçait sur elles les mêmes cruautés que sur Ammonaria, il ne fût contraint de céder à leur inébranlable constance, le juge les fit aussitôt décapiter.
 
 
 #office: 
@@ -27,7 +31,7 @@
 
 #messe: 
     ##commemoration: 
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:

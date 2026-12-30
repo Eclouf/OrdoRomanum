@@ -1,22 +1,30 @@
-#title: Saint Faustin et Jovite, Martyrs
+#title: Férie
 #date: 
     ##day: 15
     ##month: 2
-#degree: 0
+#degree: 4
 #category: 8
 #rank: 
-#type: Sanctoral
-#color: 1
+#type: Temporal
+#color:
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Brescia, l’anniversaire des saints frères Faustin et Jovite. Sous l’empereur Adrien, après de nombreux combats glorieusement soutenus pour la foi du Christ, ils reçurent en vainqueurs la couronne du martyre.
+À Rome, saint Craton, Martyr. Avec son épouse et toute sa famille, il fut baptisé par le bienheureux évêque Valentin. Peu de temps après, il fut martyrisé avec les siens.
+À Terni, l’anniversaire des saints Martyrs Saturnin, Castule, Magne et Lucius.
+Au même lieu, sainte Agape, Vierge et Martyre.
+À Vaison, en France, saint Quinide, Évêque, dont la mort fut précieuse aux yeux du Seigneur, comme l’attestent de nombreux miracles.
+À Capoue, saint Décorose, Évêque et Confesseur.
+Dans la province de Valérie, saint Sévère, Prêtre, lequel, au témoignage du bienheureux pape Grégoire, ramena un mort à la vie par l’effusion de ses larmes.
+À Antioche, saint Joseph, Diacre.
+Dans la cité des Arvernes (aujourd’hui Clermont-Ferrand), en Gaule, sainte Géorgie, Vierge.
 
 
 #office: 
     ##common: 
     ##matins: 
-    ##laudes: Mémoire: Saints Faustin et Jovite, Martyrs
+    ##laudes: Commémoration: Saints Faustin et Jovite, Martyrs
     ##prime: 
     ##terce: 
     ##sext: 
@@ -26,7 +34,7 @@
 
 
 #messe: 5
-    ##commemoration: 
+    ##commemoration: Saints Faustin et Jovite, Martyrs
     ##gloria: oui
     ##credo:
     

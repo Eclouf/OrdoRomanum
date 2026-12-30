@@ -42,6 +42,20 @@ class CalendarRom():
             sun_adv_3 + timedelta(days=6): 'sat_4tps_advent',
             sun_adv_4: 'sun_advent_4',
         }
+        # Féries de l'Avent jusqu'au 23 décembre ; le 24 est la vigile de Noël, au sanctoral
+        for week in range(1, 5):
+            for i, day_name in enumerate(('mon', 'tue', 'wed', 'thu', 'fri', 'sat'), 1):
+                feria = sun_adv_1 + timedelta(days=(week - 1) * 7 + i)
+                if feria < chrismas - timedelta(days=1):
+                    cycle_chrismas.setdefault(feria, f'{day_name}_advent_{week}')
+        # Dimanche dans l'octave : celui du 26 au 31 décembre, omis si Noël est un dimanche
+        sun_octave = sun_adv_4 + timedelta(days=7)
+        if sun_octave > chrismas:
+            cycle_chrismas[sun_octave] = 'sun_christmas'
+        # Saint Nom de Jésus : dimanche du 2 au 5 janvier, à défaut le 2 janvier
+        january_2 = datetime(year, 1, 2)
+        first_sunday = january_2 + timedelta(days=6 - january_2.weekday())
+        cycle_chrismas[first_sunday if first_sunday.day <= 5 else january_2] = 'holy_name'
 
         # Cycle of Epiphany
         # Sainte Famille : le dimanche qui suit le 6 janvier, puis un dimanche par semaine
@@ -103,6 +117,7 @@ class CalendarRom():
         # Cycle of Pentecost
         pentecost = easter + timedelta(days=49)
         cycle_pentecote = {
+            pentecost - timedelta(days=1): 'vigil_pentecost',
             pentecost: 'pentecost',
             pentecost + timedelta(days=1): 'mon_pentecost',  # Octave
             pentecost + timedelta(days=2): 'tue_pentecost',
@@ -111,6 +126,7 @@ class CalendarRom():
             pentecost + timedelta(days=5): 'fri_pentecost',  # 4tps
             pentecost + timedelta(days=6): 'sat_pentecost',  # 4tps
             pentecost + timedelta(days=11): 'thur_corpus_christi',  # Fête Dieu
+            pentecost + timedelta(days=19): 'sacred_heart',  # Sacré-Cœur
         }
 
         # Dimanches après la Pentecôte. Le dernier avant l'Avent est toujours le 24e.
@@ -121,6 +137,10 @@ class CalendarRom():
             id_ = f'sun_pentecost_{n}' if n <= 23 else f'sun_epi_{n + 7 - nb_sun_pent}'
             cycle_pentecote[pentecost + timedelta(days=7 * n)] = id_
         cycle_pentecote[sun_adv_1 - timedelta(days=7)] = 'sun_pentecost_24'
+
+        # Christ-Roi : dernier dimanche d'octobre
+        october_31 = datetime(year, 10, 31)
+        cycle_pentecote[october_31 - timedelta(days=(october_31.weekday() + 1) % 7)] = 'christ_king'
 
         # 4tps of september, rubriques 1960 : mercredi, vendredi et samedi après le 3e dimanche
         # de septembre, le 1er étant celui qui tombe du 1 au 7 (Rubriques générales, n. 19)

@@ -20,6 +20,7 @@ FIXES = {
     ('Pent01', 4): 'thur_corpus_christi', ('Epi1', 0): '1',
     ('Adv3', 3): 'wed_4tps_advent', ('Adv3', 5): 'fri_4tps_advent', ('Adv3', 6): 'sat_4tps_advent',
 }
+FIXES |= {('Pasc6', 6): 'vigil_pentecost', ('Pent02', 5): 'sacred_heart'}
 FIXES |= {('Pasc0', i): f'{jour}_easter' for i, jour in enumerate(OCTAVE, 1)}
 FIXES |= {('Pasc7', i): f'{jour}_pentecost' for i, jour in enumerate(OCTAVE, 1)}
 DIMANCHES = {r'Adv(\d)': 'sun_advent_', r'(?:Pent)?Epi(\d)': 'sun_epi_', r'Pasc([2-6])': 'sun_easter_',
@@ -32,10 +33,23 @@ def carte(annee: int) -> dict[str, str]:
     return {jour: str(ident) for jour, ident in CalendarRom().date_to_id_map(annee).items()}
 
 
-def attendu(semaine: str, jour: int) -> str | None:
+def attendu(date: str, semaine: str, jour: int) -> str | None:
     """Identifiant du projet pour un code DO ; None si le projet n'a pas de fiche pour ce jour."""
+    if jour == 0 and '10-25' <= date[5:] <= '10-31':
+        return 'christ_king'
+    if m := re.fullmatch(r'Nat(\d\d)', semaine):
+        n = int(m[1])
+        if jour == 0 and 26 <= n <= 31:
+            return 'sun_christmas'
+        # À défaut de dimanche du 2 au 5 janvier, le 2 janvier
+        dimanche_apres = n + (7 - jour) % 7
+        return 'holy_name' if (jour == 0 and 2 <= n <= 5) or (n == 2 and dimanche_apres > 5) else None
     if (semaine, jour) in FIXES:
         return FIXES[semaine, jour]
+    if date[5:] == '12-24' and jour:
+        return None  # vigile de Noël, au sanctoral
+    if (m := re.fullmatch(r'Adv(\d)', semaine)) and jour:
+        return f'{JOURS[jour]}_advent_{m[1]}'
     if m := re.fullmatch(r'Quad(\d)', semaine):
         return f'{JOURS[jour]}_lent_{m[1]}'
     if jour == 0:
@@ -55,8 +69,8 @@ def test_periode(periode):
         if re.match(periode, semaine):
             evalues += 1
             obtenu = carte(int(date[:4])).get(date)
-            if obtenu not in SEPTEMBRE and obtenu != attendu(semaine, jour):
-                ecarts.append(f'{date} : attendu {attendu(semaine, jour)}, obtenu {obtenu}')
+            if obtenu not in SEPTEMBRE and obtenu != attendu(date, semaine, jour):
+                ecarts.append(f'{date} : attendu {attendu(date, semaine, jour)}, obtenu {obtenu}')
     assert evalues and not ecarts
 
 

@@ -1,0 +1,28 @@
+#title: Jeudi de la deuxième semaine de l'Avent
+#degree: 3
+#category:
+#occ: f3A
+#con: f3
+#rank:
+#type: Temporal
+#color: 3
+
+#office:
+    ##common:
+    ##matins:
+    ##laudes:
+    ##prime:
+    ##terce:
+    ##sext:
+    ##none:
+    ##vespers:
+    ##compline:
+
+
+#messe:
+    ##commemoration:
+    ##gloria:
+    ##credo:
+    ##preface:
+
+#notes:

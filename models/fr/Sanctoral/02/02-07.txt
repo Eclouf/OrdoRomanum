@@ -10,7 +10,14 @@
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+Saint Romuald, Abbé, père des moines Camaldules. Son anniversaire est mentionné le 13 des calendes de juillet (19 juin), mais sa fête principale a lieu en ce jour, en raison de la translation de son corps.
+À Augusta (aujourd’hui Londres), en Grande-Bretagne, l’anniversaire du bienheureux Augule, Évêque, qui termina le cours de sa vie par le martyre et mérita de recevoir les récompenses éternelles.
+En Phrygie, saint Adauque, Martyr. D’une illustre famille d’Italie, et promu par les empereurs à presque toutes les hautes dignités, il remplissait encore la fonction de questeur quand, pour la défense de la foi, il mérita la couronne du martyre.
+Au même lieu, de nombreux saints martyrs, citoyens d’une ville dont le même Adauque était gouverneur. Chrétiens, ils persévérèrent tous avec fermeté dans la confession de leur foi et furent consumés dans les flammes par ordre de l’empereur Galère Maximien.
+À Héraclée, dans le Pont, saint Théodore, chef d’armée. Sous l’empereur Licinius, après de nombreux tourments, il eut la tête tranchée et entra victorieux dans le ciel.
+En Égypte, saint Moïse, Évêque vénérable. Il passa les premières années de sa vie dans la solitude. Puis devenu évêque sur la demande de Mauvie, reine des Sarrasins, il convertit à la foi une grande partie de cette nation très féroce et, glorieux par ses mérites, s’endormit paisiblement.
+À Lucques, en Toscane, la mise au tombeau de saint Richard, Roi des Angles, père de saint Wilibal, Évêque d’Eichstätt et de la vierge sainte Walburge.
+À Bologne, sainte Julienne, Veuve.
 
 
 #office: 

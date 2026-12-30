@@ -1,8 +1,8 @@
-#title: Samedi de la 1e semaine de Carême
-#degree: 3
+#title: Samedi des Quatre-Temps de Carême
+#degree: 2
 #category:
-#occ: f3
-#con: f3
+#occ: f2
+#con: f2
 #rank:
 #type: Temporal
 #color: 3

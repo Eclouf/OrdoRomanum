@@ -90,8 +90,20 @@ class Ordination:
             try:
                 return self.occurence_ctrl.search(current, other)
             except Exception:
-                # En cas d'erreur, conserver le courant
+                # La matrice ne connaît pas ces codes : conserver le courant,
+                # sauf si la fête du sanctoral est d'une classe plus élevée
+                if other is day_sanct and current is day_temp and sanctoral_wins(current, other):
+                    return other
                 return current
+
+        def sanctoral_wins(temporal: dict, sanctoral: dict) -> bool:
+            t, s = temporal.get('degree'), sanctoral.get('degree')
+            if t is None or s is None:
+                return False
+            if (day.month, day.day) == (11, 2) and day.weekday() == 6:
+                return False  # la Commémoraison des défunts cède au dimanche
+            # À égalité, la fête l'emporte sur les féries de l'Avent et des Quatre-Temps, non sur les autres jours
+            return s < t or (s == t and temporal['occ'] in ('f3A', 'f2'))
         
         # Commencer avec un dictionnaire vide
         fest = None

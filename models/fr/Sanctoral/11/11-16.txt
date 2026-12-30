@@ -1,22 +1,29 @@
-#title: Vingt-troisième Dimanche après la Pentecôte
+#title: Sainte Gertrude, Vierge
 #date: 
     ##day: 16
     ##month: 11
-#degree: 2
+#degree: 3
 #category: 
-#rank: 2
-#type: Temporal
+#rank: 3
+#type: Sanctoral
 #color: 
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+Sainte Gertrude, Vierge, dont l’anniversaire est mentionné le jour suivant.
+À Édimbourg, en Écosse, l’anniversaire de sainte Marguerite, Veuve, Reine d’Écosse, célèbre par sa charité envers les pauvres et sa pauvreté volontaire. Sa fête est célébrée le 4 des ides de juin (10 juin).
+En Afrique, les saints Martyrs Rufin, Marc, Valère et leurs compagnons.
+Le même jour, les saints Martyrs Elpide, Marcel, Eustoche et leurs compagnons. Elpide, qui était de l’ordre sénatorial, après avoir généreusement confessé la foi Chrétienne à la face de Julien l’Apostat, fut attaché avec ses compagnons à des chevaux indomptés, puis traîné brutalement, enfin jeté dans le feu où il acheva son glorieux martyre.
+À Lyon, en Gaule, l’anniversaire de saint Eucher, Évêque et Confesseur, homme d’une foi et d’une science admirables. De haute noblesse sénatoriale, il embrassa la vie religieuse, demeura, de son propre choix, longtemps caché dans une profonde caverne, où il servit le Christ dans la prière et le jeûne. Un ange l’ayant fait découvrir, on l’éleva solennellement sur le siège épiscopal de l’Église de Lyon.
+À Padoue, saint Fidence, Évêque.
+À Cantorbéry, en Angleterre, saint Edmond, Évêque et Confesseur. Exilé pour avoir défendu les droits de son Église, il mourut très saintement près de Provins, ville des Sénonais. Il a été canonisé par le pape Innocent IV.
+Le même jour, la mise au tombeau de saint Othmar, Abbé.
 
 
 #office: 
     ##common: 
     ##matins: 
-    ##laudes: Commémoration: Sainte Gertrude, Vierge
+    ##laudes:
     ##prime: 
     ##terce: 
     ##sext: 
@@ -26,7 +33,7 @@
 
 
 #messe: 
-    ##commemoration: Sainte Gertrude, Vierge
+    ##commemoration:
     ##gloria: oui
     ##credo:
     

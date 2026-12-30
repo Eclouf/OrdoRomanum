@@ -1,12 +1,12 @@
-#title: Sainte Prisque, Vierge et Martyre
+#title: Férie
 #date: 
     ##day: 18
     ##month: 1
-#degree: 0
+#degree: 4
 #category: 
-#rank: 20
-#type: Sanctoral
-#color: 1
+#rank: 4
+#type: Temporal
+#color:
 
 
 #martirologe:
@@ -19,7 +19,7 @@ En Bretagne, saint Deicola, abbé de Luxeuil, (en l'an 625), disciple du bienheu
 
 
 #office: 
-    ##common: 11
+    ##common:
     ##matins: Répons « ap. le 13 janv. ».
     ##laudes: Commémoration: Sainte Prisque, Vierge et Martyre
     ##prime: 

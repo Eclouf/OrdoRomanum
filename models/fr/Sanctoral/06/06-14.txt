@@ -1,22 +1,29 @@
-#title: Samedi des Quatre-Temps de Pentecôte
+#title: Saint Basile le Grand, Évêque, Confesseur et Docteur de l'Église
 #date: 
     ##day: 14
     ##month: 6
-#degree: 1
+#degree: 3
 #category: 
-#rank: 1
-#type: Temporal
+#rank: 3
+#type: Sanctoral
 #color: 
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+Saint Basile, surnommé le Grand, Confesseur et Docteur de l’Église. Il s’endormit dans le Seigneur le jour des calendes de janvier (1er janvier), mais il est principalement honoré en ce jour, où il fut ordonné évêque de Césarée de Cappadoce.
+À Samarie en Palestine, le prophète saint Elisée. Saint Jérôme rapporte que son sépulcre, où repose aussi le prophète Abdias, fait frémir les démons.
+À Syracuse, en Sicile, saint Marcien, Évêque, qui fut ordonné par le bienheureux Apôtre Pierre et qui, après avoir prêché l’Évangile, fut massacré par les Juifs.
+À Cordoue, en Espagne, les saints Martyrs Anastase, Prêtre, Félix, Moine, et Digne, Vierge.
+À Soissons, en Gaule, les saints Martyrs Valère et Rufin. Après de nombreux tourments, ils furent, durant la persécution de Dioclétien, décapités par ordre du préfet Rictiovare.
+À Constantinople, saint Méthode, Évêque.
+À Vienne, en Gaule, saint Éthère, Évêque.
+À Rodez, en Gaule, saint Quintien, Évêque.
 
 
 #office: 
     ##common: 
     ##matins: 
-    ##laudes: Commémoration: Saint Basile le Grand, Évêque, Confesseur et Docteur de l'Église
+    ##laudes:
     ##prime: 
     ##terce: 
     ##sext: 
@@ -26,7 +33,7 @@
 
 
 #messe: 
-    ##commemoration: Saint Basile le Grand, Évêque, Confesseur et Docteur de l'Église
+    ##commemoration:
     ##gloria: oui
     ##credo:
     

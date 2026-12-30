@@ -12,6 +12,7 @@ from models.utils.do_parser import DepotDO, ErreurDO, appliquer_conditions, cond
 from references import ANNEES, RACINE, RUBRIQUES, classe_1960, ordo
 
 sys.path.insert(0, str(RACINE / 'scripts'))
+import appliquer_corrections_do as application  # noqa: E402
 import comparer_fiches_do as rapport  # noqa: E402
 
 V1888, V1960 = 'Tridentine - 1888', 'Rubrics 1960 - 1960'
@@ -217,4 +218,65 @@ def test_codes_du_temporal():
     fiches = [p.stem for p in (RACINE / 'models' / 'fr' / 'Temporal').glob('*.txt')]
     sans_code = {f for f in fiches if rapport.code_do(f) is None}
     assert sans_code == {f'sun_pentecost_{n}' for n in range(25, 29)}
-    assert not [f for f in fiches if f not in sans_code and rapport.code_do(f) not in table('1960', 'temporal')]
+    codes = {*table('1960', 'temporal'), *table('1960', 'mobiles')}  # Christ-Roi : fête mobile du sanctoral dans DO
+    assert not [f for f in fiches if f not in sans_code and rapport.code_do(f) not in codes]
+
+
+# --- Application des corrections --------------------------------------------------------------
+
+@pytest.fixture
+def a_corriger(projet, monkeypatch):
+    monkeypatch.setattr(application, 'FICHES', projet / 'fr')
+    monkeypatch.setattr(application, 'SORTIE', projet / 'sortie')
+    for chemin in (projet / 'fr' / 'Sanctoral').rglob('*.txt'):
+        texte = chemin.read_text(encoding='utf-8').replace('À compléter', application.A_COMPLETER)
+        texte = texte.replace('#martirologe', '#rank:\n#type: Temporal\n#color:\n#martirologe')
+        texte = texte.replace('#notes', '#messe:\n    ##commemoration:\n    ##gloria: oui\n#notes')
+        chemin.write_bytes(texte.replace('\n', '\r\n').encode('utf-8'))
+    septuagesime = projet / 'fr' / 'Temporal' / 'septuagesima.txt'
+    septuagesime.write_bytes(b'#title: \r\n#degree: \r\n#rank: \r\n#type: Temporal\r\n#color: \r\n#notes:\r\n')
+    rapport.main()
+    return projet
+
+
+def contenu(projet) -> dict:
+    return {p.name: p.read_bytes() for p in (projet / 'fr').rglob('*.txt')}
+
+
+def test_corrections_appliquees(a_corriger):
+    decider(a_corriger, {'03-19': 'non', '08-22': 'Cœur Immaculé de Marie'})
+    avant = contenu(a_corriger)
+    application.main()
+    apres = contenu(a_corriger)
+
+    fiche = rapport.Fiche(a_corriger / 'fr' / 'Sanctoral' / '03' / '03-07.txt')
+    assert (fiche.titre, fiche.classe, fiche.memoires) == ("Saint Thomas d'Aquin, Confesseur et Docteur de l'Église", '3', [])
+    assert table('1960', 'martyrologe')['03-07']['texte'][0] in apres['03-07.txt'].decode('utf-8')
+    assert 'Mercredi de la deuxième semaine' in apres['03-19.txt'].decode('utf-8')  # refusée
+    assert apres['08-22.txt'].decode('utf-8').startswith('#title: Cœur Immaculé de Marie\r\n')
+    assert '#degree: 2\r\n#occ: D2\r\n#con: D2\r\n#rank:' in apres['septuagesima.txt'].decode('utf-8')
+    assert apres['ash_friday.txt'] == avant['ash_friday.txt']
+    assert {'sacred_heart.txt', 'christ_king.txt', 'mon_advent_1.txt'} <= set(apres) - set(avant)
+
+    with pytest.raises(SystemExit):  # le tableau décrit un état dépassé : il faut refaire le rapport
+        application.main()
+    assert contenu(a_corriger) == apres
+
+
+def test_fiche_changee_depuis_le_rapport(a_corriger):
+    fiche = a_corriger / 'fr' / 'Sanctoral' / '03' / '03-07.txt'
+    fiche.write_bytes(fiche.read_bytes().replace(b'#degree: 3', b'#degree: 2'))
+    avant = contenu(a_corriger)
+    with pytest.raises(SystemExit):
+        application.main()
+    assert contenu(a_corriger) == avant and not (a_corriger / 'sortie' / 'journal.csv').exists()
+
+
+def test_aucune_correction_en_attente():
+    """Les vraies fiches concordent avec DO, titre et classe."""
+    sanctoral, temporal = table('1960', 'sanctoral'), table('1960', 'temporal') | table('1960', 'mobiles')
+    ecarts = [p.stem for p in (rapport.FICHES / 'Sanctoral').glob('*/*.txt') if p.parent.name == p.stem[:2]
+              and rapport.corriger_sanctoral(rapport.Fiche(p), sanctoral.get(p.stem, []))]
+    ecarts += [p.stem for p in (rapport.FICHES / 'Temporal').glob('*.txt')
+               if rapport.examiner_temporal(rapport.Fiche(p), temporal, {})]
+    assert not ecarts

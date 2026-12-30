@@ -132,7 +132,7 @@ def corriger_sanctoral(fiche: Fiche, entrees: list[dict]) -> dict | None:
 
 def commemoraisons_absentes(fiche: Fiche, entrees: list[dict]) -> str | None:
     """Saints que DO commémore ce jour-là et que la fiche ne nomme pas."""
-    nommes = [fiche.titre, *fiche.memoires]
+    nommes = [n for n in (fiche.titre, *fiche.memoires) if n != 'Férie']
     saints = [e['titre'] or e['titre_latin'] for e in entrees if 'Feria' not in e['rang']]
     absents = [s for s in saints if not any(meme_office(s, n) for n in nommes)]
     # Autant de saints des deux côtés : c'est le nom qui diffère, pas un oubli
@@ -176,7 +176,9 @@ def code_do(identifiant: str) -> str | None:
              'ash_wednesday': 'Quadp3-3', 'ash_thursday': 'Quadp3-4', 'ash_friday': 'Quadp3-5',
              'ash_saturday': 'Quadp3-6', 'easter_sunday': 'Pasc0-0', 'sun_easter': 'Pasc1-0',
              'mon_rogations': 'Pasc5-1', 'tue_rogations': 'Pasc5-2', 'wed_rogations': 'Pasc5-3',
-             'thur_ascension': 'Pasc5-4', 'pentecost': 'Pasc7-0', 'thur_corpus_christi': 'Pent01-4'}
+             'thur_ascension': 'Pasc5-4', 'pentecost': 'Pasc7-0', 'thur_corpus_christi': 'Pent01-4',
+             'vigil_pentecost': 'Pasc6-6', 'sacred_heart': 'Pent02-5', 'sun_christmas': 'Nat1-0',
+             'holy_name': 'Nat2-0', 'christ_king': 'Sancti/10-DUr'}
     if identifiant in fixes:
         return fixes[identifiant]
     jour, _, reste = identifiant.partition('_')
@@ -194,6 +196,8 @@ def examiner_temporal(fiche: Fiche, temporal: dict, titres_2025: dict[str, Fiche
     if code is None:
         return None
     do = temporal[code]
+    if re.fullmatch(r'Adv4-[1-5]', code):  # du 19 au 23 décembre : 2e classe, DO l'applique selon la date
+        do = do | {'classe': 2}
     if fiche.titre and fiche.classe == str(do['classe']):
         return None
     constat = 'classe' if fiche.titre else 'fiche vide'
@@ -219,7 +223,8 @@ def tableau(lignes: list[dict]) -> list[str]:
 
 
 def main() -> None:
-    sanctoral_do, temporal_do = donnees('sanctoral'), donnees('temporal')
+    # Le Christ-Roi est au sanctoral dans DO, sans date fixe
+    sanctoral_do, temporal_do = donnees('sanctoral'), donnees('temporal') | donnees('mobiles')
     martyrologe_do = donnees('martyrologe')
     toutes = [Fiche(p) for p in sorted((FICHES / 'Sanctoral').glob('*/*.txt'))]
     sanctoral = [f for f in toutes if f.chemin.parent.name == f.chemin.stem[:2]]
@@ -252,7 +257,7 @@ def main() -> None:
     a_remplir = [f.chemin.stem for f in sanctoral if 'compléter' in valeur(f.champs.get('martirologe')).lower()]
     sans_texte = [j for j in a_remplir if not martyrologe_do[j]['texte']]
     incomplets = {j: m['manquants'] for j, m in martyrologe_do.items() if m['manquants']}
-    sans_fiche = {c: d for c, d in temporal_do.items() if d['classe'] <= 3 and not re.match(r'Nat\d\d', c)
+    sans_fiche = {c: d for c, d in temporal_do.items() if d['classe'] <= 3 and not re.match(r'Nat\d\d|Adv4-6|Sancti/(?!10-DU)', c)
                   and c not in {code_do(f.chemin.stem) for f in temporal}}
     codes = Counter(f.occ or '(vide)' for f in temporal)
     compte = Counter((c['fichier'].split('/')[0], c['constat']) for c in corrections)
@@ -295,13 +300,14 @@ def main() -> None:
           '- Fiches du temporal sans emploi : ' +
           ', '.join(f.nom for f in temporal if code_do(f.chemin.stem) is None) + '.',
           '- Fiches diocésaines et nationales : non comparées, Divinum Officium ne les contient pas.',
-          '', f'### Jours du temporal sans fiche ({len(sans_fiche)})', '',
-          'Offices de 1re, 2e ou 3e classe dont le projet n\'a pas de fiche. Votre titre de 2025 figure parfois dans le '
-          'sanctoral : il faut créer ces fiches avant de le remplacer par « Férie ».', '',
-          '| Code DO | Titre DO | Classe |', '|---|---|---|',
-          *(f"| {c} | {d['titre'] or d['titre_latin']} | {d['classe']} |" for c, d in sans_fiche.items()),
-          '', 'Du 17 au 23 décembre, les féries de l\'Avent sont de 2e classe : cela dépend de la date, pas de la fiche.',
-          '', f'### Fiches mal rangées ({len(mal_rangees)})', '',
+          '- Du 17 au 23 décembre, les féries de l\'Avent sont de 2e classe : cela dépend de la date, pas de la fiche.']
+    if sans_fiche:
+        r += ['', f'### Jours du temporal sans fiche ({len(sans_fiche)})', '',
+              'Offices de 1re, 2e ou 3e classe dont le projet n\'a pas de fiche. Votre titre de 2025 figure parfois dans '
+              'le sanctoral : il faut créer ces fiches avant de le remplacer par « Férie ».', '',
+              '| Code DO | Titre DO | Classe |', '|---|---|---|',
+              *(f"| {c} | {d['titre'] or d['titre_latin']} | {d['classe']} |" for c, d in sans_fiche.items())]
+    r += ['', f'### Fiches mal rangées ({len(mal_rangees)})', '',
           'Elles portent une date de janvier dans le dossier d\'un autre mois et ne sont jamais lues.', '',
           '| Fiche | Titre | Face à la fiche de janvier |', '|---|---|---|']
     for f in mal_rangees:

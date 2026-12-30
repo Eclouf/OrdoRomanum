@@ -1,9 +1,11 @@
-#title: 
-#degree: 
+#title: Fête du Très Saint Corps du Christ
+#degree: 1
 #category: 
+#occ: F1U
+#con: F1
 #rank: 
 #type: Temporal
-#color: 
+#color: 0
 
 #office: 
     ##common: 

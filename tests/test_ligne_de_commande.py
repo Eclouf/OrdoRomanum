@@ -68,4 +68,5 @@ def test_ordinarium_json(lancer):
 
 @a_corriger('fiches diocésaines jamais trouvées')
 def test_ordinarium_diocese(lancer):
-    assert 'Odile' in lancer('ordinarium', '2025-12-13', '--country', 'fr', '--diocese', 'strasbourg')
+    # Le titre propre au diocèse : le martyrologe du jour nomme aussi sainte Odile
+    assert "Patronne de l'Alsace" in lancer('ordinarium', '2025-12-13', '--country', 'fr', '--diocese', 'strasbourg')

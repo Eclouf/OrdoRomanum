@@ -35,6 +35,13 @@ def test_martyrologe_intact(jour):
     assert empreinte(fete(jour)['martyrology'][0]) == MARTYROLOGES[jour]
 
 
+def test_les_autres_martyrologes_viennent_de_do():
+    do = json.loads((RACINE / 'models' / 'do' / '1960' / 'martyrologe.json').read_text(encoding='utf-8'))
+    autres = [j for j in do if j not in MARTYROLOGES and j != '02-29']
+    assert len(autres) == 325
+    assert not [j for j in autres if fete(j)['martyrology'][0].splitlines() != do[j]['texte']]
+
+
 def test_fiches_diocesaines_conservees():
     assert len(list((MODELES / 'fr' / 'diocese' / 'strasbourg').rglob('*.txt'))) == 17
     assert len(list((MODELES / 'it').rglob('*.txt'))) == 6
