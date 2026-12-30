@@ -46,6 +46,11 @@ class Celebration:
     fiche: Optional[dict] = field(default=None, compare=False, repr=False)
 
     @property
+    def nom(self) -> str:
+        """« Saint Antonin, Évêque et Confesseur » -> « Saint Antonin »"""
+        return self.titre.split(',')[0].strip()
+
+    @property
     def du_seigneur(self) -> bool:
         return self.ident in DU_SEIGNEUR
 
@@ -112,10 +117,26 @@ class Vepres:
     commemoraisons: tuple = ()
 
 
+# --- Couleur ----------------------------------------------------------------------------------
+
+BLANC, ROUGE, VERT, VIOLET, NOIR, ROSE = range(6)  # models/fr/Color
+
+
+def couleur_du_temps(jour: date, septuagesime: date, paques: date, pentecote: date, avent: date) -> int:
+    """Couleur d'une férie sans fiche (RG 119, 123, 127 et 128)."""
+    if jour < date(jour.year, 1, 14) or jour > date(jour.year, 12, 24):
+        return BLANC
+    if septuagesime <= jour < paques or jour >= avent:
+        return VIOLET
+    if paques <= jour < pentecote - timedelta(1):
+        return BLANC
+    return ROUGE if pentecote - timedelta(1) <= jour < pentecote + timedelta(7) else VERT
+
+
 # --- Occurrence -------------------------------------------------------------------------------
 
 def _privilegiee(c: Celebration) -> bool:
-    """RG 108. Les féries de 4e classe ne sont jamais commémorées (RG 26)."""
+    """RG 109. Les féries de 4e classe ne sont jamais commémorées (RG 26)."""
     return (c.privilegiee or c.nature == DIMANCHE or c.classe == 1 or c.nature == OCTAVE
             or (c.nature == FERIE and c.classe <= 3))
 
@@ -149,23 +170,21 @@ def _admettre(office: Celebration, dimanche: bool, candidates: list[Commemoraiso
 
 
 def _commemorer(c: Celebration, jour: date) -> Commemoraison:
-    """Une commémoraison privilégiée se fait à laudes et à vêpres, une commémoraison ordinaire à laudes seules."""
+    """RG 108 : une commémoraison privilégiée se fait à laudes et à vêpres, une commémoraison ordinaire à laudes seules."""
     privilegiee = _privilegiee(c)
     laudes_seules = not (privilegiee or c.inseparable)
     if c.nature == FERIE:
-        # RG 27 : l'office de la férie finit après none le samedi. Quatre-Temps de septembre à laudes seules :
-        # règle de Divinum Officium (horascommon.pl), non vérifiée dans les Rubriques générales
-        laudes_seules = jour.weekday() == 5 or jour.month == 9
+        laudes_seules = jour.weekday() == 5  # RG 27 : l'office de la férie finit après none le samedi
     return Commemoraison(c, privilegiee, laudes_seules)
 
 
 def resoudre(jour: date, celebrations: list[Celebration], transferee_du: Optional[date] = None) -> Journee:
-    """Office du jour et commémoraisons (RG 92-94, 106-114). Les transferts sont déjà faits."""
+    """Office du jour et commémoraisons (RG 92-95, 106-114). Les transferts sont déjà faits."""
     office = min(celebrations, key=lambda c: c.place)
     candidates = []
     for c in celebrations:
-        # RG 95 : le même saint deux fois (calendrier propre et calendrier universel) ne se commémore pas
-        if c is not office and c.titre and c.titre != office.titre and (
+        # RG 95 et 112 d : le même saint deux fois (calendrier propre et calendrier universel) ne se commémore pas
+        if c is not office and c.titre and c.nom != office.nom and (
                 _privilegiee(c) or c.nature in (FETE, VIGILE, MEMOIRE)):
             candidates.append(_commemorer(c, jour))
         # RG 110 c : les inséparables suivent leur fête, célébrée ou commémorée

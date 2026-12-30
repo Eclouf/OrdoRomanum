@@ -102,10 +102,12 @@ class Ordination:
             if fiche:
                 celebrations.append(self._celebration(ident, fiche, nature_du_sanctoral(ident, fiche['title'])))
 
-        for fiche in (self.diocese_ctrl.calendar_diocese(country, diocese, quand),
-                      self.congregation_ctrl.calendar_congregation(congregation, quand)):
+            propres = self.diocese_ctrl.fetes(country, diocese, propre)
+            fiche = self.congregation_ctrl.calendar_congregation(congregation, quand)
             if fiche:
-                ident = f'propre/{jour:%m-%d}'
+                propres.append((congregation, fiche))
+            for calendrier, fiche in propres:
+                ident = f'{calendrier}/{propre:%m-%d}'
                 celebrations.append(self._celebration(ident, fiche, nature_du_sanctoral(ident, fiche['title']),
                                                       particuliere=True))
 
@@ -116,6 +118,7 @@ class Ordination:
         return celebrations
 
     def _annee(self, country: str, diocese: str, congregation: str, annee: int) -> R.Annee:
+        self.diocese_ctrl.verifier(country, diocese)
         lire = lru_cache(maxsize=400)(lambda jour: self._celebrations(country, diocese, congregation, jour))
         return R.Annee(annee, lire)
 
@@ -134,6 +137,7 @@ class Ordination:
             commemorations   [{'title', 'lauds_only', 'privileged'}]
             vespers_of       'today' ou 'tomorrow'
             transferred_from date ISO d'origine d'une fête transférée, ou None
+        Une férie sans fiche prend la couleur du temps. Pays ou diocèse inconnu : ValueError.
         """
         jour = self.journee(country, diocese, congregation, day)
         vepres = R.vepres(jour, self.journee(country, diocese, congregation, day + timedelta(1)))
@@ -153,6 +157,8 @@ class Ordination:
         fest['vespers_of'] = 'tomorrow' if vepres.du_lendemain else 'today'
         texte = f'Premières vêpres : {vepres.office.titre}' if vepres.du_lendemain else fest.get('vespers') or ''
         fest['vespers'] = self._joindre(texte, '; '.join(c.titre for c in vepres.commemoraisons))
+        if jour.office.titre == 'Férie':
+            fest['color'] = self._couleur_du_temps(jour.jour)
         fest['transferred_from'] = jour.transferee_du.isoformat() if jour.transferee_du else None
 
         # Le martyrologe suit la date, pas l'office
@@ -160,6 +166,11 @@ class Ordination:
         fiche = self.sanctoral_ctrl.get_fest(datetime(propre.year, propre.month, propre.day)) if propre else None
         fest['martyrology'] = (fiche or {}).get('martyrology')
         return fest
+
+    def _couleur_du_temps(self, jour: date):
+        dates = {ident: date.fromisoformat(d) for d, ident in self._identifiants(jour.year).items()}
+        return self.sanctoral_ctrl.color_dao.get_by_id(R.couleur_du_temps(
+            jour, dates['septuagesima'], dates['easter_sunday'], dates['pentecost'], dates['sun_advent_1']))
 
     @staticmethod
     def _joindre(texte: str, memoires: str) -> str | None:

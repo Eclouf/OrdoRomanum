@@ -6,7 +6,7 @@
 #category: 2
 #rank: 2
 #type: Temporal
-#color: 
+#color: 0
 
 
 #martirologe:

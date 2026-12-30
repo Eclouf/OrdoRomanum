@@ -1,6 +1,6 @@
 # -*- encoding:utf-8 -*-
 """
-    Commandes existantes. Les cas marqués xfail sont cassés aujourd'hui : étape 4.
+    Commandes existantes, en texte et en JSON.
     build-indexes n'est pas lancée : elle écrit dans models/index.
 """
 import json
@@ -17,10 +17,6 @@ def lancer(monkeypatch, capsys):
         commandlines.main()
         return capsys.readouterr().out
     return _lancer
-
-
-def a_corriger(raison: str, erreur=AssertionError):
-    return pytest.mark.xfail(reason=f'étape 4 : {raison}', raises=erreur)
 
 
 @pytest.mark.parametrize('arguments, extrait', [
@@ -41,24 +37,32 @@ def test_sanctoral_json(lancer):
     assert 'Assomption' in json.loads(lancer('--format', 'json', 'sanctoral', '2025-08-15'))['title']
 
 
-@a_corriger('liturgical_year renvoie un tuple, erreur avalée par main()')
 def test_calendar(lancer):
-    assert '2025-04-20' in lancer('calendar', '2025')
+    sortie = lancer('calendar', '2025')
+    assert '2025-04-20  I   Blanc   Dimanche de Pâques' in sortie
+    assert '2025-12-13  III Rouge   Sainte Lucie' in sortie
 
 
-@a_corriger('le sanctoral est rangé par mois, la recherche ne descend pas')
-def test_search_sanctoral(lancer):
-    assert 'sanctoral' in {r['type'] for r in json.loads(lancer('--format', 'json', 'search', 'saint'))}
+def test_calendar_json(lancer):
+    jours = json.loads(lancer('calendar', '2024', '--diocese', 'strasbourg', '--format', 'json'))['days']
+    assert len(jours) == 366 and all(j['title'] and j['degree'] and j['color'] for j in jours)
+    assert jours[-19]['title'].startswith('Sainte Odile')
 
 
-@a_corriger('même cause que search')
-def test_stats_sanctoral(lancer):
-    assert json.loads(lancer('--format', 'json', 'stats'))['directories']['Sanctoral']['file_count'] >= 365
+def test_search(lancer):
+    trouves = json.loads(lancer('--format', 'json', 'search', 'odile'))
+    assert [r['type'] for r in trouves] == ['diocese', 'sanctoral']
+    assert trouves[1]['file'] == 'Sanctoral/12/12-13.txt'
 
 
-@a_corriger("l'aide place --format après la commande", SystemExit)
-def test_format_apres_la_commande(lancer):
-    json.loads(lancer('temporal', '2025-04-20', '--format', 'json'))
+def test_stats(lancer):
+    dossiers = json.loads(lancer('--format', 'json', 'stats'))['directories']
+    assert dossiers['Sanctoral']['file_count'] >= 365 and dossiers['Diocèses']['file_count'] >= 23
+
+
+def test_format_avant_ou_apres_la_commande(lancer):
+    avant, apres = lancer('--format', 'json', 'temporal', '2025-04-20'), lancer('temporal', '2025-04-20', '--format', 'json')
+    assert json.loads(avant) == json.loads(apres)
 
 
 def test_ordinarium_json(lancer):
@@ -70,7 +74,27 @@ def test_ordinarium_transfert(lancer):
     assert 'Fête transférée du: 2024-03-25' in lancer('ordinarium', '2024-04-08')
 
 
-@a_corriger('fiches diocésaines jamais trouvées')
 def test_ordinarium_diocese(lancer):
     # Le titre propre au diocèse : le martyrologe du jour nomme aussi sainte Odile
     assert "Patronne de l'Alsace" in lancer('ordinarium', '2025-12-13', '--country', 'fr', '--diocese', 'strasbourg')
+
+
+def test_dioceses(lancer):
+    assert lancer('dioceses').split() == ['fr:', 'strasbourg', 'it:', 'florence']
+
+
+@pytest.mark.parametrize('commande', [('ordinarium', '2025-01-01'), ('calendar', '2025')])
+def test_diocese_inconnu(lancer, commande):
+    with pytest.raises(SystemExit, match='Calendrier inconnu : FR / paris. Disponibles : fr : strasbourg'):
+        lancer(*commande, '--diocese', 'paris')
+
+
+def test_menu_interactif(monkeypatch, capsys):
+    """Un diocèse inconnu ne ferme pas le menu."""
+    reponses = iter(['9', '2025-12-13', '', 'paris', '', '', '', '10', '', '0'])
+    monkeypatch.setattr('builtins.input', lambda *_: next(reponses))
+    monkeypatch.setattr('sys.argv', ['commandlines.py'])
+    commandlines.main()
+    sortie = capsys.readouterr().out
+    assert 'Calendrier inconnu : FR / paris' in sortie and 'it: florence' in sortie
+    assert 'Erreur dans le mode interactif' not in sortie

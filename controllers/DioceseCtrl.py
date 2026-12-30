@@ -1,7 +1,7 @@
 # -*- encoding:utf-8 -*-
 from datetime import datetime
-from models.ModelManager import ModelManager
-from .BaseFestivalCtrl import BaseFestivalCtrl
+
+from .SanctoralCtrl import SanctoralCtrl
 
 
 """
@@ -10,95 +10,33 @@ from .BaseFestivalCtrl import BaseFestivalCtrl
 """
 
 
-class DioceseCtrl(BaseFestivalCtrl):
-    def __init__(self, model: ModelManager):
+class DioceseCtrl(SanctoralCtrl):
+    """Mêmes fiches et même mise en forme que le sanctoral, prises dans le calendrier d'un pays et d'un diocèse."""
+
+    def __init__(self, model):
         super().__init__(model)
         self.dao = model.get_diocese_dao()
 
-    def get_diocese_fest(self, country: str, diocese: str, date_obj):
+    def liste(self) -> dict:
+        """{'fr': ['strasbourg'], ...}"""
+        return self.dao.liste()
+
+    def verifier(self, country: str, diocese: str) -> None:
+        """Refuse un pays ou un diocèse inconnu, plutôt que de rendre en silence le calendrier universel."""
+        if diocese and not country:
+            raise ValueError('Un diocèse se demande avec son pays.')
+        if country and not self.dao.dossier(country, diocese):
+            connus = '; '.join(f"{pays} : {', '.join(noms) or 'aucun diocèse'}" for pays, noms in self.liste().items())
+            raise ValueError(f"Calendrier inconnu : {' / '.join(filter(None, (country, diocese)))}. Disponibles : {connus}")
+
+    def fetes(self, country: str, diocese: str, day: datetime) -> list:
         """
-        Récupère la fête d'un diocèse spécifique ou du pays si non trouvé
-        
-        Args:
-            country: Code pays (ex: 'fr', 'it')
-            diocese: Code diocèse (ex: 'paris', 'lyon')
-            date_obj: Objet date ou datetime
-            
-        Returns:
-            Dict avec les informations de la fête ou None si non trouvée
+        Fêtes propres inscrites à une date, celle du pays avant celle du diocèse (Rubriques générales de 1960, n. 52
+        et 91) : [(identifiant du calendrier, fête)]
         """
-        month = date_obj.month
-        day = date_obj.day
-        
-        # 1. Essayer d'abord le diocèse spécifique
-        if diocese:
-            fest = self.dao.get_by_id(f"{country}/{diocese}", month, day)
-            if fest:
-                return self._format_fest(fest)
-        
-        # 2. Sinon, essayer le pays
-        if country:
-            fest = self.dao.get_by_id(country, month, day)
-            if fest:
-                return self._format_fest(fest)
-        
-        # 3. Si rien trouvé, retourner None
-        return None
-    
-    def calendar_diocese(self, country: str, diocese: str, day: datetime):
-        """
-        Récupère la fête d'un diocèse pour un jour donné
-        
-        Args:
-            country: Code pays (ex: 'fr', 'it')
-            diocese: Code diocèse (ex: 'paris', 'lyon')
-            day: Date pour laquelle récupérer la fête
-            
-        Returns:
-            Dict avec les informations de la fête ou None si non trouvée
-        """
-        return self.get_diocese_fest(country, diocese, day)
-    
-    def _format_fest(self, fest):
-        """Format a festival for output"""
-        if not fest:
-            return None
-            
-        try:
-            # Get raw office ID before resolution
-            raw_office_id = getattr(fest, 'office', None)
-            raw_mass = getattr(fest, 'mass', None)
-            
-            # Initialize basic data
-            fest_data = {
-                'title': getattr(fest, 'title', ''),
-                'category': self._get_category(fest),
-                'color': self._get_color(fest),
-                'office': self._get_office(fest),
-                'degree': getattr(fest, 'degree', None),
-                'rank': getattr(fest, 'rank', None),
-                'occ': getattr(fest, 'occ', None),
-                'con': getattr(fest, 'con', None),
-                'martyrology': getattr(fest, 'martyrology', []),
-                'mass': raw_mass
-            }
-            
-            # Add office fields
-            office_fields = [
-                'matins', 'lauds', 'prime', 'little_hours', 
-                'vespers', 'compline'
-            ]
-            
-            for field in office_fields:
-                fest_data[field] = self._get_office_field(fest, field)
-            
-            # Format mass data using the base class method
-            self._format_mass(fest_data, fest, raw_office_id, raw_mass)
-            
-            return fest_data
-            
-        except Exception as e:
-            print(f"Error formatting festival: {e}")
-            return None
-    
-    # Les méthodes _get_category, _get_color et _get_office sont maintenant dans la classe de base
+        fetes = []
+        for calendrier in [''] + ([diocese] if diocese else []):
+            fiche = self.dao.get_by_id(country, calendrier, day.month, day.day)
+            if fiche:
+                fetes.append((f'{country}/{calendrier}'.strip('/').lower(), self._format_fest(fiche)))
+        return fetes

@@ -5,7 +5,7 @@
 #con: f1
 #rank:
 #type: Temporal
-#color: 3
+#color: 4
 
 #office:
     ##common: Du temps de Carême.

@@ -14,6 +14,7 @@ from references import ANNEES, RACINE, RUBRIQUES, classe_1960, ordo
 sys.path.insert(0, str(RACINE / 'scripts'))
 import appliquer_corrections_do as application  # noqa: E402
 import comparer_fiches_do as rapport  # noqa: E402
+import completer_couleurs  # noqa: E402
 
 V1888, V1960 = 'Tridentine - 1888', 'Rubrics 1960 - 1960'
 
@@ -280,3 +281,8 @@ def test_aucune_correction_en_attente():
     ecarts += [p.stem for p in (rapport.FICHES / 'Temporal').glob('*.txt')
                if rapport.examiner_temporal(rapport.Fiche(p), temporal, {})]
     assert not ecarts
+
+
+def test_couleurs_des_fiches():
+    """Chaque fête et chaque jour du temporal porte la couleur que demandent les Rubriques générales, n. 119-132."""
+    assert completer_couleurs.changements() == []

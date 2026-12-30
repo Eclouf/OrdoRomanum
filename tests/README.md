@@ -38,6 +38,10 @@ commit `12e1f4aa3d54dd2c6ba338758ef51cd54d8171c7`. Ils servent à vérifier, pas
 | 1960 | Rubrics 1960 - 1960 (avec trois années de plus : 2000, 2011, 2023) |
 
 Divinum Officium peut se tromper : en cas d'écart, le texte des rubriques tranche.
+Les numéros « RG » cités dans le code sont ceux du Code des rubriques de 1960, latin et français :
+<https://ordo.fsspx.org/fr/missal/rubricae/generales>. Autre édition :
+<https://www.ceremoniaire.net/pastorale1950/rubriques1960/>. La page « General Rubrics » de Divinum Officium
+a perdu le texte du n. 108 et décale ainsi le n. 109.
 
 `reference/projet/martyrologes.json` contient l'empreinte des 40 martyrologes saisis dans le projet.
 Un test échoue si l'un d'eux est modifié.
@@ -55,6 +59,8 @@ python scripts/comparer_fiches_do.py
 
 `python scripts/appliquer_corrections_do.py` applique le tableau validé aux fiches et note chaque valeur remplacée
 dans `doc/import/journal.csv`. Relancer ensuite `comparer_fiches_do.py`.
+
+`python scripts/completer_couleurs.py` met aux fiches la couleur demandée par les rubriques.
 
 L'import remplace `models/do/`. Le rapport conserve les décisions écrites dans `doc/import/corrections.csv`.
 

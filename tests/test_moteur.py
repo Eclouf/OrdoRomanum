@@ -30,6 +30,7 @@ ECARTS = {
     '2008-01-13': {'commémoraisons'},   # RG 112 a : la Sainte Famille exclut le Baptême du Seigneur ; office DO
     '2011-07-04': {'titre', 'classe'},  # RG 95 : le Précieux Sang est omis quand il tombe le jour du Sacré-Cœur
     '2011-07-03': {'vêpres'},           # même cause
+    '2011-09-21': {'commémoraisons'},   # RG 108 et 109 d : Quatre-Temps de septembre, aussi à vêpres
     '2038-07-01': {'vêpres'},           # RG 105 : à classe égale, vêpres du jour
     # Page calendrier incomplète le samedi de la Vierge ; office DO
     '2000-10-21': {'commémoraisons'}, '2008-01-19': {'commémoraisons'}, '2023-10-21': {'commémoraisons'},
@@ -189,6 +190,38 @@ def test_premieres_vepres(ordination, jour, vepres):
 ])
 def test_commemoraisons(ordination, jour, titres):
     assert [c['title'] for c in office(ordination, jour)['commemorations']] == titres
+
+
+# Jours où d'autres calculs d'ordo se trompent (issue 5888 de Divinum Officium)
+@pytest.mark.parametrize('jour, office_attendu, commemoraisons, vepres, commemoraisons_a_vepres', [
+    # RG 33 : pas de vigile quand la fête est transférée
+    ('2057-06-28', 'Férie', [], 'Cœur de Jésus', []),
+    # RG 111 a : rien d'ordinaire un jour de 1re classe, même transféré
+    ('2027-04-05', 'Annonciation', [], 'Annonciation', []),
+    ('2038-06-25', 'Nativité de Saint Jean', [], 'Nativité de Saint Jean', []),
+    # RG 91 : une fête de 2e classe avant la vigile de l'Ascension
+    ('2067-05-11', 'Philippe et Jacques', ["Vigile de l'Ascension"], 'Ascension', []),
+    # RG 105 : à classe égale, vêpres du jour et mémoire du dimanche
+    ('2028-03-25', 'Annonciation', ['Samedi de la 3e semaine de Carême'], 'Annonciation', ['4e Dimanche de Carême']),
+    # RG 104 et 112 a : l'Épiphanie le samedi, sans la Sainte Famille
+    ('2029-01-06', 'Épiphanie', [], 'Épiphanie', []),
+])
+def test_cas_difficiles(ordination, jour, office_attendu, commemoraisons, vepres, commemoraisons_a_vepres):
+    d = date.fromisoformat(jour)
+    j = ordination.journee('FR', '', '', d)
+    v = R.vepres(j, ordination.journee('FR', '', '', d + timedelta(1)))
+    assert office_attendu in j.office.titre and vepres in v.office.titre
+    assert [c.titre for c in j.commemoraisons] == commemoraisons
+    assert [c.titre for c in v.commemoraisons] == commemoraisons_a_vepres
+
+
+@pytest.mark.parametrize('jour, couleur', [
+    ('2026-01-07', 'Blanc'), ('2026-01-19', 'Vert'), ('2026-02-03', 'Violet'), ('2026-04-15', 'Blanc'),
+    ('2026-04-03', 'Noir'), ('2026-05-27', 'Rouge'), ('2026-05-31', 'Blanc'), ('2026-06-03', 'Vert'),
+    ('2026-09-23', 'Violet'), ('2026-09-21', 'Rouge'), ('2026-10-03', 'Blanc'), ('2026-12-13', 'Rose'),
+])
+def test_couleurs(ordination, jour, couleur):
+    assert office(ordination, jour)['color'].label == couleur
 
 
 def test_messe_de_l_aurore(ordination):

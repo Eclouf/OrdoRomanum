@@ -5,7 +5,7 @@
 #con: D1
 #rank:
 #type: Temporal
-#color: 2
+#color: 0
 
 #office:
     ##common: per Annunm

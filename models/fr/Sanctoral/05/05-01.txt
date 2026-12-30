@@ -6,7 +6,7 @@
 #category: 15
 #rank: 1
 #type: Sanctoral
-#color: 
+#color: 0
 
 
 #martirologe:
