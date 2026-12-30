@@ -27,55 +27,38 @@ class CalendarRom():
         day = ((h + l - 7 * m + 114) % 31) + 1
         easter = datetime(year, month, day)
         chrismas = datetime(year, 12, 25)
-    
+
         # Cycle of Chrismas
-        if chrismas.weekday() == 6:  # alors il y a 4 dimanche de l'avent
-            cycle_chrismas = {
-                chrismas - timedelta(days=7):'sun_advent_4',
-                chrismas - timedelta(days=8):'sun_advent_3',
-                chrismas - timedelta(days=9):'sun_advent_2',
-                chrismas - timedelta(days=11):'sun_advent_1',
-                chrismas - timedelta(days=14):'sun_advent_3',
-                chrismas - timedelta(days=21):'sun_advent_2',
-                chrismas - timedelta(days=28):'sun_advent_1'
-            }
-        
-        else:  # touver le dimanche avant chrismas
-            sun_adv_4 = chrismas - timedelta(days=chrismas.weekday() + 1)
-            cycle_chrismas = {
-                sun_adv_4:'sun_advent_4',
-                sun_adv_4 - timedelta(days=1):'sun_advent_3', # 4tps
-                sun_adv_4 - timedelta(days=2):'sun_advent_2', # 4tps
-                sun_adv_4 - timedelta(days=4):'sun_advent_1', # 4tps
-                sun_adv_4 - timedelta(days=7):'sun_advent_3', 
-                sun_adv_4 - timedelta(days=14):'sun_advent_2',
-                sun_adv_4 - timedelta(days=21):'sun_advent_1'
-            }
-        
+        # 4e dimanche de l'Avent : le dimanche qui précède Noël (7 jours avant si Noël est un dimanche)
+        sun_adv_4 = chrismas - timedelta(days=chrismas.weekday() + 1)
+        sun_adv_1 = sun_adv_4 - timedelta(days=21)
+        sun_adv_3 = sun_adv_4 - timedelta(days=7)
+        cycle_chrismas = {
+            sun_adv_1: 'sun_advent_1',
+            sun_adv_1 + timedelta(days=7): 'sun_advent_2',
+            sun_adv_3: 'sun_advent_3',
+            sun_adv_3 + timedelta(days=3): 'wed_4tps_advent',
+            sun_adv_3 + timedelta(days=5): 'fri_4tps_advent',
+            sun_adv_3 + timedelta(days=6): 'sat_4tps_advent',
+            sun_adv_4: 'sun_advent_4',
+        }
+
         # Cycle of Epiphany
+        # Sainte Famille : le dimanche qui suit le 6 janvier, puis un dimanche par semaine
+        # jusqu'à la Septuagésime
         epiphany = datetime(year, 1, 6)
-        sundays_epi = {}
-        if epiphany.weekday() == 6:
-            holy_family = epiphany + timedelta(days=7)
-            sundays_epi[holy_family] = 1
-        else:
-            holy_family = epiphany + timedelta(days=(6 - epiphany.weekday()))
-            sundays_epi[holy_family] = 1
-        
-        nb_sun_epi = 1
-        dimanche = holy_family
-        for i in range(2, 6):
-            nb_sun_epi += 1
-            dimanche = dimanche + timedelta(days=7)
-            sundays_epi[dimanche] = f'sun_epi_{nb_sun_epi}'
-            if dimanche + timedelta(days=7) == easter - timedelta(days=63):
+        septuagesima = easter - timedelta(days=63)
+        dimanche = epiphany + timedelta(days=(6 - epiphany.weekday()) or 7)
+        cycle_epiphany = {dimanche: 1}
+        for n in range(2, 7):
+            dimanche += timedelta(days=7)
+            if dimanche >= septuagesima:
                 break
-        
-        cycle_epiphany = sundays_epi
-        
+            cycle_epiphany[dimanche] = f'sun_epi_{n}'
+
         # Cycle of Lent — assign explicit IDs for Sundays and key days; generic for others
         cycle_lent = {
-            easter - timedelta(days=63): 'septuagesima',
+            septuagesima: 'septuagesima',
             easter - timedelta(days=56): 'sexagesima',
             easter - timedelta(days=49): 'quinquagesima',
             easter - timedelta(days=46): 'ash_wednesday',
@@ -90,25 +73,12 @@ class CalendarRom():
         cycle_lent[ash_wednesday + timedelta(days=2)] = 'ash_friday'    # Friday after Ash Wednesday
         cycle_lent[ash_wednesday + timedelta(days=3)] = 'ash_saturday'  # Saturday after Ash Wednesday
         
-        # Generate Lent calendar with proper naming
-        # Lent has 6 weeks, starting from the Monday after Ash Wednesday
-        lent_start = ash_wednesday + timedelta(days=4)  # Monday after Ash Wednesday
-        
-        for week in range(1, 7):  # 6 weeks of Lent
-            week_start = lent_start + timedelta(days=(week-1)*7)
-            
-            # Monday to Saturday
-            cycle_lent[week_start] = f'mon_lent_{week}'      # Monday
-            cycle_lent[week_start + timedelta(days=1)] = f'tue_lent_{week}'  # Tuesday
-            cycle_lent[week_start + timedelta(days=2)] = f'wed_lent_{week}'  # Wednesday
-            cycle_lent[week_start + timedelta(days=3)] = f'thu_lent_{week}'  # Thursday
-            cycle_lent[week_start + timedelta(days=4)] = f'fri_lent_{week}'  # Friday
-            cycle_lent[week_start + timedelta(days=5)] = f'sat_lent_{week}'  # Saturday
-            
-            # Sunday
-            sunday_date = week_start + timedelta(days=6)
-            cycle_lent[sunday_date] = f'sun_lent_{week}'
-        
+        # Six semaines, chacune du dimanche au samedi ; la 5e est celle de la Passion, la 6e la semaine sainte
+        sun_lent_1 = ash_wednesday + timedelta(days=4)
+        for week in range(1, 7):
+            for i, day_name in enumerate(('sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat')):
+                cycle_lent[sun_lent_1 + timedelta(days=(week - 1) * 7 + i)] = f'{day_name}_lent_{week}'
+
         # Cycle of Easter
         cycle_easter = {
             easter:'easter_sunday',
@@ -133,113 +103,35 @@ class CalendarRom():
         # Cycle of Pentecost
         pentecost = easter + timedelta(days=49)
         cycle_pentecote = {
-            pentecost:'pentecost', # Pentcôte
-            pentecost + timedelta(days=3):'mon_pentecost', # 4tps
-            pentecost + timedelta(days=5):'wed_pentecost', # 4tps
-            pentecost + timedelta(days=6):'thur_pentecost', # 4tps
-            pentecost + timedelta(days=7):'sun_pentecost_1', # 1
-            pentecost + timedelta(days=11):'thur_corpus_christi', # Fête Dieu
-            pentecost + timedelta(days=14):'sun_pentecost_2', # 2
-            pentecost + timedelta(days=21):'sun_pentecost_3', # 3
-            pentecost + timedelta(days=28):'sun_pentecost_4', # 4
-            pentecost + timedelta(days=35):'sun_pentecost_5', # 5
-            pentecost + timedelta(days=42):'sun_pentecost_6', # 6
-            pentecost + timedelta(days=49):'sun_pentecost_7', # 7
-            pentecost + timedelta(days=56):'sun_pentecost_8', # 8
-            pentecost + timedelta(days=63):'sun_pentecost_9', # 9
-            pentecost + timedelta(days=70):'sun_pentecost_10', # 10
-            pentecost + timedelta(days=77):'sun_pentecost_11', # 11
-            pentecost + timedelta(days=84):'sun_pentecost_12', # 12
-            pentecost + timedelta(days=91):'sun_pentecost_13', # 13
-            pentecost + timedelta(days=98):'sun_pentecost_14', # 14
-            pentecost + timedelta(days=105):'sun_pentecost_15', # 15
-            pentecost + timedelta(days=112):'sun_pentecost_16', # 16
-            pentecost + timedelta(days=119):'sun_pentecost_17', # 17
-            pentecost + timedelta(days=126):'sun_pentecost_18', # 18
-            pentecost + timedelta(days=133):'sun_pentecost_19', # 19
-            pentecost + timedelta(days=140):'sun_pentecost_20', # 20
-            pentecost + timedelta(days=147):'sun_pentecost_21', # 21
-            pentecost + timedelta(days=154):'sun_pentecost_22', # 22
-            pentecost + timedelta(days=161):'sun_pentecost_23', # 23
-            pentecost + timedelta(days=168):'sun_pentecost_24', # 24
-            pentecost + timedelta(days=175):'sun_pentecost_25', # 25
-            pentecost + timedelta(days=182):'sun_pentecost_26', # 26
-            pentecost + timedelta(days=189):'sun_pentecost_27', # 27
-            pentecost + timedelta(days=196):'sun_pentecost_28', # 28
+            pentecost: 'pentecost',
+            pentecost + timedelta(days=1): 'mon_pentecost',  # Octave
+            pentecost + timedelta(days=2): 'tue_pentecost',
+            pentecost + timedelta(days=3): 'wed_pentecost',  # 4tps
+            pentecost + timedelta(days=4): 'thur_pentecost',
+            pentecost + timedelta(days=5): 'fri_pentecost',  # 4tps
+            pentecost + timedelta(days=6): 'sat_pentecost',  # 4tps
+            pentecost + timedelta(days=11): 'thur_corpus_christi',  # Fête Dieu
         }
-        
-        # 4tps of september - corrected logic: Quatre Temps come the week following the week containing the crux (Sept 14), with Sunday starting the week
-        crux = datetime(year, 9, 14)
-        
-        # Calculate days from crux to next Sunday
-        days_to_next_sunday = (6 - crux.weekday()) % 7
-        next_sunday = crux + timedelta(days=days_to_next_sunday)
-        
-        # The following week starts on the next Sunday
-        following_week_sunday = next_sunday + timedelta(days=7)
-        
-        # Quatre Temps: Wednesday, Friday, Saturday of the following week
-        wen = following_week_sunday + timedelta(days=3)  # Wednesday
-        fri = following_week_sunday + timedelta(days=5)  # Friday
-        sat = following_week_sunday + timedelta(days=6)  # Saturday
-        
+
+        # Dimanches après la Pentecôte. Le dernier avant l'Avent est toujours le 24e.
+        # S'il y en a moins de 24, le 23e est omis ; s'il y en a plus, les dimanches
+        # restants après l'Épiphanie (jusqu'au 6e) prennent place entre le 23e et le dernier.
+        nb_sun_pent = (sun_adv_1 - pentecost).days // 7 - 1
+        for n in range(1, nb_sun_pent):
+            id_ = f'sun_pentecost_{n}' if n <= 23 else f'sun_epi_{n + 7 - nb_sun_pent}'
+            cycle_pentecote[pentecost + timedelta(days=7 * n)] = id_
+        cycle_pentecote[sun_adv_1 - timedelta(days=7)] = 'sun_pentecost_24'
+
+        # 4tps of september, rubriques 1960 : mercredi, vendredi et samedi après le 3e dimanche
+        # de septembre, le 1er étant celui qui tombe du 1 au 7 (Rubriques générales, n. 19)
+        september = datetime(year, 9, 1)
+        third_sunday = september + timedelta(days=6 - september.weekday() + 14)
         cycle_pentecote.update({
-            wen: 'wen_4tps_pentecost',
-            fri: 'fri_4tps_pentecost',
-            sat: 'sat_4tps_pentecost'
+            third_sunday + timedelta(days=3): 'wen_4tps_pentecost',
+            third_sunday + timedelta(days=5): 'fri_4tps_pentecost',
+            third_sunday + timedelta(days=6): 'sat_4tps_pentecost',
         })
-        
-        # Fonction pour calculer le nombre de dimanches entre deux dates
-        def count_sundays(start_date, end_date):
-            sundays = 0
-            current_date = start_date
-            while current_date <= end_date:
-                if current_date.weekday() == 6: # 6 représente le dimanche
-                    sundays += 1
-                current_date += timedelta(days=1)
-            return sundays
-        
-        # Calculer le nombre de dimanches entre la Pentecôte et le premier dimanche de l'Avent
-        first_advent_sunday = datetime(year, 12, 1) + timedelta(days=(6 - datetime(year, 12, 1).weekday()))
-        nb_sun_pent = count_sundays(pentecost, first_advent_sunday)
-        
-        
-        
-        if nb_sun_pent == 24:
-            cycle_pentecote.update({
-                pentecost + timedelta(days=158):'sun_pentecost_24', # 24
-            })
 
-        elif nb_sun_pent == 25:
-            cycle_pentecote.update({
-                pentecost + timedelta(days=158):'sun_pentecost_24', # 24
-                pentecost + timedelta(days=165):'sun_pentecost_25', # 25
-            })
-
-        elif nb_sun_pent == 26:
-            cycle_pentecote.update({
-                pentecost + timedelta(days=158):'sun_pentecost_24', # 24
-                pentecost + timedelta(days=165):'sun_pentecost_25', # 25
-                pentecost + timedelta(days=172):'sun_pentecost_26', # 26
-            })
-            
-        elif nb_sun_pent == 27:
-            cycle_pentecote.update({
-                pentecost + timedelta(days=158):'sun_pentecost_24', # 24
-                pentecost + timedelta(days=165):'sun_pentecost_25', # 25
-                pentecost + timedelta(days=172):'sun_pentecost_26', # 26
-                pentecost + timedelta(days=179):'sun_pentecost_27', # 27
-            })
-            
-        elif nb_sun_pent == 28:
-            cycle_pentecote.update({
-                pentecost + timedelta(days=158):'sun_pentecost_24', # 24
-                pentecost + timedelta(days=165):'sun_pentecost_25', # 25
-                pentecost + timedelta(days=172):'sun_pentecost_26', # 26
-                pentecost + timedelta(days=179):'sun_pentecost_27', # 27
-                pentecost + timedelta(days=186):'sun_pentecost_28', # 28
-            })
-        
         return cycle_chrismas, cycle_epiphany, cycle_lent, cycle_easter, cycle_pentecote
 
     def date_to_id_map(self, year: int) -> Dict[str, str]:
