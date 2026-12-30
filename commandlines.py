@@ -39,7 +39,6 @@ from controllers.SanctoralCtrl import SanctoralCtrl
 from controllers.TemporalCtrl import TemporalCtrl
 from controllers.CalendarCtrl import CalendarRom
 from controllers.ColorsCtrl import ColorsCtrl
-from controllers.OccurenceCtrl import OccurenceCtrl
 from controllers.Ordinarium import Ordination
 
 USE_COLOR = True
@@ -651,23 +650,18 @@ def cmd_temporal(args: argparse.Namespace) -> None:
 def cmd_calendar(args: argparse.Namespace) -> None:
     """Ordo d'une année civile, un jour par ligne."""
     year = int(args.year)
-    ordination = Ordination()
-    offices = ordination.get_office_for_period(datetime(year, 1, 1), datetime(year, 12, 31), country=args.country,
-                                               diocese=args.diocese, congregation=args.congregation)
+    days = Ordination().annee(args.country, args.diocese, args.congregation, year)
     if args.format == 'json':
-        print(json.dumps({'year': year, 'days': [
-            {'date': day.date().isoformat(), 'color': _label_or_none(fest['color']),
-             **{k: fest[k] for k in ('title', 'degree', 'commemorations', 'vespers_of', 'transferred_from')}}
-            for day, fest in offices.items()]}, ensure_ascii=False, indent=2))
+        print(json.dumps({'year': year, 'days': days}, ensure_ascii=False, indent=2))
         return
 
     lieu = f' ({args.diocese or args.country})' if args.diocese or args.country.lower() != 'fr' else ''
     print(_h(f'Calendrier Liturgique {year}{lieu}'))
     print('=' * 50)
     classes = {1: 'I', 2: 'II', 3: 'III', 4: 'IV'}
-    for day, fest in offices.items():
+    for fest in days:
         com = '; '.join(c['title'] + (' (à laudes seulement)' if c['lauds_only'] else '') for c in fest['commemorations'])
-        print(f"{day:%Y-%m-%d}  {classes.get(fest['degree'], '-'):<4}{_label_or_none(fest['color']) or '':<8}{fest['title']}"
+        print(f"{fest['date']}  {classes.get(fest['degree'], '-'):<4}{fest['color'] or '':<8}{fest['title']}"
               + (f" [transférée du {fest['transferred_from']}]" if fest['transferred_from'] else '')
               + (f" ; mémoire : {com}" if com else ''))
 

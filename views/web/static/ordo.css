@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light dark;
+  --fond: #f4f4f5;
+  --carte: #ffffff;
+  --encre: #1e1b1c;
+  --doux: #645d60;
+  --trait: #dcd8da;
+  --rubrique: #b3182a;      /* le rouge du logo, un peu plus foncé pour rester lisible */
+  --choisi: #fbebed;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #151315;
+    --carte: #1f1c1e;
+    --encre: #efebec;
+    --doux: #aba3a6;
+    --trait: #3a3437;
+    --rubrique: #ff8590;
+    --choisi: #3a2226;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+button, select, input {
+  font: inherit; color: inherit; background: var(--carte);
+  border: 1px solid var(--trait); border-radius: 6px; padding: 6px 10px; min-height: 38px;
+}
+button { cursor: pointer; }
+button:hover, select:hover, input:hover { border-color: var(--doux); }
+:focus-visible { outline: 2px solid var(--rubrique); outline-offset: 2px; }
+
+/* En-tête */
+.entete {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 10px 24px; background: var(--carte); border-bottom: 1px solid var(--trait);
+}
+.entete h1 { font: 600 24px/1.2 var(--serif); margin-right: auto; }
+.champ { display: grid; font-size: 13px; color: var(--doux); }
+.champ select, .champ input { font-size: 16px; color: var(--encre); width: 240px; max-width: 100%; }
+
+main {
+  display: grid; grid-template-columns: minmax(380px, 5fr) minmax(400px, 6fr); gap: 24px;
+  max-width: 1360px; margin: 0 auto; padding: 20px 24px; align-items: start;
+}
+.liste { min-width: 0; }
+
+/* Liste des jours */
+.barre { display: flex; flex-wrap: wrap; gap: 6px; }
+.barre input { width: 88px; }
+#aujourdhui { margin-left: auto; }
+#etat { color: var(--doux); min-height: 0; }
+#etat:not(:empty) { padding: 12px 0; }
+#etat.erreur { color: var(--rubrique); }
+#titre-liste { font: 600 22px/1.3 var(--serif); margin: 16px 0 8px; }
+#jours h3 { font: 600 18px/1.3 var(--serif); margin: 18px 0 6px; }
+#jours h3:first-child { margin-top: 0; }
+#jours h3::first-letter, #titre-liste::first-letter { text-transform: uppercase; }
+.jours { list-style: none; padding: 0; margin: 0; background: var(--carte); border: 1px solid var(--trait); border-radius: 8px; overflow: hidden; }
+.jours a {
+  display: grid; grid-template-columns: 34px 28px 16px 1fr auto; gap: 0 10px; align-items: baseline;
+  padding: 7px 14px; color: inherit; text-decoration: none; border-top: 1px solid var(--trait);
+}
+.jours li:first-child a { border-top: 0; }
+.jours a:hover { background: var(--fond); }
+.jours a:focus-visible { outline-offset: -2px; }
+.jours a[aria-current] { background: var(--choisi); }
+
+.jours .pastille { align-self: start; margin-top: 5px; }
+.semaine { color: var(--doux); font-size: 14px; }
+.quantieme { text-align: right; font-variant-numeric: tabular-nums; }
+.dimanche .semaine, .dimanche .quantieme { color: var(--rubrique); font-weight: 600; }
+.fete { overflow-wrap: anywhere; }
+.classe-1 .fete, .dimanche .fete { font-weight: 600; }
+.memoire { display: block; font-size: 14px; font-weight: 400; color: var(--doux); }
+.classe { color: var(--doux); font-size: 14px; }
+.date-longue { grid-column: 1 / 3; font-size: 14px; color: var(--doux); }
+.maintenant .quantieme { text-decoration: underline 2px var(--rubrique); text-underline-offset: 4px; }
+
+/* Couleurs liturgiques : toujours doublées de leur nom dans le détail du jour */
+.pastille {
+  width: 14px; height: 14px; border-radius: 50%; flex: none;
+  border: 1px solid var(--doux); background: var(--ton);
+}
+.Blanc { --ton: #ffffff; } .Rouge { --ton: #c4192d; } .Vert { --ton: #22804a; }
+.Violet { --ton: #6a3fa0; } .Noir { --ton: #111111; } .Rose { --ton: #ec94ae; }
+
+/* Détail du jour */
+.jour {
+  background: var(--carte); border: 1px solid var(--trait); border-radius: 8px; padding: 22px 28px 28px;
+}
+.jour:empty { display: none; }
+.voisins { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.voisins a { color: var(--rubrique); text-decoration: none; padding: 4px 0; }
+.voisins a:hover { text-decoration: underline; }
+.jour .date { color: var(--doux); margin-top: 14px; }
+.jour .date::first-letter { text-transform: uppercase; }
+.jour h2 { font: 600 30px/1.2 var(--serif); margin: 2px 0 12px; text-wrap: balance; }
+.traits { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; list-style: none; }
+.traits .pastille { display: inline-block; margin-right: 7px; vertical-align: -2px; }
+.traits sup { font-size: 11px; line-height: 0; }
+.jour h3 { font: 600 19px/1.3 var(--serif); color: var(--rubrique); margin: 22px 0 4px; }
+.jour ul:not(.traits) { padding-left: 20px; }
+.jour small { font-size: 14px; color: var(--doux); }
+.jour dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; }
+.jour dt { color: var(--doux); }
+.jour dd { white-space: pre-line; }
+.martyrologe { margin-top: 22px; }
+.martyrologe summary { font: 600 19px/1.3 var(--serif); color: var(--rubrique); cursor: pointer; }
+.martyrologe p { font-family: var(--serif); font-size: 17px; line-height: 1.55; max-width: 66ch; margin-top: 8px; }
+.notes { white-space: pre-line; }
+
+/* Écran large : la liste et le jour défilent chacun de leur côté */
+@media screen and (min-width: 861px) {
+  body { display: flex; flex-direction: column; height: 100vh; }
+  main { flex: 1; min-height: 0; width: 100%; align-items: stretch; }
+  .liste { display: flex; flex-direction: column; min-height: 0; }
+  #jours, .jour { overflow: auto; min-height: 0; }
+  .jour { align-self: start; max-height: 100%; }
+}
+
+@media (max-width: 860px) {
+  .entete { padding: 10px 16px; }
+  .champ { flex: 1 1 160px; }
+  .champ select, .champ input { width: 100%; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .jour { order: -1; padding: 16px 18px 20px; }
+  .jour h2 { font-size: 25px; }
+}
+
+@media print {
+  :root { --fond: #fff; --carte: #fff; --encre: #000; --doux: #444; --trait: #bbb; --rubrique: #a00; --choisi: #fff; }
+  .entete, .barre, .jour, #etat { display: none; }
+  main { display: block; padding: 0; }
+  #jours h3 { break-after: avoid; }
+  .jours { border: 0; border-radius: 0; }
+  .jours a { padding: 3px 0; font-size: 11pt; break-inside: avoid; }
+  .pastille { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

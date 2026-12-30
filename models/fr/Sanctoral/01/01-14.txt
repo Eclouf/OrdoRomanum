@@ -24,12 +24,12 @@ En Syrie, le saint Julien de Sabas, l'aîné, qui à l'époque de l'empereur Val
     ##common: 7
     ##matins: Répons « ap. le 13 janv. ».
     ##laudes: Mémoire: Saint Félix de Nole
-    ##prime: test
-    ##terce: test
-    ##sext: test
-    ##none: test
+    ##prime:
+    ##terce:
+    ##sext:
+    ##none:
     ##vespers: Ant. Magnif. : O Doctor.
-    ##compline: test
+    ##compline:
 
 
 #messe: 8

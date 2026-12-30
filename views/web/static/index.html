@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordo Romanum</title>
+  <link rel="icon" href="ordo.png">
+  <link rel="stylesheet" href="ordo.css">
+  <script src="ordo.js" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <img src="ordo.png" alt="" width="40" height="40">
+    <h1>Ordo Romanum</h1>
+    <label class="champ">Calendrier
+      <select id="calendrier"></select>
+    </label>
+    <label class="champ">Rechercher dans l’année
+      <input id="recherche" type="search" placeholder="saint Joseph, Avent…" autocomplete="off">
+    </label>
+  </header>
+
+  <main>
+    <section class="liste" aria-label="Ordo">
+      <div class="barre">
+        <button id="avant" type="button" aria-label="Mois précédent">‹</button>
+        <select id="mois" aria-label="Mois"></select>
+        <input id="annee" type="number" min="1900" max="2100" aria-label="Année">
+        <button id="apres" type="button" aria-label="Mois suivant">›</button>
+        <button id="aujourdhui" type="button">Aujourd’hui</button>
+        <button id="imprimer" type="button">Imprimer</button>
+      </div>
+      <p id="etat" role="status"></p>
+      <h2 id="titre-liste"></h2>
+      <div id="jours"></div>
+    </section>
+
+    <article id="jour" class="jour" aria-live="polite"></article>
+  </main>
+</body>
+</html>

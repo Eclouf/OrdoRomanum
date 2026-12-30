@@ -1,8 +1,6 @@
 # -*- encoding:utf-8 -*-
 from models.ModelManager import ModelManager
 from controllers.ColorsCtrl import ColorsCtrl
-from controllers.ContentsCtrl import ContentsCtrl
-from controllers.OccurenceCtrl import OccurenceCtrl
 from controllers.SanctoralCtrl import SanctoralCtrl
 from controllers.TemporalCtrl import TemporalCtrl
 from controllers.TranslationCtrl import TranslationCtrl
@@ -38,6 +36,7 @@ class ControllerManager:
     def get_contents_ctrl():
         cm = ControllerManager
         if not cm._contents_ctrl:
+            from controllers.ContentsCtrl import ContentsCtrl  # charge pandas : seulement à la demande
             cm._contents_ctrl = ContentsCtrl()
         return cm._contents_ctrl
 
@@ -45,6 +44,7 @@ class ControllerManager:
     def get_occurrence_ctrl():
         cm = ControllerManager
         if not cm._occurrence_ctrl:
+            from controllers.OccurenceCtrl import OccurenceCtrl  # charge pandas : seulement à la demande
             cm._occurrence_ctrl = OccurenceCtrl(cm._model)
         return cm._occurrence_ctrl
 

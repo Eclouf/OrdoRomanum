@@ -1318,3 +1318,10 @@ Sanctoral/12/12-31.txt;color;;0;Rubriques générales n. 119-132
 Temporal/fri_lent_6.txt;color;3;4;Rubriques générales n. 119-132
 Temporal/sun_pentecost_1.txt;color;2;0;Rubriques générales n. 119-132
 Temporal/wen_4tps_pentecost.txt;color;5;3;Rubriques générales n. 119-132
+Sanctoral/01/01-14.txt;#prime;test;;valeur d'essai retirée
+Sanctoral/01/01-14.txt;#terce;test;;valeur d'essai retirée
+Sanctoral/01/01-14.txt;#sext;test;;valeur d'essai retirée
+Sanctoral/01/01-14.txt;#none;test;;valeur d'essai retirée
+Sanctoral/01/01-14.txt;#compline;test;;valeur d'essai retirée
+Category.txt;0 et 1;Âpotre, Âpotres;Apôtre, Apôtres;faute de frappe
+it/Diocese/Florence/03-26.txt;title;Dedicase de l'Eglise Metropolitaine de Florence;Dédicace de l'Église Métropolitaine de Florence;faute de frappe

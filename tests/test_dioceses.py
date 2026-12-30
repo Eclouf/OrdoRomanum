@@ -33,7 +33,7 @@ def office(ordination, lieu, jour):
     (ITALIE, '2025-05-10', 'Saint Antonin, Évêque', 3, 'Blanc', ['Saints Gordien et Épimaque, Martyrs'], None),
     # Mardi saint 2024 : la Dédicace attend la fin de l'octave de Pâques, après l'Annonciation
     (FLORENCE, '2024-04-08', 'Annonciation', 1, 'Blanc', [], '2024-03-25'),
-    (FLORENCE, '2024-04-09', 'Dedicase', 1, 'Blanc', [], '2024-03-26'),
+    (FLORENCE, '2024-04-09', 'Dédicace', 1, 'Blanc', [], '2024-03-26'),
 ])
 def test_fetes_propres(ordination, lieu, jour, titre, classe, couleur, commemoraisons, transferee_du):
     fete = office(ordination, lieu, jour)

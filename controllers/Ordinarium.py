@@ -136,6 +136,7 @@ class Ordination:
         Aux champs de la fiche s'ajoutent :
             commemorations   [{'title', 'lauds_only', 'privileged'}]
             vespers_of       'today' ou 'tomorrow'
+            vespers_commemorations [titre]
             transferred_from date ISO d'origine d'une fête transférée, ou None
         Une férie sans fiche prend la couleur du temps. Pays ou diocèse inconnu : ValueError.
         """
@@ -156,7 +157,8 @@ class Ordination:
 
         fest['vespers_of'] = 'tomorrow' if vepres.du_lendemain else 'today'
         texte = f'Premières vêpres : {vepres.office.titre}' if vepres.du_lendemain else fest.get('vespers') or ''
-        fest['vespers'] = self._joindre(texte, '; '.join(c.titre for c in vepres.commemoraisons))
+        fest['vespers_commemorations'] = [c.titre for c in vepres.commemoraisons]
+        fest['vespers'] = self._joindre(texte, '; '.join(fest['vespers_commemorations']))
         if jour.office.titre == 'Férie':
             fest['color'] = self._couleur_du_temps(jour.jour)
         fest['transferred_from'] = jour.transferee_du.isoformat() if jour.transferee_du else None
@@ -166,6 +168,14 @@ class Ordination:
         fiche = self.sanctoral_ctrl.get_fest(datetime(propre.year, propre.month, propre.day)) if propre else None
         fest['martyrology'] = (fiche or {}).get('martyrology')
         return fest
+
+    def annee(self, country: str, diocese: str, congregation: str, year: int) -> list[dict]:
+        """Ordo d'une année civile : l'essentiel de chaque jour."""
+        offices = self.get_office_for_period(datetime(year, 1, 1), datetime(year, 12, 31),
+                                             country=country, diocese=diocese, congregation=congregation)
+        return [{'date': jour.date().isoformat(), 'color': getattr(fest['color'], 'label', None),
+                 **{k: fest[k] for k in ('title', 'degree', 'commemorations', 'vespers_of', 'transferred_from')}}
+                for jour, fest in offices.items()]
 
     def _couleur_du_temps(self, jour: date):
         dates = {ident: date.fromisoformat(d) for d, ident in self._identifiants(jour.year).items()}

@@ -1,5 +1,6 @@
 # -*- encoding:utf-8 -*-
 from datetime import datetime
+from pathlib import Path
 
 from .SanctoralCtrl import SanctoralCtrl
 
@@ -20,6 +21,10 @@ class DioceseCtrl(SanctoralCtrl):
     def liste(self) -> dict:
         """{'fr': ['strasbourg'], ...}"""
         return self.dao.liste()
+
+    def a_des_fetes(self, country: str) -> bool:
+        """Vrai si le pays a ses propres fêtes, en plus de celles de ses diocèses."""
+        return any(Path(self.dao.dossier(country)).glob('*.txt'))
 
     def verifier(self, country: str, diocese: str) -> None:
         """Refuse un pays ou un diocèse inconnu, plutôt que de rendre en silence le calendrier universel."""

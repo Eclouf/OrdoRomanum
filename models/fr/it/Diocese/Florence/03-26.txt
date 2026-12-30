@@ -1,4 +1,4 @@
-#title: Dedicase de l'Eglise Metropolitaine de Florence
+#title: Dédicace de l'Église Métropolitaine de Florence
 #date: 
     ##day: 26
     ##month: 03

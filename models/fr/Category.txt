@@ -1,5 +1,5 @@
-0	Âpotre
-1	Âpotres
+0	Apôtre
+1	Apôtres
 2	Évangéliste
 3	Pape
 4	Pape & Martyr
