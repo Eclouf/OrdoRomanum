@@ -1,0 +1,51 @@
+# Tests
+
+```
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Ni réseau ni Perl. Vérifié sous Windows avec Python 3.13 et 3.15.
+
+## Lire le résultat
+
+- `passed` : comportement juste, à conserver.
+- `xfailed` : défaut connu ; la raison indique l'étape qui doit le corriger (`pytest -rx` pour la liste).
+- `XPASS(strict)` : un défaut connu est corrigé. Retirer la marque `xfail` du test.
+
+`PLANCHER`, dans `test_moteur.py`, compte les jours dont la classe concorde avec Divinum Officium.
+Relever ces nombres à chaque progrès, ne jamais les baisser.
+
+## Fichiers de référence
+
+`reference/divinum_officium/` contient des résultats figés du projet
+[Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) (licence MIT, jointe),
+commit `12e1f4aa3d54dd2c6ba338758ef51cd54d8171c7`. Ils servent à vérifier, pas à faire tourner l'application.
+
+- `<rubrique>/<année>.tsv` : un jour par ligne. `titre` et `rang` décrivent l'office du jour,
+  `origine` dit s'il est du temporal ou du sanctoral, `complement` et `autre` portent les commémoraisons,
+  `indications` les vêpres.
+- `semaines_2000_2050.tsv` : code de semaine de chaque date (`Adv1`, `Quad1`, `Pasc0`…) ; jour 0 = dimanche.
+
+| Dossier | Version de Divinum Officium |
+|---|---|
+| 1888 | Tridentine - 1888 |
+| 1906 | Tridentine - 1906 |
+| 1939 | Divino Afflatu - 1939 |
+| 1954 | Divino Afflatu - 1954 |
+| 1955 | Reduced - 1955 |
+| 1960 | Rubrics 1960 - 1960 |
+
+Divinum Officium peut se tromper : en cas d'écart, le texte des rubriques tranche.
+
+`reference/projet/martyrologes.json` contient l'empreinte des 40 martyrologes saisis dans le projet.
+Un test échoue si l'un d'eux est modifié.
+
+## Mettre à jour les références
+
+Opération rare, hors du projet, avec Perl et une copie de Divinum Officium :
+
+1. `perl web/cgi-bin/horas/kalendar.pl 'kmonth=14&kyear=2026&version=Rubrics 1960 - 1960' > page.html`
+2. `python -I tests/outils/convertir_ordo_do.py page.html tests/reference/divinum_officium/1960/2026.tsv`
+3. Pour les semaines : `getweek(jour, mois, année, 0, 1)` de `web/cgi-bin/DivinumOfficium/Date.pm`.
+4. Noter le nouveau commit ci-dessus.

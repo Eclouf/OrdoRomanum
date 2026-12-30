@@ -1,0 +1,37 @@
+# -*- encoding:utf-8 -*-
+"""
+    Lecture des fichiers de référence (voir tests/README.md).
+"""
+import csv
+import re
+from functools import lru_cache
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+REFERENCE = Path(__file__).resolve().parent / 'reference'
+DO = REFERENCE / 'divinum_officium'
+
+RUBRIQUES = ('1888', '1906', '1939', '1954', '1955', '1960')
+ANNEES = (2008, 2024, 2025, 2026, 2038)
+
+
+def _lire(chemin: Path) -> list[dict]:
+    with open(chemin, encoding='utf-8', newline='') as f:
+        return list(csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE))
+
+
+@lru_cache(maxsize=None)
+def ordo(rubrique: str, annee: int) -> dict[str, dict]:
+    """Ordo de référence : date ISO -> ligne."""
+    return {ligne['date']: ligne for ligne in _lire(DO / rubrique / f'{annee}.tsv')}
+
+
+@lru_cache(maxsize=None)
+def semaines() -> list[tuple[str, str, int]]:
+    """(date ISO, code de semaine DO, jour ; 0 = dimanche) de 2000 à 2050."""
+    return [(l['date'], l['semaine'], int(l['jour'])) for l in _lire(DO / 'semaines_2000_2050.tsv')]
+
+
+def classe_1960(rang: str) -> int:
+    """'II. classis' -> 2"""
+    return {'I': 1, 'II': 2, 'III': 3, 'IV': 4}[re.search(r'\b(I{1,3}|IV)\. classis', rang)[1]]
