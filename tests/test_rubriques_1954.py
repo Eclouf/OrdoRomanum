@@ -11,7 +11,7 @@ import pytest
 
 from controllers import Rubriques1954 as R
 from controllers.Ordo1954 import OCTAVES
-from references import ANNEES, ANNEES_MEMOIRES_1954, calendrier_1957, memoires_1954, ordo
+from references import ANNEES, ANNEES_1954, calendrier_1957, office_1954, ordo
 from test_rubriques_1955 import decrire, meme as meme_1955
 
 
@@ -186,14 +186,16 @@ def test_annee_entiere(ordo_1954, annee):
     assert trouves == {j for jours in ECARTS.values() for j in jours.split() if j.startswith(str(annee))}
 
 
-@pytest.mark.parametrize('annee', ANNEES_MEMOIRES_1954)
+@pytest.mark.parametrize('annee', ANNEES_1954)
 def test_memoires_de_laudes_et_de_vepres(ordo_1954, annee):
     """Titre et ordre de chaque mémoire, dans l'office complet de Divinum Officium."""
     trouves = set()
-    for ligne in memoires_1954(annee):
+    for ligne in office_1954(annee):
+        if ligne['heure'] not in ('laudes', 'vepres'):
+            continue
         jour, laudes = date.fromisoformat(ligne['date']), ligne['heure'] == 'laudes'
         memoires = (ordo_1954.journee('', '', '', jour) if laudes else ordo_1954.vepres(jour)).commemoraisons
-        attendues = [t for t in ligne['memoires'].split(' / ') if t]
+        attendues = [t.split('|')[0] for t in ligne['memoires'].split(' / ') if t]
         seules, meme_ordre = rapprocher(attendues, [m.celebration for m in memoires])
         if seules or not meme_ordre:
             trouves.add(f"{ligne['date']}{'L' if laudes else 'V'}")
@@ -299,12 +301,6 @@ def test_couleurs(ordo_1954, jour, couleur):
 ])
 def test_notes(ordo_1954, jour, extrait):
     assert extrait in ordo_1954.office('', '', '', datetime.fromisoformat(jour))['note']
-
-
-def test_les_heures_sont_a_venir(ordo_1954):
-    heures = ordo_1954.heures('', '', '', date(2026, 1, 1))
-    assert not heures['hours'] and 'pas encore' in heures['notices'][0]
-    assert ordo_1954.messes('', '', '', date(2026, 1, 1)) == []
 
 
 def test_calendrier_universel_seulement(ordo_1954):

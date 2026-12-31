@@ -548,7 +548,7 @@ class Office:
             origine_versets = origine if any(propres) else origine_versets
         else:
             versets = versets[2:]
-            if self.c.ident == '12-24':
+            if self.c.ident in ('12-24', '12-24/vigile'):
                 versets = [self._psautier('Psalmi matutinum', 'Nat24 Versum')[0][0][3:]]
             elif len(lignes) == 3 or self.livret.chercher('Ant Matutinum', tout=False)[0]:
                 n = 1 if len(lignes) == 3 else 3
@@ -951,25 +951,39 @@ class Office:
         psaumes = psaumes.split(',')
         if heure == 'prime':
             psaumes = self._psaumes_de_prime(psaumes)
-        if heure == 'prime' and self.semaine == 'Pent01' and self.feria == 0:
-            psaumes.append('Canticum Quicumque, symbole de saint Athanase')  # RG 203
+        if heure == 'prime' and self.symbole_d_athanase:
+            psaumes.append('Canticum Quicumque, symbole de saint Athanase')
         return Partie('psaumes', tuple(Ligne(antienne if i == 0 else '', p) for i, p in enumerate(psaumes)), origine)
 
+    @property
+    def symbole_d_athanase(self) -> bool:
+        """RG 203 : à prime de la Trinité."""
+        return self.semaine == 'Pent01' and self.feria == 0
+
     _capitule_du_psautier = 'Dominica'
+    SOIRS_DU_TRIDUUM = {(4, 'vepres'): 'omises par ceux qui assistent à la messe du soir',
+                        (5, 'vepres'): 'omises par ceux qui assistent à l’action liturgique',
+                        (6, 'complies'): 'seulement pour ceux qui n’assistent pas à la vigile pascale'}
 
     def _capitule_de_prime(self) -> list[Partie]:
         capitule = self._en_partie('capitule', self._psautier('Prima Special', self._capitule_du_psautier), ORDINAIRE)
-        saison, origine = self._psautier('Prima Special', f'Responsory {self.temps}'), TEMPS.get(self.temps, '')
+        saison, origine = self._verset_de_prime()
+        if not saison:
+            saison, origine = self._psautier('Prima Special', f'Responsory {self.temps}'), TEMPS.get(self.temps, '')
+        lignes = [Ligne(self._psautier('Prima Special', 'Responsory'), note=f"℣. {saison or 'Qui sedes ad déxteram Patris'}")]
+        return [capitule, Partie('repons_bref', tuple(lignes), origine or ORDINAIRE),
+                Partie('verset', (Ligne(self._psautier('Prima Special', 'Versum')),), ORDINAIRE)]
+
+    def _verset_de_prime(self) -> tuple:
+        """Le verset propre de l'office au répons bref de prime, et son origine."""
         dox = re.search(r'Doxology=(\w+)', self.regles + ' ' + self.livret.regles_du_commun)
         if self.temps == 'Adv' and not self.c.de_la_vierge:
             dox = None  # RG 244 : le verset du temps
         if propre := self.livret.chercher('Versum Prima')[0]:
-            saison, origine = propre, 'propre'
-        elif dox and dox[1] not in self.DOXOLOGIES_SANS_VERSET and self._psautier('Prima Special', f'Responsory {dox[1]}'):
-            saison, origine = self._psautier('Prima Special', f'Responsory {dox[1]}'), 'propre'
-        lignes = [Ligne(self._psautier('Prima Special', 'Responsory'), note=f"℣. {saison or 'Qui sedes ad déxteram Patris'}")]
-        return [capitule, Partie('repons_bref', tuple(lignes), origine or ORDINAIRE),
-                Partie('verset', (Ligne(self._psautier('Prima Special', 'Versum')),), ORDINAIRE)]
+            return propre, 'propre'
+        if dox and dox[1] not in self.DOXOLOGIES_SANS_VERSET:
+            return self._psautier('Prima Special', f'Responsory {dox[1]}'), 'propre'
+        return None, ''
 
     def _capitule_de_petite_heure(self, latin: str) -> list[Optional[Partie]]:
         # RG 167 et 169 : la férie d'une fête garde son psautier, le reste vient de la fête
@@ -1083,11 +1097,8 @@ def heures(journee: R.Journee, lendemain: R.Journee) -> dict[str, list[Partie]]:
 NOMS = {'invitatoire': 'Invitatoire', 'hymne': 'Hymne', 'psaumes': 'Psaumes', 'versets': 'Verset', 'lecons': 'Leçons',
         'capitule': 'Capitule', 'repons_bref': 'Répons bref', 'verset': 'Verset', 'oraison': 'Oraison',
         'christus': 'Avant l’oraison', 'memoires': 'Mémoires', 'preces': 'Prières', 'lecon_breve': 'Leçon brève',
-        'finale': 'Antienne à la Sainte Vierge', 'litanies': 'Litanies'}
+        'finale': 'Antienne à la Sainte Vierge', 'litanies': 'Litanies', 'suffrage': 'Suffrage'}
 CANTIQUES = {'laudes': 'Benedictus', 'vepres': 'Magnificat', 'complies': 'Nunc dimittis'}
-SOIRS_DU_TRIDUUM = {(4, 'vepres'): 'omises par ceux qui assistent à la messe du soir',
-                    (5, 'vepres'): 'omises par ceux qui assistent à l’action liturgique',
-                    (6, 'complies'): 'seulement pour ceux qui n’assistent pas à la vigile pascale'}
 NOCTURNES = ('1er nocturne', '2e nocturne', '3e nocturne')
 
 
@@ -1124,7 +1135,7 @@ def mettre_en_forme(office: Office, soir: Soir, du_jour: dict[str, list[Partie]]
                         ligne['response'] = r.texte
             if p.code == 'oraison' and p.texte == oraison and heure != 'laudes':
                 lignes = [{'text': '', 'note': 'Comme à laudes'}]
-            if p.code == 'memoires':
+            if p.code in ('memoires', 'suffrage'):
                 lignes = [{'heading': l.note, 'text': l.texte or 'Au propre du diocèse'} for l in p.lignes]
             if heure == 'matines' and p.code in ('psaumes', 'versets', 'lecons') and len(repons) == 9:
                 pas = max(1, len(lignes) // 3)
@@ -1142,7 +1153,7 @@ def mettre_en_forme(office: Office, soir: Soir, du_jour: dict[str, list[Partie]]
         elif heure == 'vepres' and soir.premieres:
             forme = soir.forme
         elif office.triduum:
-            forme = SOIRS_DU_TRIDUUM.get((office.feria, heure), '')
+            forme = office.SOIRS_DU_TRIDUUM.get((office.feria, heure), '')
         resultat.append({'id': heure, 'name': HEURES[heure], 'form': forme, 'parts': blocs})
 
     notices = list(dict.fromkeys(filter(None, map(_reserve, (office, soir.office)))))

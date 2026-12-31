@@ -18,6 +18,8 @@ _GARDEES = re.compile(
     r"|Sexta|Nona|Completorium|Matutinum \d+|[123])|Psalmi Matutinum|Nocturn [123] Versum"
     r"|Lectio(?:[1-9]|94| M\d\d| Prima)(?: in \d loco)?|Responsory[1-9](?: 1960)?|Capitulum (?:Laudes|Sexta|Nona|Vespera|Vespera 1)"
     r"|Versum (?:[123]|Prima|Tertia|Sexta|Nona)|Responsory Breve (?:Tertia|Sexta|Nona)|Oratio(?:W| [123])?")
+# Avant 1955 : la neuvième leçon d'un saint dont on ne fait que mémoire
+_GARDEES_AVANT_1955 = re.compile(r"Lectio93|Lectio Vigilia")
 _REFERENCE = re.compile(r'!\s*((?:[1-4]\.? )?[A-Z][\w.]+ \d+[:;,].*)')
 _EVANGILE = re.compile(r'(?:Matt|Marc|Luc|Joann?)\w*\.? \d')
 
@@ -125,10 +127,15 @@ def psautier(depot: DepotDO, nom: str, version: str, contexte: Contexte) -> dict
     return resultat
 
 
+def _avant_1955(version: str) -> bool:
+    return not re.search('1955|1960', version)
+
+
 def parties(depot: DepotDO, nom: str, version: str, contexte: Contexte) -> dict:
     resultat = {}
     for section in depot.noms_des_sections(nom, version, contexte):
-        if _GARDEES.fullmatch(section) or section.startswith('Special '):
+        if _GARDEES.fullmatch(section) or section.startswith('Special ') \
+                or _avant_1955(version) and _GARDEES_AVANT_1955.fullmatch(section):
             lignes = depot.texte(nom, section, version, contexte)
             if lignes and (partie := reduire(section, lignes)):
                 resultat[section] = partie
@@ -144,6 +151,17 @@ def dimanche_commemore(depot: DepotDO, nom: str, version: str, contexte: Context
         for section, debut in ((f'Ant {n}', 'Ant. '), (f'Versum {n}', 'V. ')):
             resultat[section] = reduire(section, [next(l for l in lignes if l.startswith(debut)).removeprefix('Ant. ')])
         resultat['Oratio'] = reduire('Oratio', lignes[lignes.index('$Oremus') + 1:])
+    return resultat
+
+
+def suffrages(depot: DepotDO, version: str, contexte: Contexte) -> dict:
+    """Suffrage des saints, et mémoire de la croix au temps pascal : [antienne, verset, oraison]"""
+    resultat = {}
+    for section in ('Suffragium Divino', 'Suffragium Divino1', 'Suffragium Paschale'):
+        lignes = [l.strip() for l in depot.texte('Psalterium/Special/Major Special', section, version, contexte) or []]
+        resultat[section] = [reduire(nom, [next(l for l in lignes if l.startswith(debut)).removeprefix('Ant. ')])
+                             for nom, debut in (('Ant 1', 'Ant. '), ('Versum 1', 'V. '))] \
+            + [reduire('Oratio', lignes[lignes.index('$Oremus') + 1:])]
     return resultat
 
 

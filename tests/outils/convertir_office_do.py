@@ -5,6 +5,7 @@
 
     usage : python -I tests/outils/convertir_office_do.py <dossier des pages AAAA-MM-JJ.txt> <année> <sortie.tsv>
 
+    La colonne « suffrage » n'est que dans les tableaux de 1954 : les rubriques suivantes n'en ont plus.
     Dans une case, « / » sépare les antiennes, versets, leçons, répons ou mémoires ; « | » les éléments de l'un d'eux.
 """
 import html
@@ -15,7 +16,7 @@ from pathlib import Path
 HEURES = {'Matutinum': 'matines', 'Laudes': 'laudes', 'Prima': 'prime', 'Tertia': 'tierce', 'Sexta': 'sexte',
           'Nona': 'none', 'Vespera': 'vepres', 'Completorium': 'complies'}
 PARTIES = ('invitatoire', 'hymne', 'psaumes', 'versets', 'lecons', 'repons', 'capitule', 'repons_bref', 'verset',
-           'cantique', 'oraison', 'memoires', 'preces', 'lecon_breve', 'finale')
+           'cantique', 'oraison', 'memoires', 'preces', 'lecon_breve', 'finale', 'suffrage')
 LONGUEUR = 32
 
 
@@ -116,7 +117,10 @@ def heures(page: str) -> dict:
         elif heure == 'complies' and (visita := next((l for l in lignes if l.startswith('Vísita, quǽsumus')), None)):
             h['oraison'] = court(visita)  # au Triduum, sans titre
         elif section.startswith('Preces') and 'omittuntur' not in section:
-            h['preces'] = 'oui'
+            # « oui » : fériales, avec ou sans celles du dimanche ; un premier titre annonce parfois les deux
+            h['preces'] = 'oui' if not section.startswith('Preces Dominicales') else h.get('preces', 'dominicales')
+        elif section.startswith('Suffragium') and titre:
+            h['suffrage'] = '|'.join(court(t) for t in (antiennes[0], versets[0], corps[corps.index('Orémus.') + 1]))
         elif section.startswith('Antiphona finalis') and titre:
             h['finale'] = court(corps[0])
     return resultat

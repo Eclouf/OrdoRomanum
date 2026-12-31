@@ -110,13 +110,14 @@ def test_rubriques_de_1955():
 
 
 def test_rubriques_de_1954():
-    """Le calendrier et les vêpres seuls : les heures et la messe restent annoncées comme à venir."""
     jours = lire('/api/annee?year=2026&rubrics=1954')['days']
     assert len(jours) == 365 and all(j['title'] and j['color'] and j['degree'] is None for j in jours)
     jour = lire('/api/jour?date=2026-08-18&rubrics=1954')
     assert (jour['title'], jour['rank']) == ('4e jour dans l’octave de l’Assomption', 'Semi-double')
-    assert jour['office']['hours'] == jour['masses'] == jour['mass_notes'] == [] and 'pas encore' in jour['office']['notices'][0]
-    assert [l['label'] for l in jour['summary']] == ['Vêpres', 'Mémoires à vêpres'] and jour['martyrology']
+    assert [h['id'] for h in jour['office']['hours']] == ['matines', 'laudes', 'prime', 'tierce', 'sexte', 'none', 'vepres', 'complies']
+    assert jour['masses'] and jour['summary'][0]['label'] == 'Messe' and jour['martyrology']
+    laudes = lire('/api/jour?date=2026-07-09&rubrics=1954')['office']['hours'][1]       # RB XXXV, 1
+    assert 'Suffrage' in [p['name'] for p in laudes['parts']]
 
 
 def test_messe_d_un_diocese():

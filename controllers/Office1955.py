@@ -120,7 +120,7 @@ class Office(O.Office):
             # La neuvième était celle d'un simple dont CN II, 21 ne garde que la mémoire
             lecons[8] = {'debut': 'Suite de la huitième leçon', 'titre': 'partagée en deux'}, 'propre'
         repons = [self._repons(n) for n in rangs]
-        if len(repons) == 9 and repons[6] in repons[:3]:
+        if self.livret.pascal and len(repons) == 9 and repons[6] in repons[:3]:
             repons[6] = self.livret.parties('Commune/C1p')['Responsory2']   # au temps pascal, au lieu du répété
         if self.te_deum:
             repons[-1] = 'Te Deum'

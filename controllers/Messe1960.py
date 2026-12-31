@@ -310,6 +310,10 @@ class Missel:
             return "Communicántes de l'Épiphanie"
         return "Communicántes de l'Ascension" if s == 'Pasc5' and office.feria == 4 else ''
 
+    @staticmethod
+    def a_une_sequence(office: Office, formulaire: Formulaire) -> bool:
+        return 'Sequentia' in formulaire.regles
+
     def _memoire(self, nom: Optional[str], jour: date, titre: str, commun: Optional[str] = None, reserve: str = '',
                  inscrites: Optional[dict] = None) -> Ligne:
         """Collecte, secrète et postcommunion d'une commémoraison. `inscrites` : celles que donne la messe du jour."""
@@ -365,7 +369,7 @@ class Missel:
             Partie('memoires', tuple(du_jour)) if du_jour else None,
             _partie('epitre', formulaire.chercher('Lectio'), note=True),
             Partie('chants', tuple(Ligne(texte, CHANTS[genre]) for genre, texte in chants), origine) if chants else None,
-            _partie('sequence', formulaire.chercher('Sequentia')) if re.search('Sequentia', formulaire.regles) else None,
+            _partie('sequence', formulaire.chercher('Sequentia')) if self.a_une_sequence(office, formulaire) else None,
             _partie('evangile', formulaire.chercher('Evangelium'), note=True),
         ]
         avec_credo = self.credo(office, formulaire.commun) if not rogations else self.credo_aux_rogations(office)
@@ -459,7 +463,8 @@ NOMS = {'avant': 'Avant la messe', 'introit': 'Introït', 'gloria': 'Gloria', 'o
         'memoires': 'Mémoires', 'epitre': 'Épître', 'chants': 'Chants', 'sequence': 'Séquence', 'evangile': 'Évangile',
         'passion': 'Passion', 'credo': 'Credo', 'offertoire': 'Offertoire', 'secrete': 'Secrète', 'preface': 'Préface',
         'canon': 'Au canon', 'communion': 'Communion', 'postcommunion': 'Postcommunion', 'peuple': 'Sur le peuple',
-        'laudes': 'Laudes', 'deroulement': 'Ensuite', 'notes': 'À noter'}
+        'laudes': 'Laudes', 'vepres': 'Vêpres', 'oraisons': 'Oraisons du temps', 'deroulement': 'Ensuite', 'notes': 'À noter',
+        'rameaux': 'Bénédiction des rameaux', 'propheties': 'Prophéties'}
 
 
 def messes(journee: R.Journee) -> list[Messe]:
@@ -474,8 +479,8 @@ def presenter(messes_du_jour: list[Messe]) -> list[dict]:
         for p in messe.parties:
             lignes = []
             for l in p.lignes:
-                champs = {'heading': l.note if p.code == 'memoires' else '', 'psalm': l.psaume,
-                          'note': '' if p.code == 'memoires' else l.note, 'source': l.origine}
+                champs = {'heading': l.note if p.code in ('memoires', 'oraisons') else '', 'psalm': l.psaume,
+                          'note': '' if p.code in ('memoires', 'oraisons') else l.note, 'source': l.origine}
                 lignes.append({'text': l.texte} | {k: v for k, v in champs.items() if v})
                 if p.code == 'memoires' and not l.texte:
                     lignes[-1]['note'] = 'Au propre du diocèse'

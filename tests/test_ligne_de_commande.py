@@ -57,8 +57,9 @@ def test_rubriques_de_1954(lancer):
     sortie = lancer('calendar', '2026', '--rubriques', '1954')
     assert 'rubriques de 1954' in sortie and '2026-01-16  Semid.     Rouge   Saint Marcel' in sortie
     simple = lancer('ordinarium', '2026-08-18', '--rubriques', '1954', '--simple')
-    assert 'pas encore' in simple and 'Mémoires à vêpres : 4e jour dans l’octave de l’Assomption' in simple
-    lancer('ordinarium', '2026-08-18', '--rubriques', '1954')
+    assert 'pas encore' not in simple and 'à vêpres, 4e jour dans l’octave de l’Assomption' in simple
+    detail = lancer('ordinarium', '2026-07-09', '--rubriques', '1954')
+    assert 'Suffrage' in detail and 'MATINES (1 nocturne, 9 psaumes, 3 leçons)' in detail
 
 
 def test_calendar_json(lancer):
