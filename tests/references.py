@@ -15,6 +15,7 @@ RUBRIQUES = ('1888', '1906', '1939', '1954', '1955', '1960')
 ANNEES = (2008, 2024, 2025, 2026, 2038)
 ANNEES_OFFICE = (2024, 2026, 2027, 2038)  # office heure par heure et messe, 1960
 ANNEES_1955 = (2024, 2026, 2038)          # office heure par heure et messe, 1955
+ANNEES_MEMOIRES_1954 = (2024, 2026, 2038)
 ANNEES_1960 = (2000, *ANNEES[:1], 2011, 2023, *ANNEES[1:])  # trois années de plus pour le moteur
 
 
@@ -44,6 +45,18 @@ def office_1955(annee: int) -> list[dict]:
 def office_1954() -> list[dict]:
     """Ce que le décret de 1955 garde et que la version de 1955 de Divinum Officium n'a plus (voir README)."""
     return _lire(DO / '1954' / 'office_2026.tsv')
+
+
+@lru_cache(maxsize=None)
+def memoires_1954(annee: int) -> list[dict]:
+    """Titres des mémoires de laudes et de vêpres, une ligne par heure."""
+    return _lire(DO / '1954' / f'memoires_{annee}.tsv')
+
+
+@lru_cache(maxsize=None)
+def calendrier_1957() -> dict[str, str]:
+    """Calendrier du missel de 1957, encore celui d'avant le décret : MM-JJ -> texte latin."""
+    return {ligne['jour']: ligne['texte'] or '' for ligne in _lire(REFERENCE / 'missel_1957' / 'calendrier.tsv')}
 
 
 @lru_cache(maxsize=None)

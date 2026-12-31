@@ -62,7 +62,7 @@ def raison(j: R.Journee, colonne: str, reference: str) -> str | None:
 def _raison_des_memoires(j: R.Journee, reference: str) -> str | None:
     if reference.startswith('Pro Papa'):
         return 'MR, messes diverses : ni l’élection ni le couronnement du Pape n’ajoutent d’oraison à la messe du jour'
-    if j.jour == litanies_majeures(j.jour.year) or re.fullmatch('Pasc5', semaine(j.jour)) and j.jour.weekday() in (0, 1, 2):
+    if j.jour == litanies_majeures(j.jour.year, avant_1960=True) or re.fullmatch('Pasc5', semaine(j.jour)) and j.jour.weekday() in (0, 1, 2):
         return 'MR, AV V : mémoire des Rogations'
     attendues = [m.split('|') for m in reference.split(' / ')]
     if any(not all(m) for m in attendues):

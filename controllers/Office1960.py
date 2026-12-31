@@ -86,10 +86,13 @@ def paques(annee: int) -> date:
                 if ident == 'easter_sunday')
 
 
-def litanies_majeures(annee: int) -> date:
-    """RG 80 : le 25 avril ; le mardi de Pâques si ce jour est Pâques ou son lendemain."""
+def litanies_majeures(annee: int, avant_1960: bool = False) -> date:
+    """
+    RG 80 : le 25 avril ; le mardi de Pâques si ce jour est Pâques ou son lendemain.
+    Avant 1960, si c'est Pâques seulement (MR 1957, In Litaniis majoribus : « si hoc Festum in diem Paschae inciderit »).
+    """
     ecart = (date(annee, 4, 25) - paques(annee)).days
-    return date(annee, 4, 25) if ecart not in (0, 1) else paques(annee) + timedelta(2)
+    return date(annee, 4, 25) if ecart not in ((0,) if avant_1960 else (0, 1)) else paques(annee) + timedelta(2)
 
 
 def feria(jour: date) -> int:
@@ -797,7 +800,8 @@ class Office:
         parties.append(self.oraison(heure, n))
         if memoires:
             parties.append(Partie('memoires', tuple(memoires)))
-        if heure == 'laudes' and self.jour == litanies_majeures(self.jour.year):  # RG 84
+        majeures = litanies_majeures(self.jour.year, avant_1960=self.rubriques != '1960')
+        if heure == 'laudes' and self.jour == majeures:         # RG 84
             parties.append(Partie('litanies', (Ligne('Litaníæ Sanctórum'),), "s'il n'y a pas de procession"))
         return parties
 

@@ -67,7 +67,7 @@ class Jour:
         if partie == 'lecon_breve' and c.nature in (R.FETE, R.SAMEDI):
             return 'AV I, 5 ; RB XV, 3 : aux fêtes, le capitule de none'
         if (partie, heure) in (('psaumes', 'laudes'), ('finale', 'complies')) and (
-                self.jour == litanies_majeures(self.jour.year) or re.fullmatch('Pasc5-[123]', self.office.semaine + f'-{self.office.feria}')):
+                self.jour == litanies_majeures(self.jour.year, avant_1960=True) or re.fullmatch('Pasc5-[123]', self.office.semaine + f'-{self.office.feria}')):
             return 'Divinum Officium mêle les litanies à l’office'
         if heure in PETITES and partie == 'psaumes':
             if self.office.feria == 0 and c.nature == R.FETE and c.rite > R.PREMIERE:

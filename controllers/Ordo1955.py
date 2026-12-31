@@ -164,13 +164,14 @@ def _rite(entree: dict) -> int:
 
 class Ordo1955:
     """Mêmes méthodes que controllers.Ordinarium.Ordination ; seul le calendrier universel existe en 1955."""
+    rubrique, regles = '1955', R
 
     def __init__(self) -> None:
         cm = ControllerManager()
         self.temporal_ctrl = cm.get_temporal_ctrl()
         self.sanctoral_ctrl = cm.get_sanctoral_ctrl()
         self.diocese_ctrl = cm.get_diocese_ctrl()
-        self._annee = lru_cache(maxsize=16)(lambda annee: R.Annee(annee, lru_cache(maxsize=400)(self._celebrations)))
+        self._annee = lru_cache(maxsize=16)(lambda annee: self.regles.Annee(annee, lru_cache(maxsize=400)(self._celebrations)))
 
     # --- Célébrations d'un jour ---
 
@@ -328,7 +329,7 @@ class Ordo1955:
     def verifier(self, country: str, diocese: str, congregation: str = '') -> None:
         self.diocese_ctrl.verifier(country, diocese)
         if diocese or congregation or country and self.diocese_ctrl.a_des_fetes(country):
-            raise ValueError('Rubriques de 1955 : seul le calendrier universel est disponible, '
+            raise ValueError(f'Rubriques de {self.rubrique} : seul le calendrier universel est disponible, '
                              'les calendriers propres sont ceux de 1960.')
 
     def journee(self, country: str, diocese: str, congregation: str, day: date) -> R.Journee:
@@ -336,7 +337,7 @@ class Ordo1955:
         return self._annee(day.year).journee(date(day.year, day.month, day.day))
 
     def vepres(self, day: date) -> R.Vepres:
-        return R.vepres(self.journee('', '', '', day), self.journee('', '', '', day + timedelta(1)))
+        return self.regles.vepres(self.journee('', '', '', day), self.journee('', '', '', day + timedelta(1)))
 
     def office(self, country: str, diocese: str, congregation: str, day: datetime) -> dict:
         """
@@ -347,13 +348,13 @@ class Ordo1955:
         from controllers.Ordinarium import date_du_sanctoral
         j = self.journee(country, diocese, congregation, day)
         v = self.vepres(day)
-        long_, court = rite(j.office)
+        long_, court = self._rite(j.office)
         propre = date_du_sanctoral(j.jour)
         fiche = self.sanctoral_ctrl.get_fest(datetime(propre.year, propre.month, propre.day)) if propre else None
         memoires = [c.titre for c in j.commemoraisons]
         return {
             'title': j.office.titre, 'degree': None, 'rank': long_, 'rank_short': court, 'category': None,
-            'color': self.sanctoral_ctrl.color_dao.get_by_id(couleur(j.office, j.jour)),
+            'color': self.sanctoral_ctrl.color_dao.get_by_id(self._couleur(j)),
             'commemorations': [{'title': c.titre, 'lauds_only': c.laudes_seules, 'privileged': c.privilegiee}
                                for c in j.commemoraisons],
             'com': '; '.join(memoires), 'mass': {'commemoration': '; '.join(memoires)},
@@ -364,6 +365,12 @@ class Ordo1955:
             'transferred_from': j.transferee_du.isoformat() if j.transferee_du else None,
             'martyrology': (fiche or {}).get('martyrology'),
         }
+
+    _rite = staticmethod(rite)
+
+    @staticmethod
+    def _couleur(j: R.Journee) -> int:
+        return couleur(j.office, j.jour)
 
     @staticmethod
     def _phrase(v: R.Vepres) -> str:
@@ -378,7 +385,7 @@ class Ordo1955:
         if j.au_choix:
             notes.append(f"Au choix, hors du chœur : l'office et la messe de « {j.au_choix.titre} » "
                          '(Cum nostra hac aetate, II, 22).')
-        if j.jour == litanies_majeures(j.jour.year):
+        if j.jour == litanies_majeures(j.jour.year, avant_1960=True):
             notes.append('Litanies majeures : la mémoire des Rogations ne s\'omet jamais à la messe (III, 2).')
         for c in self._annee(j.jour.year).empechees(j.jour):
             if c.rite == R.PREMIERE and j.office.ident.startswith('Adv'):

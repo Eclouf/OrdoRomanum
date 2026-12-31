@@ -187,6 +187,7 @@ Lecteur = Callable[[date], list]
 
 class Annee:
     """Résout les jours d'une année, transferts compris. `lire(jour)` donne les célébrations inscrites à ce jour."""
+    resoudre = staticmethod(resoudre)
 
     def __init__(self, annee: int, lire: Lecteur) -> None:
         self.annee, self._lire = annee, lire
@@ -195,7 +196,7 @@ class Annee:
         self._transferer()
 
     @staticmethod
-    def _libre(jour: date, presentes: list[Celebration]) -> bool:
+    def _libre(jour: date, presentes: list[Celebration], fete: Optional[Celebration] = None) -> bool:
         """AV IV, 3 : ni double de 1re ou de 2e classe, ni dimanche, ni jour privilégié."""
         return jour.weekday() != 6 and min(presentes, key=lambda c: c.place).place[0] > 5
 
@@ -205,8 +206,8 @@ class Annee:
         jour = date(self.annee, 1, 1)
         while jour.year == self.annee:
             presentes = self._lire(jour)
-            if attente and self._libre(jour, presentes):
-                choisie = min(attente, key=lambda a: a[0].noblesse)
+            choisie = next((a for a in sorted(attente, key=lambda a: a[0].noblesse) if self._libre(jour, presentes, a[0])), None)
+            if choisie:
                 attente.remove(choisie)
                 self._ajouts[jour] = choisie
             office = min(presentes, key=lambda c: c.place)
@@ -223,7 +224,7 @@ class Annee:
     def journee(self, jour: date) -> Journee:
         celebrations = [c for c in self._lire(jour) if c.ident not in self._retraits.get(jour, ())]
         ajout, origine = self._ajouts.get(jour, (None, None))
-        return resoudre(jour, celebrations + ([ajout] if ajout else []), origine)
+        return self.resoudre(jour, celebrations + ([ajout] if ajout else []), origine)
 
 
 # --- Concurrence ------------------------------------------------------------------------------

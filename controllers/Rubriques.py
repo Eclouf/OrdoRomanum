@@ -4,7 +4,7 @@
 """
 from functools import lru_cache
 
-RUBRIQUES = {'1960': 'de 1960', '1955': 'de 1955'}
+RUBRIQUES = {'1960': 'de 1960', '1955': 'de 1955', '1954': 'de 1954'}
 PAR_DEFAUT = '1960'
 
 
@@ -13,6 +13,9 @@ def _creer(rubriques: str):
     if rubriques == '1955':
         from controllers.Ordo1955 import Ordo1955
         return Ordo1955()
+    if rubriques == '1954':
+        from controllers.Ordo1954 import Ordo1954
+        return Ordo1954()
     from controllers.Ordinarium import Ordination
     return Ordination()
 

@@ -167,6 +167,7 @@ function voisin(date, texte) {
 }
 
 function afficherJour(jour) {
+  const detaillable = jour.office.hours.length > 0;   // pas encore pour les rubriques de 1954
   const memoires = jour.commemorations.map(c => el('li', {}, c.title,
     c.lauds_only && el('small', {}, ' (à laudes seulement)') || ''));
   $('jour').replaceChildren(
@@ -183,8 +184,8 @@ function afficherJour(jour) {
       ? [el('p', {}, 'Fête transférée du ' + DATE_LONGUE.format(enDate(jour.transferred_from)) + '.')] : []),
     ...rubrique('Mémoires', ...(memoires.length ? [el('ul', {}, ...memoires)] : [])),
     ...rubrique('Notes', ...(jour.notes ? [el('p', { className: 'notes' }, jour.notes)] : [])),
-    el('div', { className: 'titre-office' }, el('h3', {}, 'Messe et office'), choixDuMode(jour)),
-    ...(etat.simple ? abrege : detail)(jour),
+    el('div', { className: 'titre-office' }, el('h3', {}, detaillable ? 'Messe et office' : 'Office'), detaillable ? choixDuMode(jour) : null),
+    ...(etat.simple || !detaillable ? abrege : detail)(jour),
     ...(jour.martyrology.length
       ? [el('details', { className: 'martyrologe', open: ecranLarge.matches && !etat.simple }, el('summary', {}, 'Martyrologe'),
         ...jour.martyrology.map(t => el('p', {}, t)))] : []));

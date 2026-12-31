@@ -29,6 +29,10 @@ donc plus nombreux ; `ECARTS` les range par cause, chacune avec le texte qui tra
 que « Reduced - 1955 » a perdu (leçon brève de prime, dimanches des anciennes octaves, octave de Noël) se vérifie sur
 les offices de 1954.
 
+`test_rubriques_1954.py` compare l'ordo de 1954 au calendrier du missel de 1957, qui est encore celui d'avant le décret,
+puis à « Divino Afflatu - 1954 » : office, mémoires et vêpres sur cinq années, titre et ordre de chaque mémoire de
+laudes et de vêpres sur trois. `ECARTS` range les écarts par cause, avec le texte qui tranche.
+
 ## Fichiers de référence
 
 `reference/divinum_officium/` contient des résultats figés du projet
@@ -41,6 +45,9 @@ commit `12e1f4aa3d54dd2c6ba338758ef51cd54d8171c7`. Ils servent à vérifier, pas
 - `1955/` et `1960/office_<année>.tsv` : une ligne par heure, une colonne par partie ; textes coupés à 32 caractères.
 - `1955/` et `1960/messe_<année>.tsv` : une ligne par messe, une colonne par partie ; `A:` précède un verset de l'Allelúja.
 - `1954/office_2026.tsv` : mêmes colonnes, pour les seules heures dont `test_office_1955.py` a besoin.
+- `1954/memoires_<année>.tsv` : titres des mémoires de laudes et de vêpres, tirés des offices complets.
+- `missel_1957/calendrier.tsv` (hors de `divinum_officium/`) : calendrier du missel, un jour par ligne, tiré du texte du
+  missel par `outils/extraire_calendrier_1957.py`.
 - `semaines_2000_2050.tsv` : code de semaine de chaque date (`Adv1`, `Quad1`, `Pasc0`…) ; jour 0 = dimanche.
 
 | Dossier | Version de Divinum Officium |
@@ -68,6 +75,12 @@ Pour 1955, les sigles du code renvoient à :
 - `MR` : *Missale Romanum*, édition de 1957 : calendrier et propres.
   <https://www.documentacatholicaomnia.eu/03d/1957-01-17,_Absens,_Missale_Romanum_Ex_Decreto_Sacrosanti_Concilii_Tridentini_Restitutum,_LT.pdf>
 - couleurs : rubriques générales du missel, titre XVIII : <http://www.unavoce-ve.it/mr-rubricae=lat.htm>.
+
+Pour 1954, `AV`, `RB` et `MR` de même, et dans le même dossier de Divinum Officium :
+
+- `OCC` et `CONC` : les tables d'occurrence et de concurrence, `occurrence.jpg` et `concurrence.jpg`, recopiées chiffre à
+  chiffre dans `controllers/Rubriques1954.py` ;
+- `NOT` : `Notanda.txt`, les remarques qui les suivent.
 
 `reference/projet/martyrologes.json` contient l'empreinte des 40 martyrologes saisis dans le projet.
 Un test échoue si l'un d'eux est modifié.

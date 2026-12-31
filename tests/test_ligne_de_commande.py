@@ -53,6 +53,14 @@ def test_rubriques_de_1955(lancer):
     assert 'Ecce, advénit' in lancer('ordinarium', '2026-01-12', '--rubriques', '1955')
 
 
+def test_rubriques_de_1954(lancer):
+    sortie = lancer('calendar', '2026', '--rubriques', '1954')
+    assert 'rubriques de 1954' in sortie and '2026-01-16  Semid.     Rouge   Saint Marcel' in sortie
+    simple = lancer('ordinarium', '2026-08-18', '--rubriques', '1954', '--simple')
+    assert 'pas encore' in simple and 'Mémoires à vêpres : 4e jour dans l’octave de l’Assomption' in simple
+    lancer('ordinarium', '2026-08-18', '--rubriques', '1954')
+
+
 def test_calendar_json(lancer):
     jours = json.loads(lancer('calendar', '2024', '--diocese', 'strasbourg', '--format', 'json'))['days']
     assert len(jours) == 366 and all(j['title'] and j['degree'] and j['color'] for j in jours)

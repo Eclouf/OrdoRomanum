@@ -430,7 +430,8 @@ class Missel:
             fin = ' ; pas de dernier évangile (RG 510)' if (s, f) == ('Quad6', 0) else ''
             parties.append(Partie('notes', (Ligne(note=f'Après la cérémonie, on omet les prières au bas de l’autel (RG 424){fin}'),)))
         resultat = [Messe('messe', 'Messe', tuple(parties))]
-        if (jour == litanies_majeures(jour.year) or s == 'Pasc5' and f in (1, 2, 3)) and self.procession_permise(office):
+        majeures = litanies_majeures(jour.year, avant_1960=self.Formulaire.rubriques != '1960')
+        if (jour == majeures or s == 'Pasc5' and f in (1, 2, 3)) and self.procession_permise(office):
             resultat.append(Messe('messe-rogations', 'Messe des Rogations', self.composer(office, self.Formulaire(ROGATIONS, jour), rogations=True),
                                   'Là où se fait la procession ou une supplication (RG 346) ; en violet'))
         return resultat + self.au_choix(journee)

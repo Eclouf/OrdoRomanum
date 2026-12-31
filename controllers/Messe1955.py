@@ -94,7 +94,7 @@ class Missel(M.Missel):
         """CN III : les mémoires de l'office, et celle des Rogations aux jours des litanies."""
         jour, commemoraisons = journee.jour, list(journee.commemoraisons)
         lignes = [self._memoire_inscrite(journee, c) for c in commemoraisons]
-        majeures = jour == litanies_majeures(jour.year)
+        majeures = jour == litanies_majeures(jour.year, avant_1960=True)
         if not majeures and not (office.semaine == 'Pasc5' and office.feria in (2, 3)):
             return lignes                       # le lundi, l'office même en fait mémoire
         if office.c.privilegiee or self.nom(journee.office, jour) == ROGATIONS:

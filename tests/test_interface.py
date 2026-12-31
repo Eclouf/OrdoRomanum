@@ -97,7 +97,7 @@ def test_jour():
 
 
 def test_rubriques_de_1955():
-    assert [r['id'] for r in lire('/api/rubriques')] == ['1960', '1955']
+    assert [r['id'] for r in lire('/api/rubriques')] == ['1960', '1955', '1954']
     jours = lire('/api/annee?year=2025&rubrics=1955')['days']
     assert len(jours) == 365 and all(j['title'] and j['color'] and j['rank'] and j['degree'] is None for j in jours)
     jour = lire('/api/jour?date=2025-04-11&rubrics=1955')
@@ -107,6 +107,16 @@ def test_rubriques_de_1955():
     assert jour['vespers']['commemorations'][0] == 'Vendredi dans la semaine de la Passion' and jour['martyrology']
     # Sans précision, 1960 : les adresses déjà enregistrées gardent leur sens
     assert lire('/api/jour?date=2025-04-11') == lire('/api/jour?date=2025-04-11&rubrics=1960')
+
+
+def test_rubriques_de_1954():
+    """Le calendrier et les vêpres seuls : les heures et la messe restent annoncées comme à venir."""
+    jours = lire('/api/annee?year=2026&rubrics=1954')['days']
+    assert len(jours) == 365 and all(j['title'] and j['color'] and j['degree'] is None for j in jours)
+    jour = lire('/api/jour?date=2026-08-18&rubrics=1954')
+    assert (jour['title'], jour['rank']) == ('4e jour dans l’octave de l’Assomption', 'Semi-double')
+    assert jour['office']['hours'] == jour['masses'] == jour['mass_notes'] == [] and 'pas encore' in jour['office']['notices'][0]
+    assert [l['label'] for l in jour['summary']] == ['Vêpres', 'Mémoires à vêpres'] and jour['martyrology']
 
 
 def test_messe_d_un_diocese():
