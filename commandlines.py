@@ -783,14 +783,32 @@ def cmd_category(args: argparse.Namespace) -> None:
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 
+def _render_heures(heures: dict[str, Any]) -> str:
+    """Ce qu'il faut dire à chaque heure."""
+    lignes = list(heures['notices'])
+    for heure in heures['hours']:
+        lignes.append('\n' + _h(heure['name'].upper()) + (f" ({heure['form']})" if heure['form'] else ''))
+        for partie in heure['parts']:
+            source = f" [{partie['source']}]" if partie['source'] else ''
+            contenus = []
+            for l in partie['lines']:
+                contenu = ' – '.join(l[k] for k in ('psalm', 'text', 'note', 'source') if l.get(k))
+                contenus += [f"({l['heading']})"] if 'heading' in l else []
+                contenus.append(contenu + (f" ℟. {l['response']}" if 'response' in l else ''))
+            separateur = ' ' if len(contenus) == 1 else '\n      '
+            lignes.append(f"  {_lbl(partie['name'])}{source} :{separateur}" + separateur.join(contenus))
+    return '\n'.join(lignes)
+
+
 def cmd_ordinarium(args: argparse.Namespace) -> None:
     date = datetime.strptime(args.date, "%Y-%m-%d")
     ordination = Ordination()
     
     # Récupérer l'office pour la date donnée
     fest = ordination.office(args.country, args.diocese, args.congregation, date)
+    heures = ordination.heures(args.country, args.diocese, args.congregation, date.date())
     if args.format == 'json':
-        print(json.dumps(to_serializable(fest), ensure_ascii=False, indent=2))
+        print(json.dumps(to_serializable(fest | {'hours': heures}), ensure_ascii=False, indent=2))
     else:
         # Vérifier si c'est une fête temporelle ou sanctorale
         if fest.get('type') == 'temporal':
@@ -798,6 +816,7 @@ def cmd_ordinarium(args: argparse.Namespace) -> None:
         else:
             text = _render_sanctoral(None, fest)
         _print_text(text)
+        _print_text(_render_heures(heures))
 
 
 def main() -> None:

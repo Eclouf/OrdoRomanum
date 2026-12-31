@@ -8,6 +8,10 @@
     models/do/<rubrique>/sanctoral.json   MM-JJ -> office du jour, puis commémoraisons
     models/do/<rubrique>/temporal.json    code DO (Adv1-0, Quad3-2…) -> office
     models/do/<rubrique>/mobiles.json     fêtes du sanctoral sans date fixe
+    models/do/1960/offices.json           fichier DO -> parties de l'office : antiennes, psaumes, leçons, hymnes…
+                                          « careme » et « pascal » : parties qui changent en ces temps ;
+                                          « jour » : le jour même de la fête
+    models/do/1960/psautier.json          psautier et ordinaire : jour de la semaine et temps liturgique
     models/do/1960/martyrologe.json       MM-JJ -> martyrologe français
                                           02-29 est le jour intercalaire : DO le lit le 24 février des années
                                           bissextiles et décale d'un jour les 24 à 28 ; sans éloge en 1960
@@ -23,7 +27,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 
-from models.utils.do_parser import DepotDO, ErreurDO  # noqa: E402
+from models.utils.do_offices import lien, parties, psautier  # noqa: E402
+from models.utils.do_parser import DepotDO, ErreurDO, commun_pascal  # noqa: E402
 
 SORTIE = RACINE / 'models' / 'do'
 RUBRIQUES = {
@@ -74,6 +79,71 @@ def importer(depot: DepotDO, rubrique: str) -> tuple[dict, list[str]]:
     return {'sanctoral': sanctoral, 'temporal': temporal, 'mobiles': mobiles}, ecartes
 
 
+def temps_du_fichier(nom: str) -> str:
+    """Temps liturgique d'un fichier du temporal, tel que les conditions de DO le nomment."""
+    code = nom.partition('/')[2]
+    for debut, temps in {'Adv': 'Adventus', 'Nat': 'Nativitatis', 'Quadp': 'Septuagesimæ', 'Quad5': 'Passionis',
+                         'Quad6': 'Passionis', 'Quad': 'Quadragesimæ', 'Pasc0': 'Octava Paschæ',
+                         'Pasc7': 'Octava Pentecostes', 'Pasc6': 'Octava Ascensionis',
+                         'Pasc': 'post Octavam Paschæ', 'Pent': 'post Pentecosten'}.items():
+        if code.startswith(debut):
+            return temps
+    return ''
+
+
+def importer_offices(depot: DepotDO, tables: dict) -> tuple[dict, dict]:
+    """Parties de tous les offices du calendrier de 1960, des communs et des lectures d'août à novembre ; psautier."""
+    version = RUBRIQUES['1960']
+    a_lire = {e['source'] for l in tables['sanctoral'].values() for e in l}
+    a_lire |= {e['source'] for t in ('temporal', 'mobiles') for e in tables[t].values()}
+    latin = depot.www / 'horas' / 'Latin'
+    a_lire |= {f'Tempora/{p.stem}' for p in (latin / 'Tempora').glob('*.txt')
+               if re.fullmatch(r'(?:0[89]|1[01])\d-\d|Nat\d\d|Epi1-0a|Quad5-5', p.stem)}
+    a_lire |= {f'Commune/{p.stem}' for p in (latin / 'Commune').glob('C*.txt') if re.match(r'C\d', p.stem)}
+
+    def contexte(temps: str, jour: str = '') -> dict:
+        return {'tempore': temps, 'feria': '0', 'die': jour, 'ad': '', 'commune': ''}
+
+    offices = {}
+    while a_lire:
+        nom = min(a_lire)
+        a_lire.discard(nom)
+        if nom in offices:
+            continue
+        office = {'titre': depot.fiche(nom, version)['titre'] if depot.section(nom, 'Rank', version)[0] else None,
+                  'lien': lien(depot, nom, version),
+                  'parties': parties(depot, nom, version, contexte(temps_du_fichier(nom)))}
+        if not nom.startswith('Tempora'):
+            for cle, temps, premier, dernier in (('careme', 'Quadragesimæ', '01-18', '04-24'),
+                                                 ('pascal', 'post Octavam Paschæ', '03-22', '06-19')):
+                # Une fête à date fixe ne tombe en ces temps qu'entre ces dates
+                if (jour := re.match(r'Sancti/(\d\d-\d\d)', nom)) and not premier <= jour[1] <= dernier:
+                    continue
+                autres = parties(depot, nom, version, contexte(temps))
+                if change := {s: p for s, p in autres.items() if p != office['parties'].get(s)}:
+                    office[cle] = change
+        if nom == 'Sancti/01-06':  # le jour de la fête et non dans les offices qui en dépendent
+            autres = parties(depot, nom, version, contexte('', 'Epiphaniæ'))
+            office['jour'] = {s: p for s, p in autres.items() if p != office['parties'].get(s)}
+        offices[nom] = office
+        if office['lien']:
+            a_lire |= {f for f in (office['lien'][1], commun_pascal(office['lien'][1])) if depot.existe(f)}
+
+    livre = {}
+    for nom in ('Psalmi/Psalmi major', 'Psalmi/Psalmi matutinum', 'Psalmi/Psalmi minor', 'Special/Major Special',
+                'Special/Matutinum Special', 'Special/Minor Special', 'Special/Prima Special'):
+        livre[nom.split('/')[1]] = psautier(depot, f'Psalterium/{nom}', version, contexte(''))
+        samedi = psautier(depot, f'Psalterium/{nom}', version, contexte('') | {'feria': '7'})
+        livre[nom.split('/')[1]] |= {f'{s} samedi': p for s, p in samedi.items() if p != livre[nom.split('/')[1]].get(s)}
+    # Cantiques : « (Canticum David * 1 Par. 29:10-13) »
+    livre['Cantiques'] = {}
+    for n in range(210, 234):
+        if chemin := next((latin / 'Psalterium' / 'Psalmorum').glob(f'Psalm{n}.txt'), None):
+            if m := re.match(r'\((.*?) \* (.*)\)', depot.lire(chemin)[0]):
+                livre['Cantiques'][str(n)] = f'{m[1]}, {m[2]}'
+    return dict(sorted(offices.items())), livre
+
+
 def ecrire(chemin: Path, donnees: dict) -> None:
     """Une entrée par ligne : les différences entre deux imports restent lisibles."""
     lignes = [f'{json.dumps(cle)}: {json.dumps(valeur, ensure_ascii=False)}' for cle, valeur in donnees.items()]
@@ -95,6 +165,8 @@ def main() -> None:
         ecartes += rejets
     jours = sorted(p.stem for p in (depot.www / 'horas' / 'Latin' / 'Martyrologium').glob('[0-1]?-??.txt'))
     resultats['1960']['martyrologe'] = {j: depot.martyrologe(j, RUBRIQUES['1960']) for j in jours}
+
+    resultats['1960']['offices'], resultats['1960']['psautier'] = importer_offices(depot, resultats['1960'])
 
     for rubrique, tables in resultats.items():
         for nom, donnees in tables.items():

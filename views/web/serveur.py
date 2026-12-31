@@ -76,14 +76,14 @@ def annee(demande: dict) -> dict:
 def jour(demande: dict) -> dict:
     """Tout ce que l'on sait d'un jour, prêt à afficher : les champs vides sont omis."""
     from controllers.Ordinarium import separer_memoires
+    pays, diocese = demande.get('country', ''), demande.get('diocese', '')
     try:
         quand = date.fromisoformat(demande.get('date', ''))
     except ValueError:
         raise Refus(400, 'Date illisible.') from None
     if quand.year not in ANNEES:
         raise Refus(400, f"L'année doit être comprise entre {ANNEES[0]} et {ANNEES[-1]}.")
-    fete = ordination().office(demande.get('country', ''), demande.get('diocese', ''), '',
-                               datetime(quand.year, quand.month, quand.day))
+    fete = ordination().office(pays, diocese, '', datetime(quand.year, quand.month, quand.day))
     messe = fete['mass']
 
     def lignes(*paires) -> list[dict]:
@@ -94,9 +94,7 @@ def jour(demande: dict) -> dict:
         **{k: fete[k] for k in ('title', 'degree', 'commemorations', 'transferred_from')},
         'color': getattr(fete['color'], 'label', None),
         'category': getattr(fete.get('category'), 'label', None),
-        'office': lignes(('Commun', fete.get('office')), ('Matines', fete.get('matins')),
-                         ('Laudes', separer_memoires(fete['lauds'])[0]), ('Prime', fete.get('prime')),
-                         ('Petites heures', fete.get('little_hours')), ('Complies', fete.get('compline'))),
+        'office': ordination().heures(pays, diocese, '', quand),
         'mass': lignes(('Messe', messe.get('title')), ('Gloria', messe.get('gloria')), ('Credo', messe.get('credo')),
                        ('Préface', messe.get('preface')), ('À noter', messe.get('notes'))),
         'vespers': {'of': fete['vespers_of'], 'text': separer_memoires(fete['vespers'])[0].strip(' .'),

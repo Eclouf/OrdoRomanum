@@ -112,6 +112,27 @@ main {
 .martyrologe p { font-family: var(--serif); font-size: 17px; line-height: 1.55; max-width: 66ch; margin-top: 8px; }
 .notes { white-space: pre-line; }
 
+/* Office, heure par heure */
+.heures {
+  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px;
+  margin: 6px -28px 0; padding: 8px 28px; background: var(--carte); border-bottom: 1px solid var(--trait);
+}
+.heures button { font-size: 14px; padding: 4px 9px; min-height: 32px; }
+.heure { scroll-margin-top: 90px; }
+.heure h4 { font: 600 18px/1.3 var(--serif); margin: 20px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--trait); }
+.heure h4 small { margin-left: 10px; font-family: system-ui, "Segoe UI", sans-serif; font-weight: 400; }
+.heure dl { grid-template-columns: 150px minmax(0, 1fr); gap: 7px 16px; }
+.heure dt { color: var(--encre); font-size: 15px; }
+.heure dt small { display: block; font-size: 13px; line-height: 1.35; }
+.heure dd { white-space: normal; overflow-wrap: anywhere; }
+.a-dire > * { margin-right: 10px; }
+.a-dire [lang] { font-family: var(--serif); font-size: 17px; }
+.reference { color: var(--doux); font-size: 14px; font-variant-numeric: tabular-nums; }
+.a-dire .repons { display: block; padding-left: 16px; }
+.nocturne { color: var(--rubrique); font-size: 14px; }
+.nocturne:not(:first-child) { margin-top: 6px; }
+.reserve { border-left: 3px solid var(--rubrique); padding-left: 10px; margin-top: 6px; }
+
 /* Écran large : la liste et le jour défilent chacun de leur côté */
 @media screen and (min-width: 861px) {
   body { display: flex; flex-direction: column; height: 100vh; }
@@ -128,6 +149,8 @@ main {
   main { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   .jour { order: -1; padding: 16px 18px 20px; }
   .jour h2 { font-size: 25px; }
+  .heures { margin: 6px -18px 0; padding: 8px 18px; }
+  .heure dl { grid-template-columns: 104px minmax(0, 1fr); gap: 7px 12px; }
 }
 
 @media print {

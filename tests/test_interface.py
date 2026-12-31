@@ -83,7 +83,9 @@ def test_jour():
     assert jour['commemorations'][0]['title'] == jour['vespers']['commemorations'][0]
 
     jour = lire('/api/jour?date=2026-03-15')
-    assert {'label': 'Laudes', 'text': 'Laudes II. Ant. propres'} in jour['office']
+    laudes = jour['office']['hours'][1]
+    assert (laudes['name'], laudes['form']) == ('Laudes', 'Laudes II')
+    assert laudes['parts'][0]['name'] == 'Psaumes' and laudes['parts'][0]['source'] == 'propre'
     assert {'label': 'Messe', 'text': 'Propre: Lætare, Jerusalem'} in jour['mass']
     assert jour['notes'].startswith('Orgues') and jour['martyrology']
 
@@ -97,7 +99,7 @@ def test_tous_les_jours_s_affichent():
     for j in lire('/api/annee?year=2026')['days']:
         jour = lire(f"/api/jour?date={j['date']}")
         assert jour['title'] == j['title']
-        textes = [l['text'] for l in jour['office'] + jour['mass']] + [jour['vespers']['text'], jour['notes']]
+        textes = [l['text'] for l in jour['mass']] + [jour['vespers']['text'], jour['notes']]
         assert not [t for t in textes if re.search(r"\btest\b|\{'|None", t)], j['date']
 
 

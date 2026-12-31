@@ -39,6 +39,9 @@ ECARTS = {
     '2000-09-22': {'commémoraisons'}, '2000-09-23': {'commémoraisons'}, '2011-09-23': {'commémoraisons'},
     '2023-03-04': {'commémoraisons'}, '2023-09-22': {'commémoraisons'}, '2023-09-23': {'commémoraisons'},
     '2026-09-23': {'commémoraisons'}, '2038-09-22': {'commémoraisons'},
+    # RG 108 et 109 a : le dimanche remplacé par une fête se commémore dès les premières vêpres ; office DO
+    '2008-06-28': {'vêpres'}, '2024-09-28': {'vêpres'}, '2024-12-07': {'vêpres'}, '2025-06-28': {'vêpres'},
+    '2026-10-31': {'vêpres'}, '2038-08-14': {'vêpres'},
 }
 TEMPS = re.compile(r'(Feria|Sabbato|Dominica|Di\w+ \w+ Januarii)\b')
 

@@ -13,6 +13,7 @@ DO = REFERENCE / 'divinum_officium'
 
 RUBRIQUES = ('1888', '1906', '1939', '1954', '1955', '1960')
 ANNEES = (2008, 2024, 2025, 2026, 2038)
+ANNEES_OFFICE = (2024, 2026, 2027, 2038)  # office heure par heure, 1960
 ANNEES_1960 = (2000, *ANNEES[:1], 2011, 2023, *ANNEES[1:])  # trois années de plus pour le moteur
 
 
@@ -25,6 +26,12 @@ def _lire(chemin: Path) -> list[dict]:
 def ordo(rubrique: str, annee: int) -> dict[str, dict]:
     """Ordo de référence : date ISO -> ligne."""
     return {ligne['date']: ligne for ligne in _lire(DO / rubrique / f'{annee}.tsv')}
+
+
+@lru_cache(maxsize=None)
+def office(annee: int) -> list[dict]:
+    """Office complet de 1960 : une ligne par heure."""
+    return _lire(DO / '1960' / f'office_{annee}.tsv')
 
 
 @lru_cache(maxsize=None)

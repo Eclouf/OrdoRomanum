@@ -4,11 +4,14 @@
 
     Lit les fiches du temporal, du sanctoral, du diocèse et de la congrégation, et laisse
     Rubriques1960 décider de l'office, des commémoraisons, des transferts et des vêpres.
+    Office1960 donne ensuite ce qu'il faut dire à chaque heure.
 """
 import re
+from dataclasses import replace
 from datetime import date, datetime, timedelta
 from functools import lru_cache
 
+from controllers import Office1960
 from controllers import Rubriques1960 as R
 from controllers.ControllerManager import ControllerManager
 
@@ -98,9 +101,11 @@ class Ordination:
         propre = date_du_sanctoral(jour)
         if propre:
             ident = propre.strftime('%m-%d')
+            universelle = None
             fiche = self.sanctoral_ctrl.get_fest(datetime(propre.year, propre.month, propre.day))
             if fiche:
-                celebrations.append(self._celebration(ident, fiche, nature_du_sanctoral(ident, fiche['title'])))
+                universelle = self._celebration(ident, fiche, nature_du_sanctoral(ident, fiche['title']))
+                celebrations.append(universelle)
 
             propres = self.diocese_ctrl.fetes(country, diocese, propre)
             fiche = self.congregation_ctrl.calendar_congregation(congregation, quand)
@@ -108,8 +113,10 @@ class Ordination:
                 propres.append((congregation, fiche))
             for calendrier, fiche in propres:
                 ident = f'{calendrier}/{propre:%m-%d}'
-                celebrations.append(self._celebration(ident, fiche, nature_du_sanctoral(ident, fiche['title']),
-                                                      particuliere=True))
+                particuliere = self._celebration(ident, fiche, nature_du_sanctoral(ident, fiche['title']), particuliere=True)
+                if universelle and universelle.nom == particuliere.nom:
+                    particuliere = replace(particuliere, universel=universelle.ident)
+                celebrations.append(particuliere)
 
         # RG 78 : la Vierge le samedi, quand l'office serait d'une férie de 4e classe
         if jour.weekday() == 5:
@@ -168,6 +175,11 @@ class Ordination:
         fiche = self.sanctoral_ctrl.get_fest(datetime(propre.year, propre.month, propre.day)) if propre else None
         fest['martyrology'] = (fiche or {}).get('martyrology')
         return fest
+
+    def heures(self, country: str, diocese: str, congregation: str, day: date) -> dict:
+        """Ce qu'il faut dire à chaque heure : voir Office1960.presenter."""
+        return Office1960.presenter(self.journee(country, diocese, congregation, day),
+                                    self.journee(country, diocese, congregation, day + timedelta(1)))
 
     def annee(self, country: str, diocese: str, congregation: str, year: int) -> list[dict]:
         """Ordo d'une année civile : l'essentiel de chaque jour."""

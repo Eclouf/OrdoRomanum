@@ -42,6 +42,7 @@ class Celebration:
     mobile: bool = False
     privilegiee: bool = False       # pour une mémoire inscrite dans une fiche
     inseparable: bool = False       # saint Pierre et saint Paul, RG 110
+    universel: str = ''             # fête propre : MM-JJ du même saint dans le calendrier universel
     memoires: tuple = ()            # commémoraisons inscrites ce jour-là
     fiche: Optional[dict] = field(default=None, compare=False, repr=False)
 
@@ -284,6 +285,11 @@ def _finit_a_none(j: Journee) -> bool:
         j.jour.weekday() == 5 and c.nature in (FERIE, OCTAVE) and c.ident != '01-01')
 
 
+def _dimanche_empeche(j: Journee) -> list[Commemoraison]:
+    """RG 108 : le dimanche qu'une fête remplace se commémore dès ses premières vêpres."""
+    return [c for c in j.commemoraisons if c.celebration.nature == DIMANCHE]
+
+
 def vepres(j: Journee, lendemain: Journee) -> Vepres:
     """RG 103-105 : la classe la plus haute l'emporte ; à classe égale, vêpres du jour et mémoire du lendemain."""
     office, suivant = j.office, lendemain.office
@@ -294,9 +300,9 @@ def vepres(j: Journee, lendemain: Journee) -> Vepres:
     if not premieres_vepres(lendemain) or office.ident == 'sat_lent_6':
         return Vepres(False, office, tuple(du_jour))
     if _finit_a_none(j):
-        return Vepres(True, suivant)
+        return Vepres(True, suivant, tuple(_dimanche_empeche(lendemain)) if suivant is lendemain.office else ())
     if suivant.classe < office.classe:
-        candidates = du_jour + [_commemorer(office, j.jour)]
+        candidates = du_jour + [_commemorer(office, j.jour)] + _dimanche_empeche(lendemain)
         # Le jour octave est du même mystère que l'octave
         if suivant.ident == '01-01':
             candidates = []

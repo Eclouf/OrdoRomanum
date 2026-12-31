@@ -70,6 +70,13 @@ def test_ordinarium_json(lancer):
     assert '16e Dimanche' in fete['title'] and fete['vespers_of'] == 'tomorrow'  # saint Michel
 
 
+def test_ordinarium_heures(lancer):
+    sortie = lancer('ordinarium', '2026-12-30')
+    assert 'MATINES (1 nocturne, 9 psaumes, 3 leçons)' in sortie and 'Ps. 25 – Misericórdia tua' in sortie
+    heures = json.loads(lancer('ordinarium', '2026-12-30', '--format', 'json'))['hours']['hours']
+    assert len(heures) == 8
+
+
 def test_ordinarium_transfert(lancer):
     assert 'Fête transférée du: 2024-03-25' in lancer('ordinarium', '2024-04-08')
 

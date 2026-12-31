@@ -17,6 +17,9 @@ Ni réseau ni Perl. Vérifié sous Windows avec Python 3.13 et 3.15.
 `ECARTS` y liste les seuls jours où le projet s'en sépare, avec le numéro des Rubriques générales qui le justifie.
 Ne rien y ajouter sans cette justification. `test_rubriques.py` vérifie les règles seules, fêtes propres comprises.
 
+`test_office.py` compare de même chaque partie de chaque heure (psaumes, antiennes, leçons, oraisons…) aux offices
+complets de quatre années. 2038 n'a servi à écrire aucune règle : c'est l'année témoin.
+
 ## Fichiers de référence
 
 `reference/divinum_officium/` contient des résultats figés du projet
@@ -26,6 +29,7 @@ commit `12e1f4aa3d54dd2c6ba338758ef51cd54d8171c7`. Ils servent à vérifier, pas
 - `<rubrique>/<année>.tsv` : un jour par ligne. `titre` et `rang` décrivent l'office du jour,
   `origine` dit s'il est du temporal ou du sanctoral, `complement` et `autre` portent les commémoraisons,
   `indications` les vêpres.
+- `1960/office_<année>.tsv` : une ligne par heure, une colonne par partie ; textes coupés à 32 caractères.
 - `semaines_2000_2050.tsv` : code de semaine de chaque date (`Adv1`, `Quad1`, `Pasc0`…) ; jour 0 = dimanche.
 
 | Dossier | Version de Divinum Officium |
@@ -71,4 +75,7 @@ Opération rare, hors du projet, avec Perl et une copie de Divinum Officium :
 1. `perl web/cgi-bin/horas/kalendar.pl 'kmonth=14&kyear=2026&version=Rubrics 1960 - 1960' > page.html`
 2. `python -I tests/outils/convertir_ordo_do.py page.html tests/reference/divinum_officium/1960/2026.tsv`
 3. Pour les semaines : `getweek(jour, mois, année, 0, 1)` de `web/cgi-bin/DivinumOfficium/Date.pm`.
-4. Noter le nouveau commit ci-dessus.
+4. Pour l'office heure par heure, la page de chaque jour, enregistrée sous `<dossier>/AAAA-MM-JJ.txt` :
+   `perl web/cgi-bin/horas/officium.pl command=prayOmnes date=MM-JJ-AAAA 'version=Rubrics 1960 - 1960' lang1=Latin lang2=Latin testmode=regular votive=Hodie`,
+   puis `python -I tests/outils/convertir_office_do.py <dossier> 2026 tests/reference/divinum_officium/1960/office_2026.tsv`
+5. Noter le nouveau commit ci-dessus.

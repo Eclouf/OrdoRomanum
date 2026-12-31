@@ -107,6 +107,35 @@ function rubrique(titre, ...contenu) {
 const definitions = lignes => lignes.length
   ? [el('dl', {}, ...lignes.flatMap(l => [el('dt', {}, l.label), el('dd', {}, l.text)]))] : [];
 
+/** Une ligne d'office : psaume et antienne, leçon et répons, ou simple incipit */
+function ligneOffice(l) {
+  return [l.heading ? el('p', { className: 'nocturne' }, l.heading) : null,
+    el('p', { className: 'a-dire' },
+      l.psalm ? el('span', { className: 'reference' }, l.psalm) : null,
+      l.text ? el('span', { lang: 'la' }, l.text) : null,
+      l.note ? el('span', { className: 'reference' }, l.note) : null,
+      l.source ? el('small', {}, l.source) : null,
+      l.response ? el('span', { className: 'repons', lang: 'la' }, '℟. ' + l.response) : null)];
+}
+
+function heure(h) {
+  return el('section', { className: 'heure', id: 'heure-' + h.id },
+    el('h4', {}, h.name, h.form ? el('small', {}, h.form) : null),
+    el('dl', {}, ...h.parts.flatMap(p => [
+      el('dt', {}, p.name, p.source ? el('small', {}, p.source) : null),
+      el('dd', {}, ...p.lines.flatMap(ligneOffice).filter(Boolean))])));
+}
+
+function office(jour) {
+  const bouton = h => el('button', {
+    type: 'button', onclick: () => document.getElementById('heure-' + h.id).scrollIntoView(),
+  }, h.name);
+  return [
+    ...jour.office.notices.map(t => el('p', { className: 'reserve' }, t)),
+    el('nav', { className: 'heures', ariaLabel: 'Heures' }, ...jour.office.hours.map(bouton)),
+    ...jour.office.hours.map(heure)];
+}
+
 function voisin(date, texte) {
   return date < PREMIERE || date > DERNIERE ? el('span') : el('a', { href: adresse(date) }, texte);
 }
@@ -114,8 +143,6 @@ function voisin(date, texte) {
 function afficherJour(jour) {
   const memoires = jour.commemorations.map(c => el('li', {}, c.title,
     c.lauds_only && el('small', {}, ' (à laudes seulement)') || ''));
-  const vepres = jour.vespers;
-  const texteVepres = vepres.text || 'De l’office du jour';
   $('jour').replaceChildren(
     el('nav', { className: 'voisins', ariaLabel: 'Jours voisins' },
       voisin(decaler(jour.date, -1), '‹ Veille'), voisin(decaler(jour.date, 1), 'Lendemain ›')),
@@ -128,12 +155,9 @@ function afficherJour(jour) {
     ...(jour.transferred_from
       ? [el('p', {}, 'Fête transférée du ' + DATE_LONGUE.format(enDate(jour.transferred_from)) + '.')] : []),
     ...rubrique('Mémoires', ...(memoires.length ? [el('ul', {}, ...memoires)] : [])),
-    ...rubrique('Office', ...definitions(jour.office)),
-    ...rubrique('Messe', ...definitions(jour.mass)),
-    ...rubrique('Vêpres', el('p', {}, texteVepres),
-      ...(vepres.commemorations.length
-        ? [el('ul', {}, ...vepres.commemorations.map(t => el('li', {}, 'Mémoire : ' + t)))] : [])),
     ...rubrique('Notes', ...(jour.notes ? [el('p', { className: 'notes' }, jour.notes)] : [])),
+    ...rubrique('Messe', ...definitions(jour.mass)),
+    ...rubrique('Office', ...office(jour)),
     ...(jour.martyrology.length
       ? [el('details', { className: 'martyrologe', open: ecranLarge.matches }, el('summary', {}, 'Martyrologe'),
         ...jour.martyrology.map(t => el('p', {}, t)))] : []));
