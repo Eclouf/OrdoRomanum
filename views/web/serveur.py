@@ -35,15 +35,15 @@ class Refus(Exception):
 
 # --- Données ----------------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
-def _creer_ordination():
-    from controllers.Ordinarium import Ordination  # long à charger : la fenêtre s'ouvre avant
-    return Ordination()
-
-
-def ordination():
+def ordination(rubriques: str = ''):
     with _verrou:
-        return _creer_ordination()
+        from controllers import Rubriques  # long à charger : la fenêtre s'ouvre avant
+        return Rubriques.ordination(rubriques)
+
+
+def rubriques(_: dict) -> list[dict]:
+    from controllers.Rubriques import RUBRIQUES
+    return [{'id': ident, 'name': nom} for ident, nom in RUBRIQUES.items()]
 
 
 def calendriers(_: dict) -> list[dict]:
@@ -59,8 +59,8 @@ def calendriers(_: dict) -> list[dict]:
 
 
 @lru_cache(maxsize=32)
-def _annee(pays: str, diocese: str, annee: int) -> list[dict]:
-    return ordination().annee(pays, diocese, '', annee)
+def _annee(rubriques: str, pays: str, diocese: str, annee: int) -> list[dict]:
+    return ordination(rubriques).annee(pays, diocese, '', annee)
 
 
 def annee(demande: dict) -> dict:
@@ -70,7 +70,8 @@ def annee(demande: dict) -> dict:
         numero = 0
     if numero not in ANNEES:
         raise Refus(400, f"L'année doit être comprise entre {ANNEES[0]} et {ANNEES[-1]}.")
-    return {'year': numero, 'days': _annee(demande.get('country', ''), demande.get('diocese', ''), numero)}
+    return {'year': numero, 'days': _annee(demande.get('rubrics', ''), demande.get('country', ''), demande.get('diocese', ''),
+                                              numero)}
 
 
 def jour(demande: dict) -> dict:
@@ -83,7 +84,8 @@ def jour(demande: dict) -> dict:
         raise Refus(400, 'Date illisible.') from None
     if quand.year not in ANNEES:
         raise Refus(400, f"L'année doit être comprise entre {ANNEES[0]} et {ANNEES[-1]}.")
-    fete = ordination().office(pays, diocese, '', datetime(quand.year, quand.month, quand.day))
+    ordo = ordination(demande.get('rubrics', ''))
+    fete = ordo.office(pays, diocese, '', datetime(quand.year, quand.month, quand.day))
     messe = fete['mass']
 
     def lignes(*paires) -> list[dict]:
@@ -92,15 +94,16 @@ def jour(demande: dict) -> dict:
     return {
         'date': quand.isoformat(),
         **{k: fete[k] for k in ('title', 'degree', 'commemorations', 'transferred_from')},
+        'rank': fete.get('rank'),
         'color': getattr(fete['color'], 'label', None),
         'category': getattr(fete.get('category'), 'label', None),
-        'summary': ordination().abrege(pays, diocese, '', quand),
-        'office': ordination().heures(pays, diocese, '', quand),
-        'masses': ordination().messes(pays, diocese, '', quand),
+        'summary': ordo.abrege(pays, diocese, '', quand),
+        'office': ordo.heures(pays, diocese, '', quand),
+        'masses': ordo.messes(pays, diocese, '', quand),
         # Saisi dans les fiches ; le reste de la messe se calcule, sauf pour une fête dont le propre manque
         'mass_notes': lignes(('À noter', messe.get('notes')), *([
             ('Messe', messe.get('title')), ('Gloria', messe.get('gloria')), ('Credo', messe.get('credo')),
-            ('Préface', messe.get('preface'))] if ordination().sans_propre(pays, diocese, '', quand) else [])),
+            ('Préface', messe.get('preface'))] if ordo.sans_propre(pays, diocese, '', quand) else [])),
         'vespers': {'of': fete['vespers_of'], 'text': separer_memoires(fete['vespers'])[0].strip(' .'),
                     'commemorations': fete['vespers_commemorations']},
         'notes': str(fete.get('note') or '').strip(' .\n'),
@@ -109,7 +112,7 @@ def jour(demande: dict) -> dict:
     }
 
 
-API = {'/api/calendriers': calendriers, '/api/annee': annee, '/api/jour': jour}
+API = {'/api/rubriques': rubriques, '/api/calendriers': calendriers, '/api/annee': annee, '/api/jour': jour}
 
 
 # --- WSGI -------------------------------------------------------------------------------------

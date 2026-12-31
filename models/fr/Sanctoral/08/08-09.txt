@@ -33,7 +33,7 @@ En Afrique, la commémoraison de nombreux saints martyrs qui, durant la persécu
 
 #messe: 
     ##commemoration: Saint Romain, Martyr
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:

@@ -33,7 +33,7 @@ De même, les saints martyrs Donat, Sabin et Agapie.
 #messe: Propre: Scio
     ##commemoration: 
     ##gloria: oui
-    ##credo: oui
+    ##credo:
     ##preface: des Apôtres
     
 #notes:

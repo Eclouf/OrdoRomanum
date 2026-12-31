@@ -23,6 +23,6 @@
     ##commemoration: Notre-Dame des Sept Douleurs
     ##gloria:
     ##credo:
-    ##preface: du Carême
+    ##preface: de la Sainte Croix
 
 #notes:

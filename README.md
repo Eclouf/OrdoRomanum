@@ -6,7 +6,8 @@ OrdoRomanum is a project for a perpetual liturgical calendar and ordo according 
 
 ## Research goal
 
-To give the traditional Roman liturgical ordo (1962) for a given date. This includes :
+To give the traditional Roman liturgical ordo (1962) for a given date. The calendar of the 1955 rubrics is also available
+(office, commemorations and Vespers; the texts of the hours and of the Mass will follow). This includes :
 
 - The office and its particularities for the given day.
 - The mass and its particularities
@@ -23,6 +24,7 @@ python -m pip install -r requirements.txt
 python main.py                     # application window
 python main.py --web               # same interface in the browser
 python commandlines.py --help      # command line
+python commandlines.py calendar 2026 --rubriques 1955
 ```
 
 The window and the browser show the same pages (`views/web`), served by your own computer only. On Linux the window

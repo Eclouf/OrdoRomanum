@@ -33,7 +33,7 @@ Dans l’île d’Égine, sainte Athanasie, Veuve, célèbre par sa fidélité a
 
 #messe: 
     ##commemoration: Saint Eusèbe, Confesseur
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:

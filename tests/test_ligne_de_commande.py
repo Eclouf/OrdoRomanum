@@ -43,6 +43,14 @@ def test_calendar(lancer):
     assert '2025-12-13  III Rouge   Sainte Lucie' in sortie
 
 
+def test_rubriques_de_1955(lancer):
+    sortie = lancer('calendar', '2025', '--rubriques', '1955')
+    assert 'rubriques de 1955' in sortie and '2025-08-01  D. maj.    Blanc   Saint Pierre aux Liens' in sortie
+    fete = json.loads(lancer('ordinarium', '2025-12-01', '--rubriques', '1955', '--format', 'json'))
+    assert fete['title'] == 'Saint André, Apôtre' and fete['transferred_from'] == '2025-11-30'
+    assert 'Vêpres' in lancer('ordinarium', '2025-12-01', '--rubriques', '1955', '--simple')
+
+
 def test_calendar_json(lancer):
     jours = json.loads(lancer('calendar', '2024', '--diocese', 'strasbourg', '--format', 'json'))['days']
     assert len(jours) == 366 and all(j['title'] and j['degree'] and j['color'] for j in jours)

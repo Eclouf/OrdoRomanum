@@ -35,7 +35,7 @@ La Vigile de la Nativité de Notre-Seigneur Jésus-Christ.
 
 #messe: 
     ##commemoration:
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:

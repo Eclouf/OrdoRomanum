@@ -34,7 +34,7 @@ Au monastère d’Ely, en Angleterre, sainte Etheldrède, Reine et Vierge. Elle 
 
 #messe: 
     ##commemoration: 
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:

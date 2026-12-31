@@ -34,7 +34,7 @@ Le même jour, saint Papius, Martyr. Durant la persécution de l’empereur Dioc
 
 #messe: 
     ##commemoration: 
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:

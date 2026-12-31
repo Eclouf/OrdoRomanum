@@ -21,6 +21,10 @@ Ne rien y ajouter sans cette justification. `test_rubriques.py` vérifie les rè
 complets de quatre années. 2038 n'a servi à écrire aucune règle : c'est l'année témoin.
 `test_messe.py` fait de même pour chaque partie de la messe. `test_abrege.py` vérifie le mode simple.
 
+`test_rubriques_1955.py` fait de même pour l'ordo de 1955 (office, mémoires, vêpres, sur cinq années). La version
+« Reduced - 1955 » de Divinum Officium est approchée : elle reprend la table des transferts de 1960. Ses écarts sont
+donc plus nombreux ; `ECARTS` les range par cause, chacune avec le texte qui tranche.
+
 ## Fichiers de référence
 
 `reference/divinum_officium/` contient des résultats figés du projet
@@ -48,6 +52,16 @@ Les numéros « RG » cités dans le code sont ceux du Code des rubriques de 196
 <https://ordo.fsspx.org/fr/missal/rubricae/generales>. Autre édition :
 <https://www.ceremoniaire.net/pastorale1950/rubriques1960/>. La page « General Rubrics » de Divinum Officium
 a perdu le texte du n. 108 et décale ainsi le n. 109.
+
+Pour 1955, les sigles du code renvoient à :
+
+- `CN` : décret *Cum nostra hac aetate*, 23 mars 1955 : <https://www.romanitaspress.com/cum-nostra-hac-aetate>.
+  « Ce qui n'y est pas nommé ne change pas » ;
+- `AV` et `RB` : *Additiones et Variationes* et rubriques du bréviaire, que le décret laisse en vigueur ; textes joints à
+  Divinum Officium, `web/www/horas/Help/Rubrics/N*.txt`, `Tabellae.txt` et `R*.txt` ;
+- `MR` : *Missale Romanum*, édition de 1957 : calendrier et propres.
+  <https://www.documentacatholicaomnia.eu/03d/1957-01-17,_Absens,_Missale_Romanum_Ex_Decreto_Sacrosanti_Concilii_Tridentini_Restitutum,_LT.pdf>
+- couleurs : rubriques générales du missel, titre XVIII : <http://www.unavoce-ve.it/mr-rubricae=lat.htm>.
 
 `reference/projet/martyrologes.json` contient l'empreinte des 40 martyrologes saisis dans le projet.
 Un test échoue si l'un d'eux est modifié.

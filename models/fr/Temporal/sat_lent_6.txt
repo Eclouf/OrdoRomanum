@@ -23,6 +23,6 @@
     ##commemoration:
     ##gloria:
     ##credo:
-    ##preface: du Carême
+    ##preface: de Pâques
 
 #notes:

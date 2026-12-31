@@ -1,5 +1,5 @@
 'use strict';
-/* Interface de l'ordo. L'adresse porte tout l'état : #2026-12-13/fr/strasbourg */
+/* Interface de l'ordo. L'adresse porte tout l'état : #2026-12-13/fr/strasbourg, ou #2026-12-13/1955 */
 
 const $ = id => document.getElementById(id);
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre',
@@ -11,7 +11,9 @@ const DATE_LONGUE = new Intl.DateTimeFormat('fr',
   { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const PREMIERE = '1900-01-01', DERNIERE = '2100-12-31';
 
-const etat = { date: '', lieu: '', jours: [], cle: '', anneeEntiere: false, simple: true };
+const PAR_DEFAUT = '1960';
+
+const etat = { date: '', rubriques: PAR_DEFAUT, lieu: '', jours: [], cle: '', anneeEntiere: false, simple: true };
 const ecranLarge = matchMedia('(min-width: 861px)');
 let demande = 0;   // seule la dernière demande s'affiche
 
@@ -27,7 +29,7 @@ const enDate = iso => new Date(iso + 'T00:00:00Z');
 const enIso = d => d.toISOString().slice(0, 10);
 const decaler = (iso, n) => { const d = enDate(iso); d.setUTCDate(d.getUTCDate() + n); return enIso(d); };
 const sansAccent = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ').toLowerCase();
-const adresse = date => '#' + date + (etat.lieu && '/' + etat.lieu);
+const adresse = date => '#' + [date, etat.rubriques === PAR_DEFAUT ? '' : etat.rubriques, etat.lieu].filter(Boolean).join('/');
 const pastille = couleur => el('span', { className: 'pastille ' + (couleur || '') });
 
 function aujourdhui() {
@@ -65,10 +67,10 @@ function ligne(jour, avecDate) {
         el('span', { className: 'quantieme' }, String(d.getUTCDate()))]),
     pastille(jour.color),
     el('span', { className: 'fete' }, jour.title, memoires && el('span', { className: 'memoire' }, 'Mém. ' + memoires)),
-    el('span', { className: 'classe', title: 'Classe' }, CLASSES[jour.degree] || ''));
+    el('span', { className: 'classe', title: jour.rank || 'Classe' }, jour.rank_short ?? CLASSES[jour.degree] ?? ''));
   if (jour.date === etat.date) lien.setAttribute('aria-current', 'date');
   return el('li', {
-    className: ['classe-' + jour.degree, d.getUTCDay() === 0 && 'dimanche', jour.date === aujourdhui() && 'maintenant']
+    className: [/1re/.test(jour.rank_short) || jour.degree === 1 ? 'classe-1' : '', d.getUTCDay() === 0 && 'dimanche', jour.date === aujourdhui() && 'maintenant']
       .filter(Boolean).join(' '),
   }, lien);
 }
@@ -80,11 +82,12 @@ function afficherListe() {
   const jours = cherche
     ? etat.jours.filter(j => sansAccent([j.title, ...j.commemorations.map(c => c.title)].join(' ')).includes(cherche))
     : etat.jours.filter(j => tout || j.date.startsWith(mois));
-  const lieu = $('calendrier').value && ' (' + $('calendrier').selectedOptions[0].text + ')';
+  const precisions = [etat.rubriques !== PAR_DEFAUT && 'rubriques ' + $('rubriques').selectedOptions[0].text,
+    $('calendrier').value && $('calendrier').selectedOptions[0].text].filter(Boolean).join(', ');
   const annee = etat.date.slice(0, 4);
   $('titre-liste').textContent = (cherche
     ? `${jours.length} jour${jours.length > 1 ? 's' : ''} en ${annee}`
-    : tout ? `Ordo de l’année ${annee}` : `${MOIS[+mois.slice(5) - 1]} ${annee}`) + lieu;
+    : tout ? `Ordo de l’année ${annee}` : `${MOIS[+mois.slice(5) - 1]} ${annee}`) + (precisions && ` (${precisions})`);
   const liste = choisis => el('ul', { className: 'jours' }, ...choisis.map(j => ligne(j, Boolean(cherche))));
   $('jours').replaceChildren(...(!jours.length
     ? [el('p', {}, 'Aucune fête ni mémoire de ce nom cette année-là.')]
@@ -164,6 +167,7 @@ function voisin(date, texte) {
 }
 
 function afficherJour(jour) {
+  const detaillable = jour.office.hours.length > 0;   // pas encore pour les rubriques de 1955
   const memoires = jour.commemorations.map(c => el('li', {}, c.title,
     c.lauds_only && el('small', {}, ' (à laudes seulement)') || ''));
   $('jour').replaceChildren(
@@ -173,14 +177,15 @@ function afficherJour(jour) {
     el('h2', {}, jour.title),
     el('ul', { className: 'traits' },
       el('li', {}, pastille(jour.color), jour.color || 'Couleur inconnue'),
+      jour.rank ? el('li', {}, jour.rank) : null,
       CLASSES[jour.degree] ? el('li', {}, CLASSES[jour.degree], el('sup', {}, jour.degree === 1 ? 're' : 'e'), ' classe') : null,
       jour.category ? el('li', {}, jour.category) : null),
     ...(jour.transferred_from
       ? [el('p', {}, 'Fête transférée du ' + DATE_LONGUE.format(enDate(jour.transferred_from)) + '.')] : []),
     ...rubrique('Mémoires', ...(memoires.length ? [el('ul', {}, ...memoires)] : [])),
     ...rubrique('Notes', ...(jour.notes ? [el('p', { className: 'notes' }, jour.notes)] : [])),
-    el('div', { className: 'titre-office' }, el('h3', {}, 'Messe et office'), choixDuMode(jour)),
-    ...(etat.simple ? abrege : detail)(jour),
+    el('div', { className: 'titre-office' }, el('h3', {}, detaillable ? 'Messe et office' : 'Office'), detaillable ? choixDuMode(jour) : null),
+    ...(etat.simple || !detaillable ? abrege : detail)(jour),
     ...(jour.martyrology.length
       ? [el('details', { className: 'martyrologe', open: ecranLarge.matches && !etat.simple }, el('summary', {}, 'Martyrologe'),
         ...jour.martyrology.map(t => el('p', {}, t)))] : []));
@@ -195,26 +200,32 @@ const aller = date => {
 };
 
 async function suivreAdresse() {
-  const [date, country = '', diocese = ''] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const [date, ...suite] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const rubrics = /^\d{4}$/.test(suite[0]) ? suite.shift() : PAR_DEFAUT;
+  const [country = '', diocese = ''] = suite;
   if (!/^\d{4}-\d\d-\d\d$/.test(date) || isNaN(enDate(date))) {
     location.replace(adresse(aujourdhui()));
     return;
   }
   etat.date = date;
+  etat.rubriques = rubrics;
+  $('rubriques').value = rubrics;
+  localStorage.setItem('rubriques', rubrics);
   etat.lieu = [country, diocese].filter(Boolean).join('/');
   $('calendrier').value = etat.lieu;
+  $('calendrier').disabled = rubrics !== PAR_DEFAUT;   // les calendriers propres sont ceux de 1960
   localStorage.setItem('calendrier', etat.lieu);
 
   const numero = ++demande;
-  const year = date.slice(0, 4), cle = year + '/' + etat.lieu;
+  const year = date.slice(0, 4), cle = [year, rubrics, etat.lieu].join('/');
   try {
     if (etat.cle !== cle) {
       annoncer('Calcul de l’année ' + year + '…');
-      const { days } = await lire('api/annee', { year, country, diocese });
+      const { days } = await lire('api/annee', { year, rubrics, country, diocese });
       if (numero !== demande) return;
       Object.assign(etat, { jours: days, cle });
     }
-    const jour = await lire('api/jour', { date, country, diocese });
+    const jour = await lire('api/jour', { date, rubrics, country, diocese });
     if (numero !== demande) return;
     annoncer('');
     afficherListe();
@@ -233,14 +244,23 @@ async function demarrer() {
   $('mois').append(...MOIS.map((nom, i) => el('option', { value: String(i) }, nom)),
     el('option', { value: 'tout' }, 'Toute l’année'));
   annoncer('Ouverture de l’ordo…');
-  const choix = await lire('api/calendriers');
+  const [rubriques, choix] = await Promise.all([lire('api/rubriques'), lire('api/calendriers')]);
+  $('rubriques').append(...rubriques.map(r => el('option', { value: r.id }, r.name)));
   $('calendrier').append(...choix.map(c =>
     el('option', { value: [c.country, c.diocese].filter(Boolean).join('/') }, c.name)));
 
   etat.simple = localStorage.getItem('affichage') !== 'detaille';
   etat.lieu = localStorage.getItem('calendrier') || '';
   if (![...$('calendrier').options].some(o => o.value === etat.lieu)) etat.lieu = '';
+  etat.rubriques = localStorage.getItem('rubriques') || PAR_DEFAUT;
+  if (!rubriques.some(r => r.id === etat.rubriques)) etat.rubriques = PAR_DEFAUT;
+  if (etat.rubriques !== PAR_DEFAUT) etat.lieu = '';
 
+  $('rubriques').addEventListener('change', e => {
+    etat.rubriques = e.target.value;
+    if (etat.rubriques !== PAR_DEFAUT) etat.lieu = '';
+    aller(etat.date);
+  });
   $('calendrier').addEventListener('change', e => { etat.lieu = e.target.value; aller(etat.date); });
   $('recherche').addEventListener('input', afficherListe);
   const sauter = sens => () => {

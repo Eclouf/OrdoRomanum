@@ -12,6 +12,7 @@ COMMANDES DIRECTES:
   python commandlines.py ordinarium 2025-12-13 --country fr --diocese strasbourg
   python commandlines.py ordinarium 2026-05-31 --simple    # l'essentiel en quelques lignes
   python commandlines.py calendar 2025 --country it --diocese florence
+  python commandlines.py calendar 2025 --rubriques 1955    # calendrier universel
   python commandlines.py dioceses
   python commandlines.py search saint
   python commandlines.py stats
@@ -41,6 +42,7 @@ from controllers.TemporalCtrl import TemporalCtrl
 from controllers.CalendarCtrl import CalendarRom
 from controllers.ColorsCtrl import ColorsCtrl
 from controllers.Ordinarium import Ordination
+from controllers.Rubriques import PAR_DEFAUT, RUBRIQUES, ordination as ordination_selon
 
 USE_COLOR = True
 DEBUG = False
@@ -652,18 +654,23 @@ def cmd_temporal(args: argparse.Namespace) -> None:
 def cmd_calendar(args: argparse.Namespace) -> None:
     """Ordo d'une année civile, un jour par ligne."""
     year = int(args.year)
-    days = Ordination().annee(args.country, args.diocese, args.congregation, year)
+    rubriques = getattr(args, 'rubriques', PAR_DEFAUT)
+    days = ordination_selon(rubriques).annee(args.country, args.diocese, args.congregation, year)
     if args.format == 'json':
         print(json.dumps({'year': year, 'days': days}, ensure_ascii=False, indent=2))
         return
 
     lieu = f' ({args.diocese or args.country})' if args.diocese or args.country.lower() != 'fr' else ''
+    if rubriques != PAR_DEFAUT:
+        lieu += f', rubriques {RUBRIQUES[rubriques]}'
     print(_h(f'Calendrier Liturgique {year}{lieu}'))
     print('=' * 50)
     classes = {1: 'I', 2: 'II', 3: 'III', 4: 'IV'}
+    largeur = 4 if rubriques == PAR_DEFAUT else 11
     for fest in days:
+        rang = fest['rank_short'] if 'rank_short' in fest else classes.get(fest['degree'], '-')
         com = '; '.join(c['title'] + (' (à laudes seulement)' if c['lauds_only'] else '') for c in fest['commemorations'])
-        print(f"{fest['date']}  {classes.get(fest['degree'], '-'):<4}{fest['color'] or '':<8}{fest['title']}"
+        print(f"{fest['date']}  {rang:<{largeur}}{fest['color'] or '':<8}{fest['title']}"
               + (f" [transférée du {fest['transferred_from']}]" if fest['transferred_from'] else '')
               + (f" ; mémoire : {com}" if com else ''))
 
@@ -804,8 +811,8 @@ def _render_heures(notices: list[str], heures: list[dict[str, Any]]) -> str:
 
 def cmd_ordinarium(args: argparse.Namespace) -> None:
     date = datetime.strptime(args.date, "%Y-%m-%d")
-    ordination = Ordination()
-    
+    ordination = ordination_selon(getattr(args, 'rubriques', PAR_DEFAUT))
+
     # Récupérer l'office pour la date donnée
     fest = ordination.office(args.country, args.diocese, args.congregation, date)
     lieu_et_jour = (args.country, args.diocese, args.congregation, date.date())
@@ -854,6 +861,8 @@ def main() -> None:
     lieu.add_argument("--country", default="FR", help="Pays")
     lieu.add_argument("--diocese", default="", help="Diocèse (voir la commande dioceses)")
     lieu.add_argument("--congregation", default="", help="Congrégation")
+    lieu.add_argument("--rubriques", choices=list(RUBRIQUES), default=PAR_DEFAUT,
+                      help="Rubriques ; pour 1955, calendrier universel seulement")
 
     subparsers = parser.add_subparsers(dest="command", help="Commandes disponibles")
 

@@ -96,6 +96,19 @@ def test_jour():
                       'commemorations': []}
 
 
+def test_rubriques_de_1955():
+    assert [r['id'] for r in lire('/api/rubriques')] == ['1960', '1955']
+    jours = lire('/api/annee?year=2025&rubrics=1955')['days']
+    assert len(jours) == 365 and all(j['title'] and j['color'] and j['rank'] and j['degree'] is None for j in jours)
+    jour = lire('/api/jour?date=2025-04-11&rubrics=1955')
+    assert (jour['title'], jour['rank']) == ('Les Sept Douleurs de la Bienheureuse Vierge Marie', 'Double majeur')
+    assert 'ne le sont pas encore' in jour['office']['notices'][0]      # rien des heures de 1960 sous le nom de 1955
+    assert jour['office']['hours'] == jour['masses'] == [] and [l['label'] for l in jour['summary']][0] == 'Vêpres'
+    assert jour['vespers']['commemorations'][0] == 'Vendredi dans la semaine de la Passion' and jour['martyrology']
+    # Sans précision, 1960 : les adresses déjà enregistrées gardent leur sens
+    assert lire('/api/jour?date=2025-04-11') == lire('/api/jour?date=2025-04-11&rubrics=1960')
+
+
 def test_messe_d_un_diocese():
     """Le propre manque : ce que la fiche dit de la messe reste affiché."""
     jour = lire('/api/jour?date=2026-12-14&country=fr&diocese=strasbourg')
@@ -124,6 +137,8 @@ def test_tous_les_jours_s_affichent():
 @pytest.mark.parametrize('chemin, message', [
     ('/api/annee?year=1850', '1900 et 2100'), ('/api/annee?year=abc', '1900 et 2100'), ('/api/annee', '1900 et 2100'),
     ('/api/jour?date=2026-02-31', 'illisible'), ('/api/jour?date=1492-01-01', '1900 et 2100'),
+    ('/api/jour?date=2026-01-01&rubrics=1888', 'Rubriques inconnues'),
+    ('/api/annee?year=2026&rubrics=1955&country=fr&diocese=strasbourg', 'seul le calendrier universel'),
     ('/api/jour?date=2026-01-01&country=fr&diocese=paris', 'Disponibles : fr : strasbourg'),
 ])
 def test_demandes_refusees(chemin, message):
