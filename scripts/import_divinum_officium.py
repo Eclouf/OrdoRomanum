@@ -11,6 +11,8 @@
     models/do/1960/offices.json           fichier DO -> parties de l'office : antiennes, psaumes, leçons, hymnes…
                                           « careme » et « pascal » : parties qui changent en ces temps ;
                                           « jour » : le jour même de la fête
+    models/do/1960/messes.json            fichier DO -> parties de la messe : introït, oraisons, références des lectures…
+                                          « careme » et « pascal » comme ci-dessus
     models/do/1960/psautier.json          psautier et ordinaire : jour de la semaine et temps liturgique
     models/do/1960/martyrologe.json       MM-JJ -> martyrologe français
                                           02-29 est le jour intercalaire : DO le lit le 24 février des années
@@ -27,8 +29,9 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 
+from models.utils import do_messes  # noqa: E402
 from models.utils.do_offices import lien, parties, psautier  # noqa: E402
-from models.utils.do_parser import DepotDO, ErreurDO, commun_pascal  # noqa: E402
+from models.utils.do_parser import DepotDesMesses, DepotDO, ErreurDO, commun_pascal  # noqa: E402
 
 SORTIE = RACINE / 'models' / 'do'
 RUBRIQUES = {
@@ -144,6 +147,38 @@ def importer_offices(depot: DepotDO, tables: dict) -> tuple[dict, dict]:
     return dict(sorted(offices.items())), livre
 
 
+def importer_messes(depot: DepotDesMesses, offices: dict) -> dict:
+    """Parties des messes de tous les offices importés, des messes qu'ils ne nomment pas et des communs."""
+    version = RUBRIQUES['1960']
+    a_lire = {nom for nom in offices if not re.match(r'Tempora/\d(?!93)', nom)}  # 081-0… : lectures de matines
+    latin = depot.www / 'missa' / 'Latin'
+    a_lire |= {f'{p.parent.name}/{p.stem}' for p in latin.glob('*/*.txt')
+               if re.fullmatch(r'PentEpi\d-\d|Pent01-0a|(?:12-25|11-02|Quad6-4r)m\d', p.stem)}
+    # Messe des Rogations ; collectes pour la Propagation de la foi et pour le pape
+    a_lire |= {'Tempora/Pasc5-1', 'Commune/Propaganda', 'Commune/Coronatio'}
+
+    messes = {}
+    while a_lire:
+        nom = min(a_lire)
+        a_lire.discard(nom)
+        if nom in messes:
+            continue
+
+        def lire(temps: str) -> dict:
+            contexte = {'tempore': temps, 'feria': '0', 'die': '', 'ad': 'missam', 'commune': '', 'missa': '1'}
+            return do_messes.parties(depot, nom, version, contexte)
+
+        messe = {'lien': lien(depot, nom, version), 'parties': lire(temps_du_fichier(nom))}
+        if not nom.startswith('Tempora'):
+            for cle, temps in (('careme', 'Quadragesimæ'), ('pascal', 'post Octavam Paschæ')):
+                if change := {s: p for s, p in lire(temps).items() if p != messe['parties'].get(s)}:
+                    messe[cle] = change
+        messes[nom] = messe
+        if messe['lien']:
+            a_lire |= {f for f in (messe['lien'][1], commun_pascal(messe['lien'][1])) if depot.existe(f)}
+    return dict(sorted(messes.items()))
+
+
 def ecrire(chemin: Path, donnees: dict) -> None:
     """Une entrée par ligne : les différences entre deux imports restent lisibles."""
     lignes = [f'{json.dumps(cle)}: {json.dumps(valeur, ensure_ascii=False)}' for cle, valeur in donnees.items()]
@@ -167,6 +202,7 @@ def main() -> None:
     resultats['1960']['martyrologe'] = {j: depot.martyrologe(j, RUBRIQUES['1960']) for j in jours}
 
     resultats['1960']['offices'], resultats['1960']['psautier'] = importer_offices(depot, resultats['1960'])
+    resultats['1960']['messes'] = importer_messes(DepotDesMesses(sys.argv[1]), resultats['1960']['offices'])
 
     for rubrique, tables in resultats.items():
         for nom, donnees in tables.items():

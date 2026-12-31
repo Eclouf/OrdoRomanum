@@ -4,14 +4,14 @@
 
     Lit les fiches du temporal, du sanctoral, du diocèse et de la congrégation, et laisse
     Rubriques1960 décider de l'office, des commémoraisons, des transferts et des vêpres.
-    Office1960 donne ensuite ce qu'il faut dire à chaque heure.
+    Office1960 et Messe1960 donnent ensuite ce qu'il faut dire à chaque heure et à la messe ; Abrege1960 le résume.
 """
 import re
 from dataclasses import replace
 from datetime import date, datetime, timedelta
 from functools import lru_cache
 
-from controllers import Office1960
+from controllers import Abrege1960, Messe1960, Office1960
 from controllers import Rubriques1960 as R
 from controllers.ControllerManager import ControllerManager
 
@@ -180,6 +180,20 @@ class Ordination:
         """Ce qu'il faut dire à chaque heure : voir Office1960.presenter."""
         return Office1960.presenter(self.journee(country, diocese, congregation, day),
                                     self.journee(country, diocese, congregation, day + timedelta(1)))
+
+    def sans_propre(self, country: str, diocese: str, congregation: str, day: date) -> bool:
+        """Fête propre d'un diocèse dont seul le commun est dans les données."""
+        jour = self.journee(country, diocese, congregation, day)
+        return Office1960.fichier(jour.office, jour.jour) is None
+
+    def messes(self, country: str, diocese: str, congregation: str, day: date) -> list[dict]:
+        """Les messes du jour, partie par partie : voir Messe1960.presenter."""
+        return Messe1960.presenter(self.journee(country, diocese, congregation, day))
+
+    def abrege(self, country: str, diocese: str, congregation: str, day: date) -> list[dict]:
+        """La messe et l'office en quelques lignes : voir Abrege1960.abreger."""
+        return Abrege1960.abreger(self.journee(country, diocese, congregation, day),
+                                  self.journee(country, diocese, congregation, day + timedelta(1)))
 
     def annee(self, country: str, diocese: str, congregation: str, year: int) -> list[dict]:
         """Ordo d'une année civile : l'essentiel de chaque jour."""

@@ -86,7 +86,9 @@ def test_jour():
     laudes = jour['office']['hours'][1]
     assert (laudes['name'], laudes['form']) == ('Laudes', 'Laudes II')
     assert laudes['parts'][0]['name'] == 'Psaumes' and laudes['parts'][0]['source'] == 'propre'
-    assert {'label': 'Messe', 'text': 'Propre: Lætare, Jerusalem'} in jour['mass']
+    messe = jour['masses'][0]
+    assert messe['parts'][0] == {'name': 'Introït', 'source': 'propre', 'lines': [{'text': 'Lætáre, Jerúsalem: et convéntum fácite'}]}
+    assert [l['label'] for l in jour['summary']][:3] == ['Messe', 'Matines', 'Laudes'] and jour['mass_notes'] == []
     assert jour['notes'].startswith('Orgues') and jour['martyrology']
 
     vepres = lire('/api/jour?date=2026-08-29')['vespers']
@@ -94,12 +96,28 @@ def test_jour():
                       'commemorations': []}
 
 
+def test_messe_d_un_diocese():
+    """Le propre manque : ce que la fiche dit de la messe reste affiché."""
+    jour = lire('/api/jour?date=2026-12-14&country=fr&diocese=strasbourg')
+    assert jour['office']['notices'] and jour['masses'][0]['parts'][0]['source'].startswith('du commun')
+    fiche = demander_fiche('2026-12-14')
+    assert [l['label'] for l in jour['mass_notes']] == fiche
+
+
+def demander_fiche(jour: str) -> list[str]:
+    from datetime import datetime
+    messe = serveur.ordination().office('fr', 'strasbourg', '', datetime.fromisoformat(jour))['mass']
+    return [nom for nom, cle in (('À noter', 'notes'), ('Messe', 'title'), ('Gloria', 'gloria'), ('Credo', 'credo'),
+                                 ('Préface', 'preface')) if str(messe.get(cle) or '').strip(' .:\n')]
+
+
 def test_tous_les_jours_s_affichent():
     """Aucun jour ne laisse passer un champ technique, un essai ou un séparateur vide."""
     for j in lire('/api/annee?year=2026')['days']:
         jour = lire(f"/api/jour?date={j['date']}")
         assert jour['title'] == j['title']
-        textes = [l['text'] for l in jour['mass']] + [jour['vespers']['text'], jour['notes']]
+        assert jour['masses'] and jour['summary']
+        textes = [l['text'] for l in jour['mass_notes'] + jour['summary']] + [jour['vespers']['text'], jour['notes']]
         assert not [t for t in textes if re.search(r"\btest\b|\{'|None", t)], j['date']
 
 

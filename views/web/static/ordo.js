@@ -11,7 +11,7 @@ const DATE_LONGUE = new Intl.DateTimeFormat('fr',
   { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const PREMIERE = '1900-01-01', DERNIERE = '2100-12-31';
 
-const etat = { date: '', lieu: '', jours: [], cle: '', anneeEntiere: false };
+const etat = { date: '', lieu: '', jours: [], cle: '', anneeEntiere: false, simple: true };
 const ecranLarge = matchMedia('(min-width: 861px)');
 let demande = 0;   // seule la dernière demande s'affiche
 
@@ -126,14 +126,37 @@ function heure(h) {
       el('dd', {}, ...p.lines.flatMap(ligneOffice).filter(Boolean))])));
 }
 
-function office(jour) {
+const avertissements = jour => jour.office.notices.map(t => el('p', { className: 'reserve' }, t));
+
+/** Mode simple : une ligne pour la messe, quelques-unes pour l'office */
+function abrege(jour) {
+  return [...avertissements(jour), ...definitions([...jour.summary, ...jour.mass_notes])];
+}
+
+/** Mode détaillé : chaque partie de la messe et de chaque heure */
+function detail(jour) {
   const bouton = h => el('button', {
     type: 'button', onclick: () => document.getElementById('heure-' + h.id).scrollIntoView(),
   }, h.name);
   return [
-    ...jour.office.notices.map(t => el('p', { className: 'reserve' }, t)),
-    el('nav', { className: 'heures', ariaLabel: 'Heures' }, ...jour.office.hours.map(bouton)),
+    ...avertissements(jour),
+    el('nav', { className: 'heures', ariaLabel: 'Messe et heures' }, ...[...jour.masses, ...jour.office.hours].map(bouton)),
+    ...jour.masses.map(heure),
+    ...definitions(jour.mass_notes),
     ...jour.office.hours.map(heure)];
+}
+
+function choixDuMode(jour) {
+  const bouton = (nom, simple) => el('button', {
+    type: 'button', ariaPressed: String(etat.simple === simple), onclick: () => {
+      etat.simple = simple;
+      localStorage.setItem('affichage', simple ? 'simple' : 'detaille');
+      afficherJour(jour);
+      $('jour').querySelector('.modes [aria-pressed="true"]').focus();
+    },
+  }, nom);
+  return el('div', { className: 'modes', role: 'group', ariaLabel: 'Affichage' },
+    bouton('Simple', true), bouton('Détaillé', false));
 }
 
 function voisin(date, texte) {
@@ -156,10 +179,10 @@ function afficherJour(jour) {
       ? [el('p', {}, 'Fête transférée du ' + DATE_LONGUE.format(enDate(jour.transferred_from)) + '.')] : []),
     ...rubrique('Mémoires', ...(memoires.length ? [el('ul', {}, ...memoires)] : [])),
     ...rubrique('Notes', ...(jour.notes ? [el('p', { className: 'notes' }, jour.notes)] : [])),
-    ...rubrique('Messe', ...definitions(jour.mass)),
-    ...rubrique('Office', ...office(jour)),
+    el('div', { className: 'titre-office' }, el('h3', {}, 'Messe et office'), choixDuMode(jour)),
+    ...(etat.simple ? abrege : detail)(jour),
     ...(jour.martyrology.length
-      ? [el('details', { className: 'martyrologe', open: ecranLarge.matches }, el('summary', {}, 'Martyrologe'),
+      ? [el('details', { className: 'martyrologe', open: ecranLarge.matches && !etat.simple }, el('summary', {}, 'Martyrologe'),
         ...jour.martyrology.map(t => el('p', {}, t)))] : []));
   $('jour').scrollTop = 0;
   document.title = jour.title + ' – Ordo Romanum';
@@ -214,6 +237,7 @@ async function demarrer() {
   $('calendrier').append(...choix.map(c =>
     el('option', { value: [c.country, c.diocese].filter(Boolean).join('/') }, c.name)));
 
+  etat.simple = localStorage.getItem('affichage') !== 'detaille';
   etat.lieu = localStorage.getItem('calendrier') || '';
   if (![...$('calendrier').options].some(o => o.value === etat.lieu)) etat.lieu = '';
 

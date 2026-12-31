@@ -73,8 +73,14 @@ def test_ordinarium_json(lancer):
 def test_ordinarium_heures(lancer):
     sortie = lancer('ordinarium', '2026-12-30')
     assert 'MATINES (1 nocturne, 9 psaumes, 3 leçons)' in sortie and 'Ps. 25 – Misericórdia tua' in sortie
-    heures = json.loads(lancer('ordinarium', '2026-12-30', '--format', 'json'))['hours']['hours']
-    assert len(heures) == 8
+    assert 'MESSE\n' in sortie and 'Introït' in sortie
+    jour = json.loads(lancer('ordinarium', '2026-12-30', '--format', 'json'))
+    assert len(jour['hours']['hours']) == 8 and jour['masses'] and jour['summary']
+
+
+def test_ordinarium_simple(lancer):
+    sortie = lancer('ordinarium', '2026-05-31', '--simple')
+    assert 'symbole de saint Athanase' in sortie and len(sortie.splitlines()) < 10
 
 
 def test_ordinarium_transfert(lancer):

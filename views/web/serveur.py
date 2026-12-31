@@ -94,9 +94,13 @@ def jour(demande: dict) -> dict:
         **{k: fete[k] for k in ('title', 'degree', 'commemorations', 'transferred_from')},
         'color': getattr(fete['color'], 'label', None),
         'category': getattr(fete.get('category'), 'label', None),
+        'summary': ordination().abrege(pays, diocese, '', quand),
         'office': ordination().heures(pays, diocese, '', quand),
-        'mass': lignes(('Messe', messe.get('title')), ('Gloria', messe.get('gloria')), ('Credo', messe.get('credo')),
-                       ('Préface', messe.get('preface')), ('À noter', messe.get('notes'))),
+        'masses': ordination().messes(pays, diocese, '', quand),
+        # Saisi dans les fiches ; le reste de la messe se calcule, sauf pour une fête dont le propre manque
+        'mass_notes': lignes(('À noter', messe.get('notes')), *([
+            ('Messe', messe.get('title')), ('Gloria', messe.get('gloria')), ('Credo', messe.get('credo')),
+            ('Préface', messe.get('preface'))] if ordination().sans_propre(pays, diocese, '', quand) else [])),
         'vespers': {'of': fete['vespers_of'], 'text': separer_memoires(fete['vespers'])[0].strip(' .'),
                     'commemorations': fete['vespers_commemorations']},
         'notes': str(fete.get('note') or '').strip(' .\n'),

@@ -19,6 +19,7 @@ Ne rien y ajouter sans cette justification. `test_rubriques.py` vérifie les rè
 
 `test_office.py` compare de même chaque partie de chaque heure (psaumes, antiennes, leçons, oraisons…) aux offices
 complets de quatre années. 2038 n'a servi à écrire aucune règle : c'est l'année témoin.
+`test_messe.py` fait de même pour chaque partie de la messe. `test_abrege.py` vérifie le mode simple.
 
 ## Fichiers de référence
 
@@ -30,6 +31,7 @@ commit `12e1f4aa3d54dd2c6ba338758ef51cd54d8171c7`. Ils servent à vérifier, pas
   `origine` dit s'il est du temporal ou du sanctoral, `complement` et `autre` portent les commémoraisons,
   `indications` les vêpres.
 - `1960/office_<année>.tsv` : une ligne par heure, une colonne par partie ; textes coupés à 32 caractères.
+- `1960/messe_<année>.tsv` : une ligne par messe, une colonne par partie ; `A:` précède un verset de l'Allelúja.
 - `semaines_2000_2050.tsv` : code de semaine de chaque date (`Adv1`, `Quad1`, `Pasc0`…) ; jour 0 = dimanche.
 
 | Dossier | Version de Divinum Officium |
@@ -78,4 +80,6 @@ Opération rare, hors du projet, avec Perl et une copie de Divinum Officium :
 4. Pour l'office heure par heure, la page de chaque jour, enregistrée sous `<dossier>/AAAA-MM-JJ.txt` :
    `perl web/cgi-bin/horas/officium.pl command=prayOmnes date=MM-JJ-AAAA 'version=Rubrics 1960 - 1960' lang1=Latin lang2=Latin testmode=regular votive=Hodie`,
    puis `python -I tests/outils/convertir_office_do.py <dossier> 2026 tests/reference/divinum_officium/1960/office_2026.tsv`
-5. Noter le nouveau commit ci-dessus.
+5. Pour la messe : `web/cgi-bin/missa/missa.pl` avec les mêmes paramètres, sauf `command=pray Propers=1 missanumber=1` (puis 2 et 3),
+   et `python -I tests/outils/convertir_messe_do.py 2026 tests/reference/divinum_officium/1960/messe_2026.tsv <dossier 1> <dossier 2> <dossier 3>`
+6. Noter le nouveau commit ci-dessus.

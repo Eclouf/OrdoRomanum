@@ -10,6 +10,7 @@ COMMANDES DIRECTES:
   python commandlines.py temporal 2025-04-20
   python commandlines.py calendar 2025
   python commandlines.py ordinarium 2025-12-13 --country fr --diocese strasbourg
+  python commandlines.py ordinarium 2026-05-31 --simple    # l'essentiel en quelques lignes
   python commandlines.py calendar 2025 --country it --diocese florence
   python commandlines.py dioceses
   python commandlines.py search saint
@@ -373,10 +374,11 @@ def cmd_ordinarium_interactive():
     country = input("Pays [FR]: ").strip() or 'FR'
     diocese = input("Diocèse (optionnel): ").strip()
     congregation = input("Congrégation (optionnel): ").strip()
-    format_choice = input("Format (text/json) [text]: ").strip().lower() or 'text'
+    format_choice = input("Format (simple/text/json) [simple]: ").strip().lower() or 'simple'
 
     args = argparse.Namespace()
     args.date = date_str
+    args.simple = format_choice == 'simple'
     args.country = country
     args.diocese = diocese
     args.congregation = congregation
@@ -783,10 +785,10 @@ def cmd_category(args: argparse.Namespace) -> None:
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 
-def _render_heures(heures: dict[str, Any]) -> str:
-    """Ce qu'il faut dire à chaque heure."""
-    lignes = list(heures['notices'])
-    for heure in heures['hours']:
+def _render_heures(notices: list[str], heures: list[dict[str, Any]]) -> str:
+    """Ce qu'il faut dire à la messe et à chaque heure."""
+    lignes = list(notices)
+    for heure in heures:
         lignes.append('\n' + _h(heure['name'].upper()) + (f" ({heure['form']})" if heure['form'] else ''))
         for partie in heure['parts']:
             source = f" [{partie['source']}]" if partie['source'] else ''
@@ -806,9 +808,13 @@ def cmd_ordinarium(args: argparse.Namespace) -> None:
     
     # Récupérer l'office pour la date donnée
     fest = ordination.office(args.country, args.diocese, args.congregation, date)
-    heures = ordination.heures(args.country, args.diocese, args.congregation, date.date())
+    lieu_et_jour = (args.country, args.diocese, args.congregation, date.date())
+    heures, messes, abrege = ordination.heures(*lieu_et_jour), ordination.messes(*lieu_et_jour), ordination.abrege(*lieu_et_jour)
     if args.format == 'json':
-        print(json.dumps(to_serializable(fest | {'hours': heures}), ensure_ascii=False, indent=2))
+        print(json.dumps(to_serializable(fest | {'hours': heures, 'masses': messes, 'summary': abrege}), ensure_ascii=False, indent=2))
+    elif args.simple:
+        print(_h(f"{date:%Y-%m-%d} – {fest['title']}"))
+        _print_text('\n'.join(heures['notices'] + [f"{_lbl(l['label'])} : {l['text']}" for l in abrege]))
     else:
         # Vérifier si c'est une fête temporelle ou sanctorale
         if fest.get('type') == 'temporal':
@@ -816,7 +822,7 @@ def cmd_ordinarium(args: argparse.Namespace) -> None:
         else:
             text = _render_sanctoral(None, fest)
         _print_text(text)
-        _print_text(_render_heures(heures))
+        _print_text(_render_heures(heures['notices'], messes + heures['hours']))
 
 
 def main() -> None:
@@ -877,6 +883,7 @@ def main() -> None:
 
     ordinarium_parser = subparsers.add_parser("ordinarium", parents=[communes, lieu], help="Calcul ordinarium")
     ordinarium_parser.add_argument("date", help="Date (YYYY-MM-DD)")
+    ordinarium_parser.add_argument("--simple", action="store_true", help="La messe et l'office en quelques lignes")
 
     args = parser.parse_args()
 

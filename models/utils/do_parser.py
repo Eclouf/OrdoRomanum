@@ -86,7 +86,7 @@ def _terme(terme: str, version: str, contexte: Contexte) -> Optional[bool]:
         sujet, predicat = 'tempore', terme
     sujet, predicat = sujet.lower(), predicat.lower()
     if (sujet, predicat) == ('ad', 'missam'):
-        return False  # seules les données de l'office sont lues
+        return contexte.get('ad') == 'missam'
     valeur = version if sujet in ('rubrica', 'rubricis', 'communi') else contexte.get(sujet)
     if valeur is None:
         return None
@@ -197,7 +197,8 @@ def _mots(titre: str) -> set[str]:
 
 
 class DepotDO:
-    """Copie locale du dépôt DO."""
+    """Copie locale du dépôt DO : fichiers de l'office."""
+    commun_pascal_inclus = True  # au temps pascal, une inclusion d'un commun prend celui de ce temps
 
     def __init__(self, racine: str | Path) -> None:
         self.www = Path(racine) / 'web' / 'www'
@@ -291,7 +292,7 @@ class DepotDO:
                 resultat.append(ligne)
                 continue
             fichier, titre, coupes = m[1] or nom, m[2] or section, m[3]
-            if m[1] and re.search(_PREDICATS['paschali'], contexte.get('tempore', '')) \
+            if m[1] and self.commun_pascal_inclus and re.search(_PREDICATS['paschali'], contexte.get('tempore', '')) \
                     and not re.search('C[123]', nom) and not re.search('Hymnus|Oratio|Lectio|Versum', section):
                 fichier = commun_pascal(fichier)
             texte = self.texte(fichier, titre, version, contexte, niveau + 1)
@@ -412,3 +413,12 @@ class DepotDO:
             else:
                 eloges += [l for l in lignes if l != '_']  # « _ » : filet de séparation
         return {'titre': [l.strip() for l in titre or [] if l.strip()], 'texte': eloges, 'manquants': manquants}
+
+
+class DepotDesMesses(DepotDO):
+    """Fichiers de la messe ; les communs, et ce que la messe n'a pas en propre, sont avec l'office."""
+    commun_pascal_inclus = False
+
+    def _chemin(self, langue: str, nom: str) -> Path:
+        propre = self.www / 'missa' / langue / f'{nom}.txt'
+        return propre if not re.search(r'C\d', nom) and propre.is_file() else super()._chemin(langue, nom)

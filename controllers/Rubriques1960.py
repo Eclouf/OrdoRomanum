@@ -21,7 +21,7 @@ DU_SEIGNEUR = {'1', 'holy_name', 'easter_sunday', 'thur_ascension', 'pentecost',
                'thur_corpus_christi', 'sacred_heart', 'christ_king',
                '01-01', '01-06', '01-13', '02-02', '07-01', '08-06', '09-14', '11-09', '12-25'}
 DE_LA_VIERGE = re.compile(r'Vierge Marie\b|Notre[- ]Dame|Immaculée Conception', re.I)
-SES_PARENTS = re.compile(r'Époux|(?:Mère|Père) de la', re.I)  # saint Joseph, sainte Anne, saint Joachim
+SES_PARENTS = re.compile(r'Époux|(?:Mère|Père) de la|Ordre des', re.I)  # saint Joseph, sainte Anne, saint Joachim, les Servites
 DEFUNTS = '11-02'
 
 # RG 91, jours de 1re classe nommés un par un

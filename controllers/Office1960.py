@@ -90,6 +90,12 @@ def paques(annee: int) -> date:
                 if ident == 'easter_sunday')
 
 
+def litanies_majeures(annee: int) -> date:
+    """RG 80 : le 25 avril ; le mardi de Pâques si ce jour est Pâques ou son lendemain."""
+    ecart = (date(annee, 4, 25) - paques(annee)).days
+    return date(annee, 4, 25) if ecart not in (0, 1) else paques(annee) + timedelta(2)
+
+
 def feria(jour: date) -> int:
     """0 dimanche … 6 samedi"""
     return jour.isoweekday() % 7
@@ -161,7 +167,7 @@ def temps(jour: date) -> str:
 
 # --- Le propre et le commun -------------------------------------------------------------------
 
-def _etiquette(nom: str, principal: str) -> str:
+def etiquette(nom: str, principal: str) -> str:
     if nom == principal:
         return 'propre'
     if nom in FETES:
@@ -221,7 +227,7 @@ class Livret:
     def propre(self, section: str):
         valeur = self.propres.get(section)
         origine = self.mois if self.mois and section in self.parties(self.mois) else self.nom
-        return (valeur, _etiquette(origine, self.nom)) if valeur else (None, '')
+        return (valeur, etiquette(origine, self.nom)) if valeur else (None, '')
 
     def chercher(self, section: str, tout: bool = True):
         """Valeur et origine. `tout` : même si l'office ne renvoie au commun que pour ce qui lui manque."""
@@ -234,7 +240,7 @@ class Livret:
             valeur = parties.get(section)
             if not valeur and nom.startswith('Commune/'):
                 valeur = parties.get(self._VERSETS.get(section, ''))
-            origine = _etiquette(nom, self.nom)
+            origine = etiquette(nom, self.nom)
             suite = donnees('offices')[nom]['lien']
             lien, nom = (suite[0], self._pascal(suite[1])) if suite else ('', None)
         return (valeur, origine) if valeur else (None, '')
@@ -557,7 +563,7 @@ class Office:
         if not nom:
             return None, ''
         section = f'Lectio{n}' + (f' in {m[2]} loco' if m and m[2] != '1' else '')
-        return self.livret.parties(nom).get(section), _etiquette(nom, '')
+        return self.livret.parties(nom).get(section), etiquette(nom, '')
 
     def _lecture(self, n: int) -> tuple:
         """Leçon n des offices à neuf leçons, et son origine."""
@@ -680,6 +686,11 @@ class Office:
             antiennes, origine = self.livret.propre(f'Ant {heure}')
         if not antiennes and self.livret.lien == 'ex':
             antiennes, origine = self.livret.chercher(f'Ant {heure}')
+        if origine == 'propre' and self.livret.lien == 'ex' and self.livret.commun in FETES:
+            # Octave de Noël : le fichier du jour recopie les antiennes de la fête
+            recopiees = [self.livret.parties(self.livret.commun).get(f'Ant {h}') for h in (heure, 'Vespera 3')]
+            if [a for a, _ in antiennes] in [[a for a, _ in r] for r in recopiees if r]:
+                origine = etiquette(self.livret.commun, self.livret.nom)
         cle = f'Day{self.feria} {heure}'
         if heure == 'Laudes':
             cle += '2' if self.second_schema else '1'
@@ -749,7 +760,7 @@ class Office:
         parties.append(self.oraison(heure, n))
         if memoires:
             parties.append(Partie('memoires', tuple(memoires)))
-        if heure == 'laudes' and 'Laudes Litania' in self.regles:
+        if heure == 'laudes' and self.jour == litanies_majeures(self.jour.year):  # RG 84
             parties.append(Partie('litanies', (Ligne('Litaníæ Sanctórum'),), "s'il n'y a pas de procession"))
         return parties
 
@@ -1064,5 +1075,5 @@ def _reserve(office: Office) -> str:
         return ''
     commun = office.livret.commun
     debut = f'Le propre de « {office.c.titre} » n’est pas dans les données : '
-    return debut + (f'ses parties viennent {_etiquette(commun, "")}. Vérifiez le propre du diocèse.' if commun
+    return debut + (f'ses parties viennent {etiquette(commun, "")}. Vérifiez le propre du diocèse.' if commun
                     else 'consultez le propre du diocèse.')
