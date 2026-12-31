@@ -14,11 +14,6 @@ from controllers.Ordo1955 import Ordo1955, developper
 from references import ANNEES, ordo
 
 
-@pytest.fixture(scope='module')
-def ordo_1955():
-    return Ordo1955()
-
-
 COURANTS = {'martyris', 'martyrum', 'papae', 'confessoris', 'episcopi', 'virginis', 'ecclesiae', 'doctoris', 'infra', 'post',
             'hebd', 'hebdomadam', 'apostoli', 'apostolorum', 'octavam', 'beatae', 'mariae', 'dominica', 'feria', 'sociorum',
             'episc', 'abbatis', 'viduae', 'regis', 'festum', 'sanctissimi', 'pentecosten', 'epiphaniam', 'adventus',

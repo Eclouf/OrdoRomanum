@@ -38,7 +38,7 @@ En Palestine, saint Quiriace, Anachorète.
     ##commemoration: 
     ##gloria: oui
     ##credo: oui
-    ##preface: commune
+    ##preface: de la Sainte Trinité
     
 #notes:
 Protecteur de l’Église universelle & de nombreux pays.

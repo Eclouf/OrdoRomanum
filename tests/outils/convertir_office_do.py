@@ -93,8 +93,9 @@ def heures(page: str) -> dict:
             h['verset'] = court(antiennes[0] if antiennes else versets[0])
         elif section.startswith('Capitulum') and titre:
             h['capitule'] = f'{corps[0]}|{court(corps[1])}'
-            if 'Hymnus' in corps:
-                h['hymne'] = court(next(l for l in corps[corps.index('Hymnus') + 1:] if not l.startswith('Prima stropha')))
+            debut = next((i for i, l in enumerate(corps) if re.match(r'Hymnus(?: \{|$)', l)), None)  # « Hymnus {Doxology: … } »
+            if debut is not None:
+                h['hymne'] = court(next(l for l in corps[debut + 1:] if not l.startswith('Prima stropha')))
             if bref := next((l for l in corps if l.startswith('℟.br. ')), None):
                 h['repons_bref'] = court(bref[5:]) if heure != 'prime' else court(versets[0])  # « Qui natus es »
             h['verset'] = court(versets[-1]) if versets else ''

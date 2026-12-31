@@ -17,7 +17,7 @@ from pathlib import Path
 PARTIES = ('introit', 'gloria', 'oraison', 'lecons', 'epitre', 'graduel', 'sequence', 'evangile', 'credo', 'offertoire', 'secrete',
            'memoires', 'preface', 'communicantes', 'communion', 'postcommunion', 'peuple')
 TITRES = {'Introitus': 'introit', 'Gloria': 'gloria', 'Oratio': 'oraison', 'Lectio': 'epitre', 'Graduale': 'graduel',
-          'Allelúia.': 'graduel', 'Evangelium': 'evangile', 'Credo': 'credo', 'Offertorium': 'offertoire',
+          'Allelúia.': 'graduel', 'Allelúja.': 'graduel', 'Evangelium': 'evangile', 'Credo': 'credo', 'Offertorium': 'offertoire',
           'Secreta': 'secrete', 'Prefatio': 'preface', 'Communio': 'communion', 'Postcommunio': 'postcommunion'}
 LONGUEUR = 32
 REFERENCE = re.compile(r'(?:[1-4]\.? )?[A-Z][a-zæœë]+\.?,? \d+[:;,.]')
@@ -56,13 +56,13 @@ def _chants(lignes: list[str]) -> list[str]:
         l = re.sub(r'^℣\. |\s*Hic genuflectitur\s*', '', l)
         if l.startswith(('!!', '##')) or not re.search(r'\w', l):
             continue
-        texte = re.sub(r'^(?:Allel[úu]ia\W+)+(?:℣\. )?', '', l + ' ', flags=re.I)
+        texte = re.sub(r'^(?:Allel[úu][ij]a\W+)+(?:℣\. )?', '', l + ' ', flags=re.I)
         if texte != l + ' ':
-            verset, pascal = True, pascal or not textes and bool(re.match(r'Allel[úu]ia\W+allel', l, re.I))
+            verset, pascal = True, pascal or not textes and bool(re.match(r'Allel[úu][ij]a\W+allel', l, re.I))
         if re.search(r'\w', texte):
-            pascal = pascal or verset and not textes and bool(re.search(r'Allel[úu]ia\W*$', texte, re.I))
+            pascal = pascal or verset and not textes and bool(re.search(r'Allel[úu][ij]a\W*$', texte, re.I))
             textes.append(('A:' if verset else '') + court(texte))
-            verset = bool(re.search(r'Allel[úu]ia\W+allel[úu]ia\W*$' if not pascal else r'Allel[úu]ia\W*$', texte, re.I))
+            verset = bool(re.search(r'Allel[úu][ij]a\W+allel[úu][ij]a\W*$' if not pascal else r'Allel[úu][ij]a\W*$', texte, re.I))
     return textes
 
 

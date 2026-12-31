@@ -8,12 +8,12 @@
     models/do/<rubrique>/sanctoral.json   MM-JJ -> office du jour, puis commémoraisons
     models/do/<rubrique>/temporal.json    code DO (Adv1-0, Quad3-2…) -> office
     models/do/<rubrique>/mobiles.json     fêtes du sanctoral sans date fixe
-    models/do/1960/offices.json           fichier DO -> parties de l'office : antiennes, psaumes, leçons, hymnes…
+    models/do/<1955, 1960>/offices.json   fichier DO -> parties de l'office : antiennes, psaumes, leçons, hymnes…
                                           « careme » et « pascal » : parties qui changent en ces temps ;
                                           « jour » : le jour même de la fête
-    models/do/1960/messes.json            fichier DO -> parties de la messe : introït, oraisons, références des lectures…
+    models/do/<1955, 1960>/messes.json    fichier DO -> parties de la messe : introït, oraisons, références des lectures…
                                           « careme » et « pascal » comme ci-dessus
-    models/do/1960/psautier.json          psautier et ordinaire : jour de la semaine et temps liturgique
+    models/do/<1955, 1960>/psautier.json  psautier et ordinaire : jour de la semaine et temps liturgique
     models/do/1960/martyrologe.json       MM-JJ -> martyrologe français
                                           02-29 est le jour intercalaire : DO le lit le 24 février des années
                                           bissextiles et décale d'un jour les 24 à 28 ; sans éloge en 1960
@@ -30,7 +30,7 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 
 from models.utils import do_messes  # noqa: E402
-from models.utils.do_offices import lien, parties, psautier  # noqa: E402
+from models.utils.do_offices import dimanche_commemore, lien, parties, psautier  # noqa: E402
 from models.utils.do_parser import DepotDesMesses, DepotDO, ErreurDO, commun_pascal  # noqa: E402
 
 SORTIE = RACINE / 'models' / 'do'
@@ -42,6 +42,13 @@ RUBRIQUES = {
     '1955': 'Reduced - 1955',
     '1960': 'Rubrics 1960 - 1960',
 }
+AVEC_TEXTES = ('1955', '1960')      # rubriques dont les heures et la messe se calculent
+# Fichiers que Divinum Officium n'emploie pas en 1955 : ce que le missel de 1957 garde (voir Ordo1955), et les dimanches
+# après la Fête-Dieu et après le Sacré-Cœur tels qu'ils se disaient dans l'octave (voir Office1955)
+AJOUTES = {'1955': {'Sancti/06-28r', 'Tempora/Pent02-0', 'Tempora/Pent03-0'}}
+# Secrètes où Divinum Officium renvoie au mauvais commun (celui d'un martyr, d'une vierge martyre). Le missel de 1957 donne
+# une autre prière, que Divinum Officium a ailleurs
+SECRETES = {'Sancti/05-06': 'Commune/C2a', 'Sancti/08-18r': 'Sancti/12-27'}
 # 093-3/5/6 : Quatre-Temps de septembre ; Nat1-0, Nat2-0 : dimanches du temps de Noël
 CODES_TEMPORAL = re.compile(r'(?:Adv|Epi|Quadp?|Pasc|Pent)\d+-\d|Nat\d-0|Nat\d\d|093-[356]')
 
@@ -94,10 +101,10 @@ def temps_du_fichier(nom: str) -> str:
     return ''
 
 
-def importer_offices(depot: DepotDO, tables: dict) -> tuple[dict, dict]:
-    """Parties de tous les offices du calendrier de 1960, des communs et des lectures d'août à novembre ; psautier."""
-    version = RUBRIQUES['1960']
-    a_lire = {e['source'] for l in tables['sanctoral'].values() for e in l}
+def importer_offices(depot: DepotDO, rubrique: str, tables: dict) -> tuple[dict, dict]:
+    """Parties de tous les offices du calendrier, des communs et des lectures d'août à novembre ; psautier."""
+    version = RUBRIQUES[rubrique]
+    a_lire = {e['source'] for l in tables['sanctoral'].values() for e in l} | AJOUTES.get(rubrique, set())
     a_lire |= {e['source'] for t in ('temporal', 'mobiles') for e in tables[t].values()}
     latin = depot.www / 'horas' / 'Latin'
     a_lire |= {f'Tempora/{p.stem}' for p in (latin / 'Tempora').glob('*.txt')
@@ -132,6 +139,11 @@ def importer_offices(depot: DepotDO, tables: dict) -> tuple[dict, dict]:
         if office['lien']:
             a_lire |= {f for f in (office['lien'][1], commun_pascal(office['lien'][1])) if depot.existe(f)}
 
+    if rubrique == '1955':
+        nom = 'Tempora/Pent01-0'
+        offices[f'{nom}a'] = {'titre': None, 'lien': None, 'parties': dimanche_commemore(
+            depot, nom, version, contexte(temps_du_fichier(nom)))}
+
     livre = {}
     for nom in ('Psalmi/Psalmi major', 'Psalmi/Psalmi matutinum', 'Psalmi/Psalmi minor', 'Special/Major Special',
                 'Special/Matutinum Special', 'Special/Minor Special', 'Special/Prima Special'):
@@ -147,9 +159,13 @@ def importer_offices(depot: DepotDO, tables: dict) -> tuple[dict, dict]:
     return dict(sorted(offices.items())), livre
 
 
-def importer_messes(depot: DepotDesMesses, offices: dict) -> dict:
+def contexte_de_messe(temps: str) -> dict:
+    return {'tempore': temps, 'feria': '0', 'die': '', 'ad': 'missam', 'commune': '', 'missa': '1'}
+
+
+def importer_messes(depot: DepotDesMesses, rubrique: str, offices: dict) -> dict:
     """Parties des messes de tous les offices importés, des messes qu'ils ne nomment pas et des communs."""
-    version = RUBRIQUES['1960']
+    version = RUBRIQUES[rubrique]
     a_lire = {nom for nom in offices if not re.match(r'Tempora/\d(?!93)', nom)}  # 081-0… : lectures de matines
     latin = depot.www / 'missa' / 'Latin'
     a_lire |= {f'{p.parent.name}/{p.stem}' for p in latin.glob('*/*.txt')
@@ -165,8 +181,10 @@ def importer_messes(depot: DepotDesMesses, offices: dict) -> dict:
             continue
 
         def lire(temps: str) -> dict:
-            contexte = {'tempore': temps, 'feria': '0', 'die': '', 'ad': 'missam', 'commune': '', 'missa': '1'}
-            return do_messes.parties(depot, nom, version, contexte)
+            parties = do_messes.parties(depot, nom, version, contexte_de_messe(temps))
+            if source := SECRETES.get(nom):
+                parties['Secreta'] = do_messes.parties(depot, source, version, contexte_de_messe(''))['Secreta']
+            return parties
 
         messe = {'lien': lien(depot, nom, version), 'parties': lire(temps_du_fichier(nom))}
         if not nom.startswith('Tempora'):
@@ -175,6 +193,10 @@ def importer_messes(depot: DepotDesMesses, offices: dict) -> dict:
                     messe[cle] = change
         messes[nom] = messe
         if messe['lien']:
+            if (pape := re.search(r'\bvide (C\db)\b', messe['parties'].get('Rule', ''))) and re.fullmatch(r'Commune/C\da?', messe['lien'][1]):
+                messe['lien'][1] = f'Commune/{pape[1]}'     # saint Grégoire le Grand, saint Marc : messe des Papes
+                if noms := offices.get(nom, {}).get('parties', {}).get('Name'):
+                    messe['parties'].setdefault('Name', noms)
             a_lire |= {f for f in (messe['lien'][1], commun_pascal(messe['lien'][1])) if depot.existe(f)}
     return dict(sorted(messes.items()))
 
@@ -201,8 +223,10 @@ def main() -> None:
     jours = sorted(p.stem for p in (depot.www / 'horas' / 'Latin' / 'Martyrologium').glob('[0-1]?-??.txt'))
     resultats['1960']['martyrologe'] = {j: depot.martyrologe(j, RUBRIQUES['1960']) for j in jours}
 
-    resultats['1960']['offices'], resultats['1960']['psautier'] = importer_offices(depot, resultats['1960'])
-    resultats['1960']['messes'] = importer_messes(DepotDesMesses(sys.argv[1]), resultats['1960']['offices'])
+    for rubrique in AVEC_TEXTES:
+        tables = resultats[rubrique]
+        tables['offices'], tables['psautier'] = importer_offices(depot, rubrique, tables)
+        tables['messes'] = importer_messes(DepotDesMesses(sys.argv[1]), rubrique, tables['offices'])
 
     for rubrique, tables in resultats.items():
         for nom, donnees in tables.items():

@@ -9,13 +9,12 @@
 """
 import re
 from collections import Counter
-from datetime import timedelta
 from itertools import groupby
 from typing import Optional
 
 from controllers import Messe1960, Office1960
 from controllers import Rubriques1960 as R
-from controllers.Office1960 import HEURES, JOURS, ORDINAIRE, PSAUTIER, Office, Partie, donnees, psautier
+from controllers.Office1960 import HEURES, JOURS, ORDINAIRE, PSAUTIER, Office, Partie, Soir, donnees
 
 ANTIENNES, PSAUMES = 'antiennes', 'psaumes'
 ELEMENTS = {'invitatoire': 'invitatoire', 'hymne': 'hymne', 'capitule': 'capitule', 'repons_bref': 'répons', 'verset': 'verset',
@@ -60,12 +59,12 @@ def _numeros(psaumes: list[str]) -> str:
     return 'psaume' + 's' * (len(noms) > 1) + ' ' + ', '.join(noms)
 
 
-def _schemas(heure: str, feria: int) -> list[tuple[str, list[str]]]:
+def _schemas(heure: str, office: Office) -> list[tuple[str, list[str]]]:
     """Psaumes que donne le psautier : ceux du jour, puis ceux du dimanche."""
-    cantiques = donnees('psautier')['Cantiques']
+    livre, feria = donnees('psautier', office.rubriques), office.feria
 
     def lire(jour: int, suffixe: str) -> list[str]:
-        return [cantiques.get(p.split('(')[0], p) for _, p in psautier('Psalmi major', f'Day{jour} {suffixe}')]
+        return [livre['Cantiques'].get(p.split('(')[0], p) for _, p in livre['Psalmi major'][f'Day{jour} {suffixe}']]
 
     if heure == 'vepres':
         return [(f'du {JOURS[j]}', lire(j, 'Vespera')) for j in dict.fromkeys((feria, 0))]
@@ -75,10 +74,10 @@ def _schemas(heure: str, feria: int) -> list[tuple[str, list[str]]]:
     return schemas
 
 
-def _psaumes_d_une_grande_heure(partie: Partie, heure: str, feria: int) -> str:
+def _psaumes_d_une_grande_heure(partie: Partie, heure: str, office: Office) -> str:
     """« psaumes du dimanche, le dernier 116 », ou leurs numéros ; vide s'ils vont de soi."""
     psaumes = [l.psaume for l in partie.lignes]
-    for nom, schema in _schemas(heure, feria):
+    for nom, schema in _schemas(heure, office):
         if psaumes == schema:
             return '' if partie.origine.startswith(nom) else f'psaumes {nom}'
         if len(psaumes) == len(schema) == 5 and psaumes[:4] == schema[:4]:
@@ -147,12 +146,12 @@ def _matines(parties: list[Partie]) -> str:
     return ', '.join(filter(None, (_provenance(elements), nocturnes, f'{nombre} psaumes{numeros}', _lecons(lecons), te_deum)))
 
 
-def _remarques(parties: list[Partie], heure: str, feria: int) -> list[str]:
+def _remarques(parties: list[Partie], heure: str, office: Office) -> list[str]:
     """Ce qu'il ne faut pas oublier à cette heure : psaumes qui changent, prières, litanies."""
     psaumes = _trouver(parties, 'psaumes')
     remarques = []
     if heure in ('laudes', 'vepres'):
-        remarques.append(_psaumes_d_une_grande_heure(psaumes, heure, feria))
+        remarques.append(_psaumes_d_une_grande_heure(psaumes, heure, office))
     elif psaumes.origine.startswith('propre'):
         remarques.append(_numeros([l.psaume for l in psaumes.lignes]))
     elif heure == 'prime':
@@ -188,15 +187,13 @@ def _memoires(du_jour: dict[str, list[Partie]]) -> str:
     return ' ; '.join(f"{A_L_HEURE[h]}, {' et '.join(noms)}" for h, noms in titres.items() if noms)
 
 
-def _office(journee: R.Journee, lendemain: R.Journee) -> list[tuple[str, str]]:
-    du_jour, office, vepres = Office1960.heures(journee, lendemain), Office(journee.office, journee.jour), R.vepres(journee, lendemain)
-    du_soir = Office(vepres.office, journee.jour + timedelta(1), veille=True) if vepres.du_lendemain else office
+def resumer_l_office(office: Office, le_soir: Soir, du_jour: dict[str, list[Partie]]) -> list[tuple[str, str]]:
 
     def heure(h: str) -> tuple[str, list[str]]:
         parties = du_jour[h]
         # À prime, seuls les psaumes changent : le reste ne se compare pas à celui de tierce
         elements = _elements(parties if h != 'prime' else [p for p in parties if p.code == 'psaumes'])
-        remarques = _remarques(parties, h, du_soir.feria if h == 'vepres' else office.feria)
+        remarques = _remarques(parties, h, (le_soir.psaumes or le_soir.office) if h == 'vepres' else office)
         if office.triduum and (reserve := Office1960.SOIRS_DU_TRIDUUM.get((office.feria, h))):
             remarques.append(reserve)
         return _provenance(elements), remarques
@@ -205,13 +202,13 @@ def _office(journee: R.Journee, lendemain: R.Journee) -> list[tuple[str, str]]:
     if _psalmodie(du_jour['prime']) == _psalmodie(du_jour['tierce']):
         calculees['prime'] = calculees['tierce'][0], calculees['prime'][1]
     lignes = [('Matines', _matines(du_jour['matines']))]
-    if not vepres.du_lendemain and calculees['laudes'][0] == calculees['vepres'][0]:
+    if not le_soir.premieres and calculees['laudes'][0] == calculees['vepres'][0]:
         lignes.append(_reunir({h: calculees[h] for h in ('laudes', 'vepres')}))
         soir = []
     else:
         lignes.append(_reunir({'laudes': calculees['laudes']}))
         nom, texte = _reunir({'vepres': calculees['vepres']})
-        soir = [(nom, f'premières vêpres de « {vepres.office.titre} », {texte}' if vepres.du_lendemain else texte)]
+        soir = [(nom, f'premières vêpres de « {le_soir.office.c.titre} », {texte}' if le_soir.premieres else texte)]
     for _, groupe in groupby(('prime', 'tierce', 'sexte', 'none'), key=lambda h: calculees[h][0]):
         lignes.append(_reunir({h: calculees[h] for h in groupe}))
     complies = _provenance([e for e in _elements(du_jour['complies']) if e[0] not in ELEMENTS.values()])
@@ -258,5 +255,10 @@ def _messe(messe: Messe1960.Messe) -> tuple[str, str]:
 
 def abreger(journee: R.Journee, lendemain: R.Journee) -> list[dict]:
     """Le jour en quelques lignes : [{'label', 'text'}], la messe puis l'office."""
+    return resumer(Messe1960.messes(journee), Office1960.preparer(journee, lendemain))
+
+
+def resumer(messes: list[Messe1960.Messe], office: tuple) -> list[dict]:
+    """`office` : ce que donne Office1960.preparer."""
     return [{'label': nom, 'text': texte[:1].upper() + texte[1:] + '.'}
-            for nom, texte in [_messe(m) for m in Messe1960.messes(journee)] + _office(journee, lendemain)]
+            for nom, texte in [_messe(m) for m in messes] + resumer_l_office(*office)]

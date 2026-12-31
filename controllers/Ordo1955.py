@@ -4,7 +4,7 @@
 
     Lit models/do/1955 (données de Divinum Officium, voir scripts/import_divinum_officium.py), y ajoute ce que le
     missel de 1957 porte et que ces données n'ont pas, et laisse Rubriques1955 décider.
-    Les heures et la messe de 1955, partie par partie, ne sont pas encore calculées.
+    Office1955 et Messe1955 donnent ensuite ce qu'il faut dire à chaque heure et à la messe ; Abrege1960 le résume.
 """
 import json
 import re
@@ -13,13 +13,12 @@ from datetime import date, datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 
+from controllers import Abrege1960, Messe1955, Messe1960, Office1955, Office1960
 from controllers import Rubriques1955 as R
 from controllers.ControllerManager import ControllerManager
 from controllers.Office1960 import avent, feria, litanies_majeures, paques, semaine
 from controllers.Rubriques1960 import BLANC, NOIR, ROSE, ROUGE, VIOLET, couleur_du_temps
 
-A_VENIR = ("Rubriques de 1955 : l'office, les mémoires et les vêpres du jour sont calculés ; "
-           'les textes des heures et de la messe ne le sont pas encore.')
 DONNEES = Path(__file__).resolve().parent.parent / 'models' / 'do'
 
 # --- Ce que les tables d'« Additiones et Variationes » disent des fêtes -------------------------
@@ -386,22 +385,22 @@ class Ordo1955:
                 notes.append(f'Messes de « {c.titre} » permises, sauf la messe conventuelle (II, 4).')
         return notes
 
-    # Les heures et la messe partie par partie viendront ensuite ; l'interface le dit
+    def _preparer(self, country: str, diocese: str, congregation: str, day: date) -> tuple:
+        return Office1955.preparer(self.journee(country, diocese, congregation, day),
+                                   self.journee(country, diocese, congregation, day + timedelta(1)))
+
     def heures(self, country: str, diocese: str, congregation: str, day: date) -> dict:
-        self.verifier(country, diocese, congregation)
-        return {'notices': [A_VENIR], 'hours': []}
+        """Ce qu'il faut dire à chaque heure : voir Office1960.mettre_en_forme."""
+        return Office1960.mettre_en_forme(*self._preparer(country, diocese, congregation, day))
 
     def messes(self, country: str, diocese: str, congregation: str, day: date) -> list[dict]:
-        self.verifier(country, diocese, congregation)
-        return []
+        """Les messes du jour, partie par partie : voir Messe1960.presenter."""
+        return Messe1960.presenter(Messe1955.messes(self.journee(country, diocese, congregation, day)))
 
     def abrege(self, country: str, diocese: str, congregation: str, day: date) -> list[dict]:
-        self.verifier(country, diocese, congregation)
-        v = self.vepres(day)
-        lignes = [{'label': 'Vêpres', 'text': self._phrase(v)}]
-        if v.commemoraisons:
-            lignes.append({'label': 'Mémoires à vêpres', 'text': ' ; '.join(c.titre for c in v.commemoraisons)})
-        return lignes
+        """La messe et l'office en quelques lignes : voir Abrege1960.resumer."""
+        return Abrege1960.resumer(Messe1955.messes(self.journee(country, diocese, congregation, day)),
+                                  self._preparer(country, diocese, congregation, day))
 
     def sans_propre(self, *_) -> bool:
         return False

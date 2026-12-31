@@ -9,7 +9,7 @@
 
     Ce module ne lit aucun fichier : il reçoit des célébrations et décide. Ordo1955.py l'alimente.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from typing import Callable, Optional
 
@@ -40,6 +40,18 @@ class Celebration:
     laudes_seules: bool = False     # Quatre-Temps de septembre
     inseparables: tuple = ()        # saint Pierre et saint Paul
     fiche: Optional[dict] = field(default=None, compare=False, repr=False)
+
+    # Ce que les heures et la messe demandent aussi aux célébrations de 1960 : pas de calendrier propre en 1955,
+    # et saint Paul commémoré avec saint Pierre l'est comme les autres, antienne et verset compris
+    particuliere, inseparable, universel, mobile = False, False, None, False
+
+    @property
+    def classe(self) -> int:
+        return min(self.rite, 3)
+
+    @property
+    def de_la_vierge(self) -> bool:
+        return self.personne == VIERGE
 
     @property
     def du_seigneur(self) -> bool:
@@ -159,6 +171,13 @@ def resoudre(jour: date, celebrations: list[Celebration], transferee_du: Optiona
             (c for c in celebrations if office is ferie and c.nature == FETE), key=lambda c: c.place, default=None)
     return Journee(jour, office, _admettre(office, jour.weekday() == 6, candidates), transferee_du,
                    next((c for c in celebrations if c.nature == DIMANCHE), None), ferie, au_choix)
+
+
+def de_l_autre(j: Journee) -> Journee:
+    """La même journée, avec l'office que CN II, 22 permet au lieu du premier, qui passe en mémoire."""
+    reste = [c for c in j.commemoraisons if c.celebration not in (j.au_choix, *j.office.inseparables)]
+    return replace(j, office=j.au_choix, au_choix=j.office,
+                   commemoraisons=_admettre(j.au_choix, j.jour.weekday() == 6, reste + [_commemorer(j.office, j.jour)]))
 
 
 # --- Transferts -------------------------------------------------------------------------------

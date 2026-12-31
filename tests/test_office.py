@@ -42,7 +42,8 @@ ECARTS = {('02-11', 'prime', 'repons_bref'): VERSET_DE_PRIME, ('07-16', 'prime',
 def normaliser(texte: str) -> str:
     texte = unicodedata.normalize('NFD', texte.lower().replace('œ', 'oe').replace('æ', 'ae').replace('ǽ', 'ae'))
     texte = ''.join(c for c in texte if not unicodedata.combining(c))
-    return re.sub('[^a-z0-9]', '', texte.replace('j', 'i').replace('ae', 'e').replace('oe', 'e'))
+    texte = re.sub('[^a-z0-9]', '', texte.replace('j', 'i').replace('ae', 'e').replace('oe', 'e'))
+    return texte.replace('genetri', 'genitri').replace('quotidi', 'cotidi')  # deux graphies chacun
 
 
 def meme_debut(a: str, b: str) -> bool:

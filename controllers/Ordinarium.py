@@ -188,7 +188,7 @@ class Ordination:
 
     def messes(self, country: str, diocese: str, congregation: str, day: date) -> list[dict]:
         """Les messes du jour, partie par partie : voir Messe1960.presenter."""
-        return Messe1960.presenter(self.journee(country, diocese, congregation, day))
+        return Messe1960.presenter(Messe1960.messes(self.journee(country, diocese, congregation, day)))
 
     def abrege(self, country: str, diocese: str, congregation: str, day: date) -> list[dict]:
         """La messe et l'office en quelques lignes : voir Abrege1960.abreger."""

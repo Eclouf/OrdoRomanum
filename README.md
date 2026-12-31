@@ -6,8 +6,8 @@ OrdoRomanum is a project for a perpetual liturgical calendar and ordo according 
 
 ## Research goal
 
-To give the traditional Roman liturgical ordo (1962) for a given date. The calendar of the 1955 rubrics is also available
-(office, commemorations and Vespers; the texts of the hours and of the Mass will follow). This includes :
+To give the traditional Roman liturgical ordo (1962) for a given date. The 1955 rubrics are also available
+(universal calendar only). This includes :
 
 - The office and its particularities for the given day.
 - The mass and its particularities

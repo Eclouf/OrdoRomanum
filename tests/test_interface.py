@@ -102,8 +102,8 @@ def test_rubriques_de_1955():
     assert len(jours) == 365 and all(j['title'] and j['color'] and j['rank'] and j['degree'] is None for j in jours)
     jour = lire('/api/jour?date=2025-04-11&rubrics=1955')
     assert (jour['title'], jour['rank']) == ('Les Sept Douleurs de la Bienheureuse Vierge Marie', 'Double majeur')
-    assert 'ne le sont pas encore' in jour['office']['notices'][0]      # rien des heures de 1960 sous le nom de 1955
-    assert jour['office']['hours'] == jour['masses'] == [] and [l['label'] for l in jour['summary']][0] == 'Vêpres'
+    assert [h['id'] for h in jour['office']['hours']] == ['matines', 'laudes', 'prime', 'tierce', 'sexte', 'none', 'vepres', 'complies']
+    assert jour['masses'][0]['name'] == 'Messe' and jour['summary'][0]['label'] == 'Messe'
     assert jour['vespers']['commemorations'][0] == 'Vendredi dans la semaine de la Passion' and jour['martyrology']
     # Sans précision, 1960 : les adresses déjà enregistrées gardent leur sens
     assert lire('/api/jour?date=2025-04-11') == lire('/api/jour?date=2025-04-11&rubrics=1960')

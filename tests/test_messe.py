@@ -33,6 +33,7 @@ ECARTS = {
     ('2027-04-25', 'preface'): 'RG 483 : une commémoraison n’apporte pas sa préface',
     ('2024-01-31', 'graduel'): GRADUEL, ('2027-01-27', 'graduel'): GRADUEL,
     ('2024-02-20', 'peuple'): PEUPLE, ('2027-02-16', 'peuple'): PEUPLE, ('2038-03-16', 'peuple'): PEUPLE,
+    ('10-07', 'memoires'): 'Messe des Papes pour saint Marc, comme à laudes ; la messe de Divinum Officium prend le commun des pontifes',
     ('2024-05-18', 'memoires'): 'Divinum Officium fête le couronnement de 2025 dès 2024',
     ('2026-10-18', 'memoires'): 'RG 453 : collecte pour la Propagation de la foi, avant-dernier dimanche d’octobre',
     ('2027-04-25', 'memoires'): 'RG 109 f et 111 b : les litanies majeures, privilégiées, passent avant saint Marc',
@@ -157,7 +158,7 @@ def test_anniversaire_du_pape():
 def test_presentation(ordination):
     """Aucune ligne vide, aucun reste technique ; un Allelúja pour chaque messe qui en a un."""
     for jour in ('2026-07-01', '2026-11-22', '2026-12-19', '2026-05-23'):
-        for m in Messe1960.presenter(ordination.journee('', '', '', date.fromisoformat(jour))):
+        for m in Messe1960.presenter(messes(ordination.journee('', '', '', date.fromisoformat(jour)))):
             lignes = [l for p in m['parts'] for l in p['lines']]
             assert all(any(l.values()) for l in lignes)
             assert not [l for l in lignes if re.search(r'None|[{$@_]', str(list(l.values())))]

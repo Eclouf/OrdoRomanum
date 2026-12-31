@@ -70,7 +70,8 @@ def reduire(section: str, lignes: list[str]):
     if not textes:
         return None
     if _ORAISONS.fullmatch(section):
-        return ' '.join(re.sub(r'^[Vv]\.\s*', '', textes[0]).replace('*', '').split()[:12])  # « N. » reste à remplacer
+        texte = re.sub(r'^[Vv]\.\s*', '', textes[0]).replace('*', '').replace('N.p', 'N.')     # « N.p » : le nom du Pape
+        return ' '.join(texte.split()[:12])  # « N. » reste à remplacer
     return premiers_mots(re.sub(r'^[Vv]\.\s*', '', textes[0]))
 
 

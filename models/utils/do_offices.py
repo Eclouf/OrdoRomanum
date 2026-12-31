@@ -16,7 +16,7 @@ from models.utils.do_parser import Contexte, DepotDO
 _GARDEES = re.compile(
     r"Rule|Name|Invit|Hymnus1? (?:Matutinum|Laudes|Vespera|Vespera 3)|Ant (?:Matutinum|Laudes|Vespera|Vespera 3|Prima|Tertia"
     r"|Sexta|Nona|Completorium|Matutinum \d+|[123])|Psalmi Matutinum|Nocturn [123] Versum"
-    r"|Lectio(?:[1-9]|94| M\d\d)(?: in \d loco)?|Responsory[1-9](?: 1960)?|Capitulum (?:Laudes|Sexta|Nona|Vespera|Vespera 1)"
+    r"|Lectio(?:[1-9]|94| M\d\d| Prima)(?: in \d loco)?|Responsory[1-9](?: 1960)?|Capitulum (?:Laudes|Sexta|Nona|Vespera|Vespera 1)"
     r"|Versum (?:[123]|Prima|Tertia|Sexta|Nona)|Responsory Breve (?:Tertia|Sexta|Nona)|Oratio(?:W| [123])?")
 _REFERENCE = re.compile(r'!\s*((?:[1-4]\.? )?[A-Z][\w.]+ \d+[:;,].*)')
 _EVANGILE = re.compile(r'(?:Matt|Marc|Luc|Joann?)\w*\.? \d')
@@ -42,7 +42,7 @@ def _antienne(ligne: str) -> list[str]:
     if re.match(r'\s*[VR]\.', texte):
         return ['V. ' + premiers_mots(texte.split('.', 1)[1], 7), '']
     texte = texte.rpartition('=')[2]
-    return [premiers_mots(texte) if texte.strip() else '', re.sub(r"['\s]", '', psaumes)]
+    return [premiers_mots(texte) if texte.strip() else '', re.sub(r"['\s_]", '', psaumes)]
 
 
 def _lecon(lignes: list[str]) -> dict:
@@ -94,7 +94,7 @@ def reduire(section: str, lignes: list[str]):
     if section == 'Psalmi Matutinum':
         return ' '.join(lignes).split()
     if section.startswith('Ant ') and not re.fullmatch(r'Ant \d', section):
-        return [_antienne(l) for l in lignes if not l.startswith(('$', '&', '!'))]
+        return [_antienne(l) for l in lignes if not l.startswith(('$', '&', '!', '_'))]
     if section.startswith(('Versum', 'Nocturn')):
         return premiers_mots(re.sub(r'^[VR]\.(?:br\.)?', '', lignes[0].strip()), 7)
     # Ni rubrique, ni ce qui précède l'oraison au Triduum (« Christus factus est »)
@@ -132,6 +132,18 @@ def parties(depot: DepotDO, nom: str, version: str, contexte: Contexte) -> dict:
             lignes = depot.texte(nom, section, version, contexte)
             if lignes and (partie := reduire(section, lignes)):
                 resultat[section] = partie
+    return resultat
+
+
+def dimanche_commemore(depot: DepotDO, nom: str, version: str, contexte: Contexte) -> dict:
+    """Le dimanche qu'une fête remplace toujours n'a pas de fichier : ses parties sont dans les mémoires de la fête."""
+    resultat = {'Lectio7': _lecon([l for l in depot.texte(nom, 'Lectio9', version, contexte) or []
+                                   if not l.startswith('!Commemoratio')])}
+    for n in (1, 2, 3):
+        lignes = [l.strip() for l in depot.texte(nom, f'Commemoratio {n}', version, contexte) or []]
+        for section, debut in ((f'Ant {n}', 'Ant. '), (f'Versum {n}', 'V. ')):
+            resultat[section] = reduire(section, [next(l for l in lignes if l.startswith(debut)).removeprefix('Ant. ')])
+        resultat['Oratio'] = reduire('Oratio', lignes[lignes.index('$Oremus') + 1:])
     return resultat
 
 

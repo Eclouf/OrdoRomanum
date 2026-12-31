@@ -24,6 +24,10 @@ complets de quatre années. 2038 n'a servi à écrire aucune règle : c'est l'an
 `test_rubriques_1955.py` fait de même pour l'ordo de 1955 (office, mémoires, vêpres, sur cinq années). La version
 « Reduced - 1955 » de Divinum Officium est approchée : elle reprend la table des transferts de 1960. Ses écarts sont
 donc plus nombreux ; `ECARTS` les range par cause, chacune avec le texte qui tranche.
+`test_office_1955.py` et `test_messe_1955.py` comparent les heures et la messe de 1955, sur trois années. Leur fonction
+`raison` nomme le texte qui justifie chaque écart ; un écart sans raison fait échouer le test. Ce que le décret garde et
+que « Reduced - 1955 » a perdu (leçon brève de prime, dimanches des anciennes octaves, octave de Noël) se vérifie sur
+les offices de 1954.
 
 ## Fichiers de référence
 
@@ -34,8 +38,9 @@ commit `12e1f4aa3d54dd2c6ba338758ef51cd54d8171c7`. Ils servent à vérifier, pas
 - `<rubrique>/<année>.tsv` : un jour par ligne. `titre` et `rang` décrivent l'office du jour,
   `origine` dit s'il est du temporal ou du sanctoral, `complement` et `autre` portent les commémoraisons,
   `indications` les vêpres.
-- `1960/office_<année>.tsv` : une ligne par heure, une colonne par partie ; textes coupés à 32 caractères.
-- `1960/messe_<année>.tsv` : une ligne par messe, une colonne par partie ; `A:` précède un verset de l'Allelúja.
+- `1955/` et `1960/office_<année>.tsv` : une ligne par heure, une colonne par partie ; textes coupés à 32 caractères.
+- `1955/` et `1960/messe_<année>.tsv` : une ligne par messe, une colonne par partie ; `A:` précède un verset de l'Allelúja.
+- `1954/office_2026.tsv` : mêmes colonnes, pour les seules heures dont `test_office_1955.py` a besoin.
 - `semaines_2000_2050.tsv` : code de semaine de chaque date (`Adv1`, `Quad1`, `Pasc0`…) ; jour 0 = dimanche.
 
 | Dossier | Version de Divinum Officium |
@@ -55,7 +60,8 @@ a perdu le texte du n. 108 et décale ainsi le n. 109.
 
 Pour 1955, les sigles du code renvoient à :
 
-- `CN` : décret *Cum nostra hac aetate*, 23 mars 1955 : <https://www.romanitaspress.com/cum-nostra-hac-aetate>.
+- `CN` : décret *Cum nostra hac aetate*, 23 mars 1955 : <https://bc.radom.pl/Content/38849/kds_1955_3.pdf> (latin),
+  <https://www.romanitaspress.com/cum-nostra-hac-aetate> (anglais).
   « Ce qui n'y est pas nommé ne change pas » ;
 - `AV` et `RB` : *Additiones et Variationes* et rubriques du bréviaire, que le décret laisse en vigueur ; textes joints à
   Divinum Officium, `web/www/horas/Help/Rubrics/N*.txt`, `Tabellae.txt` et `R*.txt` ;
@@ -81,6 +87,9 @@ python scripts/comparer_fiches_do.py
 dans `doc/import/journal.csv`. Relancer ensuite `comparer_fiches_do.py`.
 
 `python scripts/completer_couleurs.py` met aux fiches la couleur demandée par les rubriques.
+
+L'import corrige les secrètes du 6 mai et du 18 août, où Divinum Officium renvoie au mauvais commun (`SECRETES`, d'après
+le missel de 1957).
 
 L'import remplace `models/do/`. Le rapport conserve les décisions écrites dans `doc/import/corrections.csv`.
 

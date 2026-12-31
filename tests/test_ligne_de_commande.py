@@ -48,7 +48,9 @@ def test_rubriques_de_1955(lancer):
     assert 'rubriques de 1955' in sortie and '2025-08-01  D. maj.    Blanc   Saint Pierre aux Liens' in sortie
     fete = json.loads(lancer('ordinarium', '2025-12-01', '--rubriques', '1955', '--format', 'json'))
     assert fete['title'] == 'Saint André, Apôtre' and fete['transferred_from'] == '2025-11-30'
-    assert 'Vêpres' in lancer('ordinarium', '2025-12-01', '--rubriques', '1955', '--simple')
+    assert 'Laudes et vêpres : ' in lancer('ordinarium', '2025-12-01', '--rubriques', '1955', '--simple')
+    # CN II, 15 : la messe de l'Épiphanie, sans Credo ; en 1960, celle du premier dimanche
+    assert 'Ecce, advénit' in lancer('ordinarium', '2026-01-12', '--rubriques', '1955')
 
 
 def test_calendar_json(lancer):
