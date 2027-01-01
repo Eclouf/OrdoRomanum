@@ -160,9 +160,9 @@ def _jour(ordo, jour: date) -> Jour:
     return Jour(ordo, jour)
 
 
-def comparer(ordo, annee: int) -> dict:
+def comparer(ordo, lignes: list[dict]) -> dict:
     ecarts = {}
-    for ligne in office_1954(annee):
+    for ligne in lignes:
         j = _jour(ordo, date.fromisoformat(ligne['date']))
         for p in (*PARTIES, 'suffrage'):
             if not memes(j.heures[ligne['heure']].get(p), ligne[p]):
@@ -172,7 +172,7 @@ def comparer(ordo, annee: int) -> dict:
 
 @pytest.mark.parametrize('annee', ANNEES_1954)
 def test_annee_entiere(ordo_1954, annee):
-    assert [e for e, raison in comparer(ordo_1954, annee).items() if raison is None] == []
+    assert [e for e, raison in comparer(ordo_1954, office_1954(annee)).items() if raison is None] == []
 
 
 # --- Cas choisis ------------------------------------------------------------------------------

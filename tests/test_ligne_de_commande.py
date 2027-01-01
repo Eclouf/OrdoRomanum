@@ -62,6 +62,12 @@ def test_rubriques_de_1954(lancer):
     assert 'Suffrage' in detail and 'MATINES (1 nocturne, 9 psaumes, 3 leçons)' in detail
 
 
+def test_rubriques_de_1939(lancer):
+    sortie = lancer('calendar', '2026', '--rubriques', '1939')
+    assert 'rubriques de 1939' in sortie and '2026-10-09  Semid.     Rouge   Saints Denis' in sortie
+    assert 'Gaudeamus omnes' in lancer('ordinarium', '2026-08-22', '--rubriques', '1939')
+
+
 def test_calendar_json(lancer):
     jours = json.loads(lancer('calendar', '2024', '--diocese', 'strasbourg', '--format', 'json'))['days']
     assert len(jours) == 366 and all(j['title'] and j['degree'] and j['color'] for j in jours)

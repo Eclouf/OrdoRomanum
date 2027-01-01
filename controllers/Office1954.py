@@ -30,7 +30,7 @@ HYMNES_QUI_SE_SUIVENT = {'03-19', '05-18', '06-24', '07-22', '10-20'}
 OCTAVES_SANS_NEUVIEME_D_UN_SAINT = ('Pent01-4', '01-06')
 
 
-def fichier(c: R.Celebration, jour: date) -> str:
+def fichier(c: R.Celebration, jour: date, rubriques: str = '1954') -> str:
     """Fichier de Divinum Officium où sont les parties de cette célébration."""
     if c.fiche and not (c.nature == R.OCTAVE and c.fiche['source'].endswith('-0')):     # le dimanche a sa propre fiche
         return c.fiche['source']
@@ -39,13 +39,13 @@ def fichier(c: R.Celebration, jour: date) -> str:
     if c.octave == '06-29':
         return 'Sancti/07-03oct'                # cette octave a ses propres antiennes
     if c.octave:                                # les données omettent les jours qu'une fête empêche toujours
-        fetes = donnees('sanctoral', '1954').get(c.octave)
-        return (fetes[0] if fetes else donnees('temporal', '1954')[c.octave])['source']
+        fetes = donnees('sanctoral', rubriques).get(c.octave)
+        return (fetes[0] if fetes else donnees('temporal', rubriques)[c.octave])['source']
     if c.ident in FICHIERS:
         return FICHIERS[c.ident]
     if c.nature == R.SAMEDI:
         return O._sainte_vierge_au_samedi(jour)
-    return O.fichier_du_temporal(jour, '1954')
+    return O.fichier_du_temporal(jour, rubriques)
 
 
 def debute_un_livre(livret: O.Livret) -> bool:
@@ -62,7 +62,10 @@ class Office(O55.Office):
     Livret, rubriques = Livret, Livret.rubriques
     # Tempora/Quad6-4 à Quad6-6 de Divinum Officium : « dicuntur Vesperæ sine cantu »
     SOIRS_DU_TRIDUUM = {(4, 'vepres'): 'sans chant, après la messe', (5, 'vepres'): 'sans chant, après la messe des Présanctifiés'}
-    fichier = staticmethod(fichier)
+
+    @classmethod
+    def fichier(cls, c: R.Celebration, jour: date) -> str:
+        return fichier(c, jour, cls.rubriques)
 
     def __init__(self, celebration: R.Celebration, jour: date, veille: bool = False, commemores: tuple = (),
                  avant: tuple = (), apres: tuple = (), octaves: tuple = (), sans_premieres: bool = False) -> None:
@@ -354,7 +357,7 @@ class Office(O55.Office):
         if verset or self.du_temps and self.temps == 'Adv':
             return verset, origine
         for c in (*self.commemores, *self.octaves):
-            if verset := O.Office._verset_de_prime(Office(c, self.jour))[0]:
+            if verset := O.Office._verset_de_prime(type(self)(c, self.jour))[0]:
                 return verset, f'de la mémoire « {c.titre} »' if c in self.commemores else f'de l’{c.titre[0].lower()}{c.titre[1:]}'
         return None, ''
 
@@ -374,7 +377,7 @@ class Office(O55.Office):
 
 # --- La journée -------------------------------------------------------------------------------
 
-def _soir(journee: R.Journee, lendemain: R.Journee, sans_premieres=False) -> O.Soir:
+def _soir(journee: R.Journee, lendemain: R.Journee, sans_premieres, Office: type[Office]) -> O.Soir:
     jour, demain, vepres = journee.jour, lendemain.jour, R.vepres(journee, lendemain)
     de_demain = vepres.de == 'tomorrow'
     office = Office(vepres.office, demain if de_demain else jour, veille=de_demain, sans_premieres=not de_demain and sans_premieres)
@@ -410,13 +413,16 @@ def _vepres_dans_la_messe() -> list[Partie]:
 
 
 def preparer(journee: R.Journee, lendemain: R.Journee, avant: tuple = (), apres: tuple = (), octaves: tuple = (),
-             sans_premieres: bool = False) -> tuple[Office, O.Soir, dict[str, list[Partie]]]:
-    """`avant`, `apres`, `octaves`, `sans_premieres` : voir Office ; c'est Ordo1954 qui les connaît."""
+             sans_premieres: bool = False, Office: type[Office] = Office) -> tuple[Office, O.Soir, dict[str, list[Partie]]]:
+    """
+    `avant`, `apres`, `octaves`, `sans_premieres` : voir Office ; c'est Ordo1954 qui les connaît.
+    `Office` : la classe des rubriques demandées.
+    """
     vepres = R.vepres(journee, lendemain)
     commemores = tuple(c.celebration for c in journee.commemoraisons)
     suite = 'ni secondes' if sans_premieres and vepres.de == 'tomorrow' else sans_premieres
     office = Office(journee.office, journee.jour, commemores=commemores, avant=avant, apres=apres, octaves=octaves, sans_premieres=suite)
-    soir = _soir(journee, lendemain, suite)
+    soir = _soir(journee, lendemain, suite, Office)
     dites = _dites(office, 2)
     laudes = [Office(c.celebration, journee.jour).memoire(c.titre, 2, dites) for c in journee.commemoraisons]
     du_jour = O.dire(office, laudes, soir)

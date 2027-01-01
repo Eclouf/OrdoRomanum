@@ -103,7 +103,8 @@ class Jour:
             return 'La page de Divinum Officium laisse vides la secrète et la postcommunion'
         if self.jour.isoformat() == '2038-05-02':
             return 'AVM V, 1 : toutes les mémoires de laudes ; Divinum Officium fait celle-ci à laudes, non à la messe'
-        propres = partie(self.messes[0], 'memoires').lignes
+        dites = partie(self.messes[0], 'memoires')
+        propres = dites.lignes if dites else ()
         if len(attendues) == len(propres) and all(_dans(l, attendues) for l in propres):
             return 'AV VII, 5 : le dimanche et l’octave, avant les simples'
         return None
@@ -118,19 +119,24 @@ def _jour(ordo, jour: date) -> Jour:
     return Jour(ordo, jour)
 
 
-@pytest.mark.parametrize('annee', ANNEES_1954)
-def test_chaque_partie(ordo_1954, annee):
-    sans_raison = []
-    for ligne in messe_1954(annee):
-        j = _jour(ordo_1954, date.fromisoformat(ligne['date']))
+def comparer(ordo, lignes: list[dict]) -> dict:
+    """(date, colonne) -> ce que dit Divinum Officium et ce que dit le moteur, là où l'écart n'a pas de raison."""
+    sans_raison = {}
+    for ligne in lignes:
+        j = _jour(ordo, date.fromisoformat(ligne['date']))
         m = j.messes[int(ligne['messe']) - 1]
         if m.nom in CEREMONIES:
             continue
         ligne['memoires'] = ' / '.join(l for l in ligne['memoires'].split(' / ') if not l.startswith(DU_TEMPS))
         for colonne in list(ligne)[2:]:
             if not meme_partie(m, colonne, ligne[colonne]) and not j.raison(colonne, ligne[colonne]):
-                sans_raison.append((ligne['date'], colonne, ligne[colonne], partie(m, PARTIES.get(colonne, colonne))))
-    assert sans_raison == []
+                sans_raison[ligne['date'], colonne] = ligne[colonne], partie(m, PARTIES.get(colonne, colonne))
+    return sans_raison
+
+
+@pytest.mark.parametrize('annee', ANNEES_1954)
+def test_chaque_partie(ordo_1954, annee):
+    assert comparer(ordo_1954, messe_1954(annee)) == {}
 
 
 @pytest.mark.parametrize('annee', ANNEES_1954)

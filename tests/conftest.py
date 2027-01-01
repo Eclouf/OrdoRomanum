@@ -14,6 +14,12 @@ def ordination():
 
 
 @pytest.fixture(scope='session')
+def ordo_1939():
+    from controllers.Ordo1939 import Ordo1939
+    return Ordo1939()
+
+
+@pytest.fixture(scope='session')
 def ordo_1954():
     from controllers.Ordo1954 import Ordo1954
     return Ordo1954()

@@ -36,13 +36,13 @@ def memoires_du_missel(texte: str) -> int:
     return len(re.split(r',? ac | et (?=Octavae|Vigiliae|S\. Romani)', texte)) if texte else 0
 
 
-def test_calendrier_du_missel(ordo_1954):
+def ecarts_au_missel(moteur, calendrier: dict[str, str]) -> dict:
     """MR, Kalendarium : chaque jour de l'année, le rite et le nombre des mémoires."""
     ecarts = {}
-    for jour, texte in calendrier_1957().items():
-        j = fixes(ordo_1954, jour)
+    for jour, texte in calendrier.items():
+        j = fixes(moteur, jour)
         tete, _, memoires = texte.partition('Com. ')
-        if jour in DE_1956 or not texte and not j:
+        if not texte and not j:
             continue
         if not tete:                                            # 5 décembre : « Com. S. Sabbae Abb. »
             assert j.office.categorie == 'SIM' and memoires
@@ -51,8 +51,16 @@ def test_calendrier_du_missel(ordo_1954):
         if 'Vigilia' in tete and j.office.nature != R.VIGILE or tete.startswith('Octava') and not j.office.jour_octave \
                 or rite and rite != j.office.rite or memoires_du_missel(memoires) != len(j.commemoraisons):
             ecarts[jour] = texte, j.office.titre, [c.titre for c in j.commemoraisons]
-    # Mémoires que l'office ne fait pas : la vigile du 7 décembre, « in Missali tantum », et sainte Anastasie à l'aurore
-    assert set(ecarts) == {'12-07', '12-25'}
+    return ecarts
+
+
+# Mémoires que l'office ne fait pas : la vigile du 7 décembre, « in Missali tantum », et sainte Anastasie à l'aurore
+AU_MISSEL_SEUL = {'12-07', '12-25'}
+
+
+def test_calendrier_du_missel(ordo_1954):
+    calendrier = {jour: texte for jour, texte in calendrier_1957().items() if jour not in DE_1956}
+    assert set(ecarts_au_missel(ordo_1954, calendrier)) == AU_MISSEL_SEUL
 
 
 # --- Les tables --------------------------------------------------------------------------------

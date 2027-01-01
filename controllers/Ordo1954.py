@@ -37,8 +37,6 @@ OCTAVES = {
 }
 FETES_ROUGES_A_OCTAVE = {'06-29', '08-10', '12-26', '12-28'}    # MR, XVIII, 3
 
-SIMPLES = {'Sancti/10-09t'}     # MR : saint Denis se commémore ; ces données le disent semi-double
-
 FERIES_DU_TEMPS = re.compile(r'Adv\d-[1-6]|Quadp3-[3-6]|Quad\d-[1-6]')          # leur mémoire se fait aussi à vêpres
 FERIES_MAJEURES = re.compile(r'Adv\d-[1-6]|Quadp3-[4-6]|Quad[1-5]-[1-6]|093-[356]|Pasc5-1')
 PRIVILEGIEES = re.compile(r'Quadp3-3|Quad6-[1-6]')
@@ -74,7 +72,10 @@ def rite(c: R.Celebration) -> tuple[str, str]:
 
 class Ordo1954(Ordo1955):
     rubrique, regles = '1954', R
+    Office, Missel, personnes = Office1954.Office, Messe1954.Missel, PERSONNES
     _rite = staticmethod(rite)
+    simples = {'Sancti/10-09t'}         # MR : saint Denis se commémore ; ces données le disent semi-double
+    absents = set()                     # fêtes que ces données ont, mais non le calendrier
 
     # --- Des données aux célébrations ---
 
@@ -86,7 +87,7 @@ class Ordo1954(Ordo1955):
         if rang.startswith('Duplex'):
             r = O55._rite(entree)
         else:
-            r = R.SEMIDOUBLE if rang.startswith('Semiduplex') and entree['source'] not in SIMPLES else R.SIMPLE
+            r = R.SEMIDOUBLE if rang.startswith('Semiduplex') and entree['source'] not in self.simples else R.SIMPLE
         jour = ident.split('/')[0]
         premier = not re.search(r'/\d', ident)      # « 01-14/1 » : l'autre saint du même jour
         inseparable = INSEPARABLES.get(ident)
@@ -94,11 +95,11 @@ class Ordo1954(Ordo1955):
                              premier and jour in SOLENNELLES, premier and jour in O55.SECONDAIRES,
                              inseparables=(inseparable,) if inseparable else (), fiche=entree, **options)
 
-    @staticmethod
-    def _personne(ident: str) -> int:
+    @classmethod
+    def _personne(cls, ident: str) -> int:
         if ident in O55.DU_SEIGNEUR:
             return R.SEIGNEUR
-        return next((p for p, fetes in PERSONNES.items() if ident in fetes), R.SAINTS)
+        return next((p for p, fetes in cls.personnes.items() if ident in fetes), R.SAINTS)
 
     def _dimanche(self, code: str, jour: date, **options) -> R.Celebration:
         entree = donnees('temporal', self.rubrique)[code]
@@ -239,7 +240,7 @@ class Ordo1954(Ordo1955):
         for entree in donnees('sanctoral', self.rubrique).get(fixe, []):
             # Vigiles, jours d'octave, Défunts et saint Nom de Jésus se placent ailleurs
             if self._est_vigile(entree) or fixe in ('11-02', '01-00') or '01-07' <= fixe <= '01-13' and 'cc' not in entree['source'] \
-                    or self._est_d_une_octave(entree):
+                    or self._est_d_une_octave(entree) or entree['source'] in self.absents:
                 continue
             presentes.append(self._fete(fixe if not presentes else f'{fixe}/{len(presentes)}', entree))
         return presentes
@@ -340,7 +341,7 @@ class Ordo1954(Ordo1955):
         return self._lu(jour) if Office1954.debute_un_livre(livret) else ''
 
     def _ecriture(self, jour: date) -> Office1954.Office:
-        return Office1954.Office(self.journee('', '', '', jour).office, jour)
+        return self.Office(self.journee('', '', '', jour).office, jour)
 
     def reports(self, jour: date) -> tuple[tuple, tuple]:
         """
@@ -377,7 +378,7 @@ class Ordo1954(Ordo1955):
 
     def _preparer(self, country: str, diocese: str, congregation: str, day: date) -> tuple:
         return Office1954.preparer(self.journee(country, diocese, congregation, day),
-                                   self.journee(country, diocese, congregation, day + timedelta(1)), **self.options(day))
+                                   self.journee(country, diocese, congregation, day + timedelta(1)), Office=self.Office, **self.options(day))
 
     def options(self, day: date) -> dict:
         """Ce que l'office d'un jour doit aux jours voisins : voir Office1954.Office."""
@@ -391,7 +392,7 @@ class Ordo1954(Ordo1955):
         day = date(day.year, day.month, day.day)
         j = self.journee(country, diocese, congregation, day)
         return Messe1954.messes(j, Messe1954.Contexte(tuple(self._octaves(day)), tuple(self._vigiles_omises(j)[1]),
-                                                      self._dimanche_repris(day), self._oraison_des_defunts(day)))
+                                                      self._dimanche_repris(day), self._oraison_des_defunts(day)), self.Missel)
 
     def _dimanche_repris(self, jour: date) -> R.Celebration | None:
         """

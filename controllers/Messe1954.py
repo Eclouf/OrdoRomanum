@@ -48,11 +48,18 @@ class Formulaire(M55.Formulaire):
 
 class Missel(M55.Missel):
     """`contexte` : voir Contexte. `commemores` : célébrations dont la messe qu'on compose fait mémoire, dans l'ordre."""
-    Formulaire, Office, fichier = Formulaire, Office1954.Office, staticmethod(Office1954.fichier)
+    Formulaire, Office, DOCTEURS = Formulaire, Office1954.Office, M55.DOCTEURS
     SAUF = 'aux messes privées seulement'           # AVM V, 1
 
     def __init__(self, contexte: Contexte = Contexte(), commemores: tuple = ()) -> None:
         self.contexte, self.commemores = contexte, commemores
+
+    @classmethod
+    def fichier(cls, c: R.Celebration, jour: date) -> str:
+        return cls.Office.fichier(c, jour)
+
+    def _donnees(self, nom: str) -> dict:
+        return Office1954.donnees(nom, self.Formulaire.rubriques)
 
     # --- Gloria et Credo ---
 
@@ -80,8 +87,7 @@ class Missel(M55.Missel):
             return True
         return festive and any(map(self._demande_le_credo, (c, *self.commemores, *self.contexte.octaves)))
 
-    @staticmethod
-    def _demande_le_credo(c: R.Celebration) -> bool:
+    def _demande_le_credo(self, c: R.Celebration) -> bool:
         if c.ident == R.APRES_L_ASCENSION:
             return False                            # « sed omittitur Credo »
         if c.octave:
@@ -93,7 +99,7 @@ class Missel(M55.Missel):
             return True
         return c.nature == R.FETE and (
             c.personne in (R.SEIGNEUR, R.VIERGE, R.ANGES, R.JOSEPH, R.APOTRES, R.EVANGELISTES)
-            or c.ident in M55.DOCTEURS or c.ident in (SAINTE_MADELEINE, '11-01'))
+            or c.ident in self.DOCTEURS or c.ident in (SAINTE_MADELEINE, '11-01'))
 
     # --- Préface ---
 
@@ -118,7 +124,7 @@ class Missel(M55.Missel):
         if c.octave == '12-27':
             return 'Apostolis'                      # MR, 3 janvier
         if c.octave and c.ident != R.APRES_L_ASCENSION and c.ordre > 1:
-            fete = Office1954.donnees('sanctoral', '1954').get(c.octave) or [Office1954.donnees('temporal', '1954')[c.octave]]
+            fete = self._donnees('sanctoral').get(c.octave) or [self._donnees('temporal')[c.octave]]
             return self._preface_inscrite(self.Formulaire(fete[0]['source'], jour))
         return self._preface_inscrite(self.Formulaire(self.nom(c, jour), jour))
 
@@ -232,7 +238,7 @@ class Missel(M55.Missel):
     def _oraison_du_temps(self, cle: str) -> Ligne:
         if cle == AU_CHOIX:
             return Ligne('Au choix du célébrant', note='Troisième oraison, au choix')
-        parties = Office1954.donnees('messes', '1954')['Ordo/Suffragium']['parties']
+        parties = self._donnees('messes')['Ordo/Suffragium']['parties']
         texte = ' — '.join(f'{a} {parties[f"{s} {cle}"]}' for a, s in zip(('Coll.', 'Secr.', 'Postc.'), LECTURES))
         reserve = f"ou celle pour le pape, {parties['Oratio Papa']}" if cle == 'Ecclesiæ' else ''
         return Ligne(texte, note=TEMPS[cle], origine=reserve)
@@ -271,7 +277,7 @@ class Missel(M55.Missel):
         if c.nature != R.FETE or c.personne == R.SAINTS and c.ident != SAINTE_MADELEINE:
             return False
         ref = self.Formulaire(None, jour).parties(self.nom(c, jour)).get('Evangelium')
-        messes = Office1954.donnees('messes', '1954')
+        messes = self._donnees('messes')
         return bool(ref) and all(v['parties'].get('Evangelium') != ref for k, v in messes.items() if k.startswith('Commune/'))
 
     # --- Une messe ---
@@ -281,7 +287,7 @@ class Missel(M55.Missel):
         """La messe de `celebration`, avec ces mémoires ; `journee` reste celle de l'office."""
         jour, commemores = journee.jour, tuple(m.celebration for m in commemoraisons)
         missel = type(self)(self.contexte, commemores)
-        office = Office1954.Office(celebration, jour, commemores=commemores, octaves=self.contexte.octaves)
+        office = self.Office(celebration, jour, commemores=commemores, octaves=self.contexte.octaves)
         fichier = self._nom_du_dimanche(celebration) or self.nom(celebration, jour)
         formulaire = self.Formulaire(fichier, jour, office.livret.commun if office.sans_propre else None)
         memoires = [missel._memoire_inscrite(replace(journee, office=celebration), m) for m in commemoraisons]
@@ -513,5 +519,5 @@ def veille_de_la_pentecote() -> tuple[Ligne, ...]:
     return (*propheties, Ligne(note='Bénédiction de l’eau baptismale, là où il y a des fonts ; puis litanies des saints'))
 
 
-def messes(journee: R.Journee, contexte: Contexte = Contexte()) -> list[Messe]:
+def messes(journee: R.Journee, contexte: Contexte = Contexte(), Missel: type[Missel] = Missel) -> list[Messe]:
     return Missel(contexte).messes(journee)
