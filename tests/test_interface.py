@@ -1,5 +1,5 @@
 # -*- encoding:utf-8 -*-
-"""Interface : pages et données servies par views/web, et fenêtre de l'application (sans l'ouvrir)."""
+"""Pages et données servies par views/web ; la fenêtre : test_fenetre.py."""
 import io
 import json
 import re
@@ -9,6 +9,7 @@ from wsgiref.validate import validator
 
 import pytest
 
+from views import donnees
 from views.web import serveur
 
 
@@ -80,6 +81,8 @@ def test_annee():
 def test_jour():
     jour = lire('/api/jour?date=2026-12-14&country=fr&diocese=strasbourg')
     assert (jour['degree'], jour['color'], jour['transferred_from']) == (1, 'Blanc', '2026-12-13')
+    saint_marcel = lire('/api/jour?date=2026-01-16')                # le rang ne redit pas la classe
+    assert (saint_marcel['degree'], saint_marcel['rank']) == (3, None)
     assert jour['commemorations'][0]['title'] == jour['vespers']['commemorations'][0]
 
     jour = lire('/api/jour?date=2026-03-15')
@@ -97,7 +100,7 @@ def test_jour():
 
 
 def test_rubriques_de_1955():
-    assert [r['id'] for r in lire('/api/rubriques')] == ['1960', '1955', '1954']
+    assert [r['id'] for r in lire('/api/rubriques')] == ['1960', '1955', '1954', '1939']
     jours = lire('/api/annee?year=2025&rubrics=1955')['days']
     assert len(jours) == 365 and all(j['title'] and j['color'] and j['rank'] and j['degree'] is None for j in jours)
     jour = lire('/api/jour?date=2025-04-11&rubrics=1955')
@@ -110,13 +113,23 @@ def test_rubriques_de_1955():
 
 
 def test_rubriques_de_1954():
-    """Le calendrier et les vêpres seuls : les heures et la messe restent annoncées comme à venir."""
     jours = lire('/api/annee?year=2026&rubrics=1954')['days']
     assert len(jours) == 365 and all(j['title'] and j['color'] and j['degree'] is None for j in jours)
     jour = lire('/api/jour?date=2026-08-18&rubrics=1954')
     assert (jour['title'], jour['rank']) == ('4e jour dans l’octave de l’Assomption', 'Semi-double')
-    assert jour['office']['hours'] == jour['masses'] == jour['mass_notes'] == [] and 'pas encore' in jour['office']['notices'][0]
-    assert [l['label'] for l in jour['summary']] == ['Vêpres', 'Mémoires à vêpres'] and jour['martyrology']
+    assert [h['id'] for h in jour['office']['hours']] == ['matines', 'laudes', 'prime', 'tierce', 'sexte', 'none', 'vepres', 'complies']
+    assert jour['masses'] and jour['summary'][0]['label'] == 'Messe' and jour['martyrology']
+    laudes = lire('/api/jour?date=2026-07-09&rubrics=1954')['office']['hours'][1]       # RB XXXV, 1
+    assert 'Suffrage' in [p['name'] for p in laudes['parts']]
+
+
+def test_rubriques_de_1939():
+    jours = lire('/api/annee?year=2026&rubrics=1939')['days']
+    assert len(jours) == 365 and all(j['title'] and j['color'] and j['degree'] is None for j in jours)
+    jour = lire('/api/jour?date=2026-08-22&rubrics=1939')           # avant le Cœur Immaculé de Marie (1944)
+    assert (jour['title'], jour['rank']) == ('Octave de l’Assomption', 'Double majeur')
+    assert len(jour['office']['hours']) == 8 and jour['summary'][0]['label'] == 'Messe' and jour['martyrology']
+    assert jour['masses'][0]['parts'][0]['lines'][0]['text'].startswith('Gaudeamus omnes in Domino')
 
 
 def test_messe_d_un_diocese():
@@ -129,7 +142,7 @@ def test_messe_d_un_diocese():
 
 def demander_fiche(jour: str) -> list[str]:
     from datetime import datetime
-    messe = serveur.ordination().office('fr', 'strasbourg', '', datetime.fromisoformat(jour))['mass']
+    messe = donnees.ordination().office('fr', 'strasbourg', '', datetime.fromisoformat(jour))['mass']
     return [nom for nom, cle in (('À noter', 'notes'), ('Messe', 'title'), ('Gloria', 'gloria'), ('Credo', 'credo'),
                                  ('Préface', 'preface')) if str(messe.get(cle) or '').strip(' .:\n')]
 
@@ -156,7 +169,7 @@ def test_demandes_refusees(chemin, message):
     assert statut == '400 Bad Request' and message in json.loads(corps)['error']
 
 
-# --- Serveur et fenêtre -----------------------------------------------------------------------
+# --- Serveur ----------------------------------------------------------------------------------
 
 def test_serveur_local():
     premier, adresse = serveur.demarrer(0)
@@ -170,32 +183,3 @@ def test_serveur_local():
         for s in (premier, second):
             s.shutdown()
             s.server_close()
-
-
-def test_fenetre():
-    pytest.importorskip('toga_dummy')
-    from views.GUI.app import OrdoApp
-    app = OrdoApp()
-    try:
-        assert app.main_window.content is app.pages
-        assert app.adresse.startswith('http://127.0.0.1:')
-        assert 'Ouvrir dans le navigateur' in [c.text for c in app.commands if hasattr(c, 'text')]
-    finally:
-        assert app.on_exit(None)  # Toga appelle ainsi la méthode de fermeture
-
-
-def test_fenetre_sans_affichage_web(monkeypatch):
-    pytest.importorskip('toga_dummy')
-    from views.GUI import app as module
-
-    def absent(**_):
-        raise RuntimeError('WebKit absent')
-
-    ouvertes = []
-    monkeypatch.setattr(module.toga, 'WebView', absent)
-    monkeypatch.setattr(module.webbrowser, 'open', ouvertes.append)
-    app = module.OrdoApp()
-    try:
-        assert ouvertes == [app.adresse] and app.adresse in app.pages.text
-    finally:
-        assert app.on_exit(None)

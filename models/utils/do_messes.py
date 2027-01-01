@@ -75,6 +75,16 @@ def reduire(section: str, lignes: list[str]):
     return premiers_mots(re.sub(r'^[Vv]\.\s*', '', textes[0]))
 
 
+def oraisons_du_temps(depot: DepotDO, version: str, contexte: Contexte) -> dict:
+    """Oraisons assignées à la diversité des temps : « Oratio Maria1 », « Secreta Sanctorum »… ; le nom du pape n'y est pas."""
+    nom, resultat = 'Ordo/Suffragium', {}
+    for section in depot.noms_des_sections(nom, version, contexte):
+        if re.match(rf'{_ORAISON} ', section):
+            texte = reduire(section.split()[0], depot.texte(nom, section, version, contexte))
+            resultat[section] = texte.split(' et fámulum tuum')[0].split(' fámulum tuum')[0].rstrip(',:')
+    return resultat
+
+
 def parties(depot: DepotDO, nom: str, version: str, contexte: Contexte) -> dict:
     brut = {}
     for section in depot.noms_des_sections(nom, version, contexte):

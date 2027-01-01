@@ -1,4 +1,4 @@
-#title: 2e DIMANCHE DE L'AVENT
+#title: 2e Dimanche de l'Avent
 #degree: 1
 #category:
 #occ: D1

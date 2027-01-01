@@ -15,7 +15,7 @@ import pytest
 from controllers import Office1955
 from controllers import Rubriques1955 as R
 from controllers.Office1960 import PETITES, Partie, litanies_majeures
-from references import ANNEES_1955, office_1954, office_1955
+from references import ANNEES_1955, office_1954, office_1955, ordo
 from test_office import PARTIES, meme_partie
 from test_rubriques_1955 import ECARTS as CALENDRIER
 
@@ -27,6 +27,12 @@ REPORTS = set('''
     2024-04-09 2024-09-16 2024-09-19 2024-09-20 2024-09-26 2024-09-27 2024-09-28 2024-09-30 2024-10-29 2024-10-30
     2024-11-23 2024-11-28 2026-01-31 2026-05-04 2026-07-27 2026-08-17 2026-09-16 2026-09-19 2026-10-29 2026-10-30
     2026-11-03 2026-11-20 2026-11-27 2038-02-03 2038-08-17 2038-10-29 2038-11-03 2038-11-19 2038-11-23'''.split())
+
+
+def repons_double(jour: date, partie: str, moteur: Partie | None, attendues: list[str]) -> bool:
+    """Le quatrième dimanche d'août, Divinum Officium renvoie le sixième répons au cinquième ; tout le reste concorde."""
+    return partie == 'repons' and jour.month == 8 and len(attendues) == 9 and attendues[4] == attendues[5] and meme_partie(
+        Partie(partie, moteur.lignes[:5] + moteur.lignes[6:]), ' / '.join(attendues[:5] + attendues[6:]))
 
 
 def _meme(partie: Partie | None, reference: str) -> bool:
@@ -118,6 +124,8 @@ class Jour:
         attendues = reference.split(' / ')
         if partie == 'versets' and fixe in ('05-06', '06-11'):
             return 'AV I, 3 : versets propres avec les antiennes propres'
+        if repons_double(self.jour, partie, moteur, attendues):
+            return 'RB XXVII, 6 : les répons du mois'
         if partie in ('lecons', 'repons') and self.jour.isoformat() in REPORTS:
             return 'CN IV, 13 : l’Écriture empêchée s’omet'
         if partie == 'lecons' and len(attendues) == 9 and meme_partie(Partie(partie, moteur.lignes[:8]), ' / '.join(attendues[:8])):
@@ -159,13 +167,15 @@ def test_annee_entiere(ordo_1955, annee):
 # --- Le témoin de 1954 : ce que le décret garde -----------------------------------------------
 
 def lignes_de_1954(*heures: str):
-    return [l for l in office_1954() if l['heure'] in heures]
+    return [l for l in office_1954(2026) if l['heure'] in heures]
 
 
 def test_lecon_breve_de_prime(ordo_1955):
     """RB XV, 3 ; AV I, 5 : le capitule de none, aux jours où les offices de 1954 et de 1955 sont les mêmes."""
     ecarts, vus = [], 0
     for ligne in lignes_de_1954('prime'):
+        if ordo('1954', 2026)[ligne['date']]['titre'] != ordo('1955', 2026)[ligne['date']]['titre']:
+            continue
         j = _jour(ordo_1955, date.fromisoformat(ligne['date']))
         if j.journee.office.nature in (R.FETE, R.SAMEDI):
             vus += 1
@@ -179,7 +189,7 @@ def test_lecon_breve_de_prime(ordo_1955):
 def test_dimanches_des_anciennes_octaves(ordo_1955, jour):
     """CN II, 19 : « officium dicitur prouti nunc » ; seules les mémoires des octaves ont disparu."""
     ecarts = set()
-    for ligne in office_1954():
+    for ligne in office_1954(2026):
         veille = ligne['date'] == (date.fromisoformat(jour) - timedelta(1)).isoformat() and ligne['heure'] == 'vepres'
         if ligne['date'] == jour or veille:
             j = _jour(ordo_1955, date.fromisoformat(ligne['date']))

@@ -15,7 +15,7 @@ RUBRIQUES = ('1888', '1906', '1939', '1954', '1955', '1960')
 ANNEES = (2008, 2024, 2025, 2026, 2038)
 ANNEES_OFFICE = (2024, 2026, 2027, 2038)  # office heure par heure et messe, 1960
 ANNEES_1955 = (2024, 2026, 2038)          # office heure par heure et messe, 1955
-ANNEES_MEMOIRES_1954 = (2024, 2026, 2038)
+ANNEES_1954 = (2024, 2026, 2038)          # de même, 1954 et 1939
 ANNEES_1960 = (2000, *ANNEES[:1], 2011, 2023, *ANNEES[1:])  # trois années de plus pour le moteur
 
 
@@ -42,15 +42,36 @@ def office_1955(annee: int) -> list[dict]:
 
 
 @lru_cache(maxsize=None)
-def office_1954() -> list[dict]:
-    """Ce que le décret de 1955 garde et que la version de 1955 de Divinum Officium n'a plus (voir README)."""
-    return _lire(DO / '1954' / 'office_2026.tsv')
+def office_1954(annee: int) -> list[dict]:
+    return _lire(DO / '1954' / f'office_{annee}.tsv')
 
 
 @lru_cache(maxsize=None)
-def memoires_1954(annee: int) -> list[dict]:
-    """Titres des mémoires de laudes et de vêpres, une ligne par heure."""
-    return _lire(DO / '1954' / f'memoires_{annee}.tsv')
+def messe_1954(annee: int) -> list[dict]:
+    return _lire(DO / '1954' / f'messe_{annee}.tsv')
+
+
+def _comme_1954(lignes: list[dict], fichier: str, cle: str) -> list[dict]:
+    """Les fichiers de 1939 ne gardent que les lignes qui diffèrent de celles de 1954."""
+    propres = {(l['date'], l[cle]): l for l in _lire(DO / '1939' / fichier)}
+    assert propres.keys() <= {(l['date'], l[cle]) for l in lignes}
+    return [propres.get((l['date'], l[cle]), l) for l in lignes]
+
+
+@lru_cache(maxsize=None)
+def office_1939(annee: int) -> list[dict]:
+    return _comme_1954(office_1954(annee), f'office_{annee}.tsv', 'heure')
+
+
+@lru_cache(maxsize=None)
+def messe_1939(annee: int) -> list[dict]:
+    return _comme_1954(messe_1954(annee), f'messe_{annee}.tsv', 'messe')
+
+
+@lru_cache(maxsize=None)
+def calendrier_1939() -> dict[str, str]:
+    """Calendrier du missel de janvier 1939 : celui de 1957, hors les jours que son fichier donne."""
+    return calendrier_1957() | {ligne['jour']: ligne['texte'] or '' for ligne in _lire(REFERENCE / 'missel_1939' / 'calendrier.tsv')}
 
 
 @lru_cache(maxsize=None)

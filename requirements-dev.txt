@@ -1,3 +1,2 @@
 -r requirements.txt
 pytest==9.2.0
-toga-dummy==0.5.7

@@ -146,6 +146,12 @@ def _matines(parties: list[Partie]) -> str:
     return ', '.join(filter(None, (_provenance(elements), nocturnes, f'{nombre} psaumes{numeros}', _lecons(lecons), te_deum)))
 
 
+def _prieres(parties: list[Partie]) -> str:
+    preces = _trouver(parties, 'preces')
+    genres = [nom for mot, nom in (('dominic', 'du dimanche'), ('feri', 'fériales')) if preces and mot in preces.texte]
+    return f'prières {_enumerer(genres)}' if genres else ''
+
+
 def _remarques(parties: list[Partie], heure: str, office: Office) -> list[str]:
     """Ce qu'il ne faut pas oublier à cette heure : psaumes qui changent, prières, litanies."""
     psaumes = _trouver(parties, 'psaumes')
@@ -160,8 +166,11 @@ def _remarques(parties: list[Partie], heure: str, office: Office) -> list[str]:
             remarques.append('psaume 53 au lieu du 117')
         if any('Quicumque' in n for n in numeros):
             remarques.append('symbole de saint Athanase (Quicúmque) après les psaumes')
-    if _trouver(parties, 'preces'):
-        remarques.append('prières fériales')
+    if preces := _prieres(parties):
+        remarques.append(preces)
+    if suffrage := _trouver(parties, 'suffrage'):
+        note = suffrage.lignes[0].note
+        remarques.append(f'suffrage {note[:1].lower()}{note[1:]}')
     if litanies := _trouver(parties, 'litanies'):
         remarques.append(f'litanies des saints, {litanies.origine}')
     return [r for r in remarques if r]
@@ -194,7 +203,7 @@ def resumer_l_office(office: Office, le_soir: Soir, du_jour: dict[str, list[Part
         # À prime, seuls les psaumes changent : le reste ne se compare pas à celui de tierce
         elements = _elements(parties if h != 'prime' else [p for p in parties if p.code == 'psaumes'])
         remarques = _remarques(parties, h, (le_soir.psaumes or le_soir.office) if h == 'vepres' else office)
-        if office.triduum and (reserve := Office1960.SOIRS_DU_TRIDUUM.get((office.feria, h))):
+        if office.triduum and (reserve := office.SOIRS_DU_TRIDUUM.get((office.feria, h))):
             remarques.append(reserve)
         return _provenance(elements), remarques
 
@@ -212,8 +221,8 @@ def resumer_l_office(office: Office, le_soir: Soir, du_jour: dict[str, list[Part
     for _, groupe in groupby(('prime', 'tierce', 'sexte', 'none'), key=lambda h: calculees[h][0]):
         lignes.append(_reunir({h: calculees[h] for h in groupe}))
     complies = _provenance([e for e in _elements(du_jour['complies']) if e[0] not in ELEMENTS.values()])
-    reserve = Office1960.SOIRS_DU_TRIDUUM.get((office.feria, 'complies'), '') if office.triduum else ''
-    lignes += soir + [('Complies', ', '.join(filter(None, (complies, reserve))))]
+    reserve = office.SOIRS_DU_TRIDUUM.get((office.feria, 'complies'), '') if office.triduum else ''
+    lignes += soir + [('Complies', ', '.join(filter(None, (complies, _prieres(du_jour['complies']), reserve))))]
     if memoires := _memoires(du_jour):
         lignes.append(('Mémoires', memoires))
     return lignes
@@ -250,6 +259,8 @@ def _messe(messe: Messe1960.Messe) -> tuple[str, str]:
         morceaux.append('oraison sur le peuple')
     if memoires := par_code.get('memoires'):
         morceaux.append('mémoire : ' + ' ; '.join(l.note for l in memoires.lignes))
+    if oraisons := par_code.get('oraisons'):
+        morceaux.append('oraisons du temps : ' + ' ; '.join(l.note[0].lower() + l.note[1:] for l in oraisons.lignes))
     return messe.nom, ', '.join([messe.forme] * bool(messe.forme) + morceaux)
 
 

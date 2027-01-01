@@ -9,14 +9,12 @@
 import re
 from datetime import date, datetime, timedelta
 
+from controllers import Abrege1960, Messe1954, Messe1960, Office1954
 from controllers import Ordo1955 as O55
 from controllers import Rubriques1954 as R
 from controllers.Office1960 import avent, feria, litanies_majeures, paques, semaine
 from controllers.Ordo1955 import Ordo1955, donnees
 from controllers.Rubriques1960 import BLANC, NOIR, ROSE, ROUGE, VIOLET, couleur_du_temps
-
-A_VENIR = ("Rubriques de 1954 : l'office, les mémoires et les vêpres du jour sont calculés ; "
-           'les textes des heures et de la messe ne le sont pas encore.')
 
 SOLENNELLES = O55.SOLENNELLES | {'Pasc2-3'}
 PERSONNES = O55.PERSONNES | {R.JOSEPH: {'03-19', 'Pasc2-3'}, R.APOTRES: O55.PERSONNES[R.APOTRES] | {'05-01'}}
@@ -38,8 +36,6 @@ OCTAVES = {
     '12-27': (R.OCTAVE_SIMPLE, 'de saint Jean, Apôtre et Évangéliste', 'Joannis'), '12-28': (R.OCTAVE_SIMPLE, 'des saints Innocents', 'Innocentium'),
 }
 FETES_ROUGES_A_OCTAVE = {'06-29', '08-10', '12-26', '12-28'}    # MR, XVIII, 3
-
-SIMPLES = {'Sancti/10-09t'}     # MR : saint Denis se commémore ; ces données le disent semi-double
 
 FERIES_DU_TEMPS = re.compile(r'Adv\d-[1-6]|Quadp3-[3-6]|Quad\d-[1-6]')          # leur mémoire se fait aussi à vêpres
 FERIES_MAJEURES = re.compile(r'Adv\d-[1-6]|Quadp3-[4-6]|Quad[1-5]-[1-6]|093-[356]|Pasc5-1')
@@ -76,7 +72,10 @@ def rite(c: R.Celebration) -> tuple[str, str]:
 
 class Ordo1954(Ordo1955):
     rubrique, regles = '1954', R
+    Office, Missel, personnes = Office1954.Office, Messe1954.Missel, PERSONNES
     _rite = staticmethod(rite)
+    simples = {'Sancti/10-09t'}         # MR : saint Denis se commémore ; ces données le disent semi-double
+    absents = set()                     # fêtes que ces données ont, mais non le calendrier
 
     # --- Des données aux célébrations ---
 
@@ -88,7 +87,7 @@ class Ordo1954(Ordo1955):
         if rang.startswith('Duplex'):
             r = O55._rite(entree)
         else:
-            r = R.SEMIDOUBLE if rang.startswith('Semiduplex') and entree['source'] not in SIMPLES else R.SIMPLE
+            r = R.SEMIDOUBLE if rang.startswith('Semiduplex') and entree['source'] not in self.simples else R.SIMPLE
         jour = ident.split('/')[0]
         premier = not re.search(r'/\d', ident)      # « 01-14/1 » : l'autre saint du même jour
         inseparable = INSEPARABLES.get(ident)
@@ -96,11 +95,11 @@ class Ordo1954(Ordo1955):
                              premier and jour in SOLENNELLES, premier and jour in O55.SECONDAIRES,
                              inseparables=(inseparable,) if inseparable else (), fiche=entree, **options)
 
-    @staticmethod
-    def _personne(ident: str) -> int:
+    @classmethod
+    def _personne(cls, ident: str) -> int:
         if ident in O55.DU_SEIGNEUR:
             return R.SEIGNEUR
-        return next((p for p, fetes in PERSONNES.items() if ident in fetes), R.SAINTS)
+        return next((p for p, fetes in cls.personnes.items() if ident in fetes), R.SAINTS)
 
     def _dimanche(self, code: str, jour: date, **options) -> R.Celebration:
         entree = donnees('temporal', self.rubrique)[code]
@@ -241,7 +240,7 @@ class Ordo1954(Ordo1955):
         for entree in donnees('sanctoral', self.rubrique).get(fixe, []):
             # Vigiles, jours d'octave, Défunts et saint Nom de Jésus se placent ailleurs
             if self._est_vigile(entree) or fixe in ('11-02', '01-00') or '01-07' <= fixe <= '01-13' and 'cc' not in entree['source'] \
-                    or self._est_d_une_octave(entree):
+                    or self._est_d_une_octave(entree) or entree['source'] in self.absents:
                 continue
             presentes.append(self._fete(fixe if not presentes else f'{fixe}/{len(presentes)}', entree))
         return presentes
@@ -305,14 +304,9 @@ class Ordo1954(Ordo1955):
         return notes
 
     def _vigiles_a_la_messe(self, j: R.Journee) -> list[str]:
-        """MR, III, 4 et 5 : la vigile que l'office omet pendant l'avent, le carême et les Quatre-Temps garde sa messe ou sa mémoire."""
-        inscrites = self._celebrations(j.jour)
-        ferie = next((c for c in inscrites if c.nature == R.FERIE and (c.majeure or c.privilegiee)), None)
-        titres = [c.titre for c in inscrites if c.categorie == 'VIG']
-        # MR, 7 décembre : cette vigile n'est qu'au missel ; un samedi 6, elle s'avance
-        if (j.jour.month, j.jour.day) == (12, 7) and feria(j.jour) or (j.jour.month, j.jour.day) == (12, 6) and feria(j.jour) == 6:
-            titres.append('Vigile de l’Immaculée Conception')
-        if not ferie or not titres or j.office.categorie == 'I':
+        ferie, vigiles = self._vigiles_omises(j)
+        titres = [c.titre for c in vigiles]
+        if not titres:
             return []
         if ferie.ident.startswith('Adv') and not self._est_des_quatre_temps(ferie.ident):
             return [f'À la messe : {t}, avec mémoire de la férie, même si l’office n’en dit rien (rubriques du missel, III, 4).'
@@ -320,25 +314,133 @@ class Ordo1954(Ordo1955):
         return [f'À la messe : mémoire de la {t[0].lower() + t[1:]}, dont l’office ne dit rien (rubriques du missel, III, 5).'
                 for t in titres]
 
+    def _vigiles_omises(self, j: R.Journee) -> tuple[R.Celebration | None, list[R.Celebration]]:
+        """MR, III, 4 et 5 : la vigile que l'office omet pendant l'avent, le carême et les Quatre-Temps, et la férie qui l'efface."""
+        inscrites = self._celebrations(j.jour)
+        ferie = next((c for c in inscrites if c.nature == R.FERIE and (c.majeure or c.privilegiee)), None)
+        dites = {j.office, *(m.celebration for m in j.commemoraisons)}
+        vigiles = [c for c in inscrites if c.categorie == 'VIG' and c not in dites]
+        # MR, 7 décembre : cette vigile n'est qu'au missel ; un samedi 6, elle s'avance
+        if (j.jour.month, j.jour.day) == (12, 7) and feria(j.jour) or (j.jour.month, j.jour.day) == (12, 6) and feria(j.jour) == 6:
+            vigiles.append(R.Celebration(Messe1954.VEILLE_DE_L_IMMACULEE, 'Vigile de l’Immaculée Conception', R.SIMPLE, R.VIGILE, R.VIERGE))
+        return (ferie, vigiles) if ferie and j.office.categorie != 'I' else (None, [])
+
     @staticmethod
     def _est_des_quatre_temps(code: str) -> bool:
         return bool(re.fullmatch(r'(?:Adv3|Quad1|093)-[356]', code))
 
-    def heures(self, country: str, diocese: str, congregation: str, day: date) -> dict:
-        self.verifier(country, diocese, congregation)
-        return {'notices': [A_VENIR], 'hours': []}
+    # --- Débuts des livres de l'Écriture (RB XXVI, 6 à 8) ---
+
+    def _debut(self, jour: date) -> str:
+        """Fichier du temporal où commence un livre ce jour-là, ou rien."""
+        livret = self._ecriture(jour).ecriture
+        if livret.nom in ('Tempora/Pasc2-3', 'Tempora/Pasc5-4', 'Tempora/Pent01-0', 'Tempora/Pent01-4', 'Tempora/Pent02-5'):
+            return ''                                       # leçons de la fête, et non de l'Écriture qui suit son cours
+        if livret.nom == 'Tempora/Epi1-0':
+            return 'Tempora/Epi1-0a'                        # la sainte Famille y a pris la place du dimanche
+        return self._lu(jour) if Office1954.debute_un_livre(livret) else ''
+
+    def _ecriture(self, jour: date) -> Office1954.Office:
+        return self.Office(self.journee('', '', '', jour).office, jour)
+
+    def reports(self, jour: date) -> tuple[tuple, tuple]:
+        """
+        Débuts de livres qu'une fête empêche : reportés au premier jour libre qui suit, avant l'Écriture de ce jour ; ceux des
+        épîtres catholiques et des petits prophètes ne sortent pas de leur semaine et s'avancent plutôt au jour libre d'avant.
+        """
+        if not self._ecriture(jour).lit_l_ecriture:
+            return (), ()
+        avant, apres = [], []
+        for sens, noms in ((-1, avant), (1, apres)):
+            autre = jour + timedelta(sens)
+            while not self._ecriture(autre).lit_l_ecriture and abs((autre - jour).days) < 10:
+                debut = self._debut(autre)
+                if debut and self._se_reporte(debut, autre, jour):
+                    noms.insert(0 if sens < 0 else len(noms), debut)
+                autre += timedelta(sens)
+        return tuple(avant), tuple(apres)
+
+    def _lu(self, jour: date) -> str:
+        """Fichier où est l'Écriture de ce jour ; d'août à novembre, celui du mois."""
+        livret = self._ecriture(jour).ecriture
+        return livret.mois if 'Lectio1' in livret.parties(livret.mois) else livret.nom
+
+    def _se_reporte(self, debut: str, du: date, au: date) -> bool:
+        meme_semaine = (du + timedelta(1)).isocalendar()[:2] == (au + timedelta(1)).isocalendar()[:2]
+        dans_la_semaine = bool(re.fullmatch(r'Tempora/(?:11[45]|Pasc[4-6])-[1-6]', debut))      # RB XXVI, 7
+        if not dans_la_semaine:
+            famille = [re.match(r'Quadp|[A-Z][a-z]+|\d\d', nom.partition('/')[2])[0] for nom in (debut, self._lu(au))]
+            return au > du and famille[0] == famille[1]
+        if au > du:
+            return meme_semaine
+        libres = (du + timedelta(n) for n in range(1, 7 - feria(du)))
+        return meme_semaine and not any(self._ecriture(j).lit_l_ecriture for j in libres)
+
+    def _preparer(self, country: str, diocese: str, congregation: str, day: date) -> tuple:
+        return Office1954.preparer(self.journee(country, diocese, congregation, day),
+                                   self.journee(country, diocese, congregation, day + timedelta(1)), Office=self.Office, **self.options(day))
+
+    def options(self, day: date) -> dict:
+        """Ce que l'office d'un jour doit aux jours voisins : voir Office1954.Office."""
+        avant, apres = self.reports(day)
+        office, veille = self.journee('', '', '', day).office, self.vepres(day - timedelta(1))
+        return {'avant': avant, 'apres': apres, 'octaves': tuple(self._octaves(day)), 'sans_premieres': veille.office != office}
+
+    # --- Messe ---
+
+    def _messes(self, country: str, diocese: str, congregation: str, day: date) -> list[Messe1960.Messe]:
+        day = date(day.year, day.month, day.day)
+        j = self.journee(country, diocese, congregation, day)
+        return Messe1954.messes(j, Messe1954.Contexte(tuple(self._octaves(day)), tuple(self._vigiles_omises(j)[1]),
+                                                      self._dimanche_repris(day), self._oraison_des_defunts(day)), self.Missel)
+
+    def _dimanche_repris(self, jour: date) -> R.Celebration | None:
+        """
+        Missel, Additiones, I, 6 : la messe d'un dimanche empêché, si aucune férie de la semaine ne la redit, se reprend le
+        premier jour de l'office le moins noble : simple, Vierge le samedi, jour octave simple, jour dans une octave.
+        """
+        if not feria(jour):
+            return None
+        d = jour - timedelta(feria(jour))
+        dimanche = next((c for c in self._celebrations(d) if c.nature == R.DIMANCHE), None)
+        if not dimanche or self.journee('', '', '', d).office == dimanche:
+            return None
+        rangs = {}
+        for n in range(1, 7):
+            j = self.journee('', '', '', d + timedelta(n))
+            c, inscrites = j.office, self._celebrations(j.jour)
+            occupee = any(x.categorie == 'VIG' or x.nature == R.FERIE and (x.majeure or x.privilegiee) for x in inscrites)
+            if c.categorie == 'F':
+                return None                         # la messe du dimanche s'y dit déjà
+            rang = {'SIM': 1, 'SAB': 2, 'OS': 3, 'IC': 4, 'I2': 5, 'I3': 5}.get(c.categorie)
+            if not rang or occupee or rang == 5 and not any(o.octave == c.octave for o in self._octaves(d)):
+                continue
+            rangs.setdefault(rang, j.jour)
+        return dimanche if rangs and rangs[min(rangs)] == jour else None
+
+    def _oraison_des_defunts(self, jour: date) -> bool:
+        """Missel, Additiones, III, 2 et 3 : le premier jour libre du mois et le lundi, aux féries ordinaires."""
+        def libre(j: date) -> bool:
+            c, s = self.journee('', '', '', j).office, semaine(j)
+            careme = s.startswith(('Quad1', 'Quad2', 'Quad3', 'Quad4', 'Quad5', 'Quad6', 'Pasc')) or s == 'Quadp3' and feria(j) >= 3
+            return c.categorie in ('F', 'FM') and not careme and not self._est_des_quatre_temps(c.ident) \
+                and not any(x.nature == R.VIGILE for x in self._celebrations(j)) and not self._redit_le_dimanche(j)
+        if not libre(jour):
+            return False
+        sans = jour.month == 11 or semaine(jour).startswith('Adv')
+        return feria(jour) == 1 or not sans and not any(libre(date(jour.year, jour.month, n)) for n in range(1, jour.day))
+
+    def _redit_le_dimanche(self, jour: date) -> bool:
+        """« Aut primo resumenda sit Missa Dominicae praecedentis impedita »"""
+        d = jour - timedelta(feria(jour))
+        return self.journee('', '', '', d).office.nature != R.DIMANCHE and not any(
+            self.journee('', '', '', d + timedelta(n)).office.categorie == 'F' for n in range(1, feria(jour)))
 
     def messes(self, country: str, diocese: str, congregation: str, day: date) -> list[dict]:
-        self.verifier(country, diocese, congregation)
-        return []
+        return Messe1960.presenter(self._messes(country, diocese, congregation, day))
 
     def abrege(self, country: str, diocese: str, congregation: str, day: date) -> list[dict]:
-        self.verifier(country, diocese, congregation)
-        v = self.vepres(day)
-        lignes = [{'label': 'Vêpres', 'text': self._phrase(v)}]
-        if v.commemoraisons:
-            lignes.append({'label': 'Mémoires à vêpres', 'text': ' ; '.join(c.titre for c in v.commemoraisons)})
-        return lignes
+        return Abrege1960.resumer(self._messes(country, diocese, congregation, day), self._preparer(country, diocese, congregation, day))
 
 
 def couleur_du_dimanche(jour: date) -> int:

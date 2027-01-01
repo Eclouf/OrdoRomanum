@@ -3,14 +3,20 @@ import os
 
 import pytest
 
-# Interface testée sans ouvrir de fenêtre ; à définir avant l'import de toga
-os.environ.setdefault('TOGA_BACKEND', 'toga_dummy')
+# La fenêtre se teste sans s'ouvrir à l'écran ; à définir avant la création de l'application Qt
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 
 
 @pytest.fixture(scope='session')
 def ordination():
     from controllers.Ordinarium import Ordination
     return Ordination()
+
+
+@pytest.fixture(scope='session')
+def ordo_1939():
+    from controllers.Ordo1939 import Ordo1939
+    return Ordo1939()
 
 
 @pytest.fixture(scope='session')

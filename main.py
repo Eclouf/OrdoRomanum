@@ -2,10 +2,11 @@
 """
     Ordo Romanum.
 
-    python main.py          application dans sa fenêtre
-    python main.py --web    même interface dans le navigateur
+    python main.py          application de bureau
+    python main.py --web    l'ordo en pages web, dans le navigateur
 """
 import argparse
+import sys
 import threading
 import webbrowser
 
@@ -21,23 +22,29 @@ def ouvrir_dans_le_navigateur(port: int) -> None:
         server.shutdown()
 
 
+def avertir(message: str) -> None:
+    """Dans une boîte sous Windows : lancée d'un double-clic, l'application n'a pas de terminal où l'écrire."""
+    if sys.platform == 'win32':
+        import ctypes
+        ctypes.windll.user32.MessageBoxW(None, message, 'Ordo Romanum', 0x30)
+
+
 def main() -> None:
     from views.web.serveur import PORT
     parser = argparse.ArgumentParser(description='Ordo Romanum')
-    parser.add_argument('--web', action='store_true', help='ouvrir dans le navigateur')
+    parser.add_argument('--web', action='store_true', help="afficher l'ordo dans le navigateur")
     parser.add_argument('--port', type=int, default=PORT, help='port du serveur local, avec --web')
     args = parser.parse_args()
-    if not args.web:
-        try:
-            from views.GUI.app import OrdoApp
-            app = OrdoApp()
-        except Exception as e:
-            # Toga absent, ou pas d'écran
-            print(f'Fenêtre indisponible ({e}) : ouverture dans le navigateur.')
-        else:
-            app.main_loop()
-            return
-    ouvrir_dans_le_navigateur(args.port)
+    if args.web:
+        return ouvrir_dans_le_navigateur(args.port)
+    try:
+        from views.GUI import app
+    except ImportError as e:
+        message = (f"L'application ne peut pas s'ouvrir : il manque PySide6 à ce Python ({e}).\n\nPour l'installer :\n"
+                   f'"{sys.executable}" -m pip install -r requirements.txt')
+        avertir(message)
+        sys.exit(message)
+    sys.exit(app.lancer())
 
 
 if __name__ == '__main__':

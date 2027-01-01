@@ -32,6 +32,12 @@ les offices de 1954.
 `test_rubriques_1954.py` compare l'ordo de 1954 au calendrier du missel de 1957, qui est encore celui d'avant le décret,
 puis à « Divino Afflatu - 1954 » : office, mémoires et vêpres sur cinq années, titre et ordre de chaque mémoire de
 laudes et de vêpres sur trois. `ECARTS` range les écarts par cause, avec le texte qui tranche.
+`test_office_1954.py` et `test_messe_1954.py` comparent de même les heures et la messe de 1954, sur ces trois années ;
+chaque écart a sa `raison`.
+
+`test_rubriques_1939.py` compare l'ordo, les heures et la messe de 1939 au calendrier d'un missel de janvier 1939, puis à
+« Divino Afflatu - 1939 ». Les règles sont celles de 1954 : ce que les tests de 1954 justifient l'est aussi, et ses
+tables ne listent que les jours en plus, avec le livre qui tranche.
 
 ## Fichiers de référence
 
@@ -42,10 +48,13 @@ commit `12e1f4aa3d54dd2c6ba338758ef51cd54d8171c7`. Ils servent à vérifier, pas
 - `<rubrique>/<année>.tsv` : un jour par ligne. `titre` et `rang` décrivent l'office du jour,
   `origine` dit s'il est du temporal ou du sanctoral, `complement` et `autre` portent les commémoraisons,
   `indications` les vêpres.
-- `1955/` et `1960/office_<année>.tsv` : une ligne par heure, une colonne par partie ; textes coupés à 32 caractères.
-- `1955/` et `1960/messe_<année>.tsv` : une ligne par messe, une colonne par partie ; `A:` précède un verset de l'Allelúja.
-- `1954/office_2026.tsv` : mêmes colonnes, pour les seules heures dont `test_office_1955.py` a besoin.
-- `1954/memoires_<année>.tsv` : titres des mémoires de laudes et de vêpres, tirés des offices complets.
+- `office_<année>.tsv` (1954, 1955, 1960) : une ligne par heure, une colonne par partie ; textes coupés à 32 caractères.
+  Ceux de 1954 ont en plus le suffrage des saints.
+- `messe_<année>.tsv` (1954, 1955, 1960) : une ligne par messe, une colonne par partie ; `A:` précède un verset de l'Allelúja.
+- `1939/office_<année>.tsv` et `1939/messe_<année>.tsv` : les seules lignes qui diffèrent de celles de 1954 ; `references.py`
+  complète avec celles-ci.
+- `missel_1939/calendrier.tsv` (hors de `divinum_officium/`) : les seuls jours où le calendrier du missel de 1939 diffère de
+  celui de 1957, relevés à la lecture des pages (14) à (19).
 - `missel_1957/calendrier.tsv` (hors de `divinum_officium/`) : calendrier du missel, un jour par ligne, tiré du texte du
   missel par `outils/extraire_calendrier_1957.py`.
 - `semaines_2000_2050.tsv` : code de semaine de chaque date (`Adv1`, `Quad1`, `Pasc0`…) ; jour 0 = dimanche.
@@ -80,7 +89,17 @@ Pour 1954, `AV`, `RB` et `MR` de même, et dans le même dossier de Divinum Offi
 
 - `OCC` et `CONC` : les tables d'occurrence et de concurrence, `occurrence.jpg` et `concurrence.jpg`, recopiées chiffre à
   chiffre dans `controllers/Rubriques1954.py` ;
-- `NOT` : `Notanda.txt`, les remarques qui les suivent.
+- `NOT` : `Notanda.txt`, les remarques qui les suivent ;
+
+et dans le missel de 1957 : `AVM`, ses propres *Additiones et Variationes* ; `PR`, la rubrique en tête de chaque préface.
+
+Pour 1939, les mêmes, et les livres d'avant le commun des souverains pontifes (1942), que `models/utils/missel_1939.py` cite :
+
+- `M39` : *Missale Romanum*, Pustet, Ratisbonne, imprimatur du 6 janvier 1939 :
+  <https://archive.org/details/bc.radom.pl.Missale_romanum_skaryszew> ;
+- `B27` : *Breviarium Romanum*, partie de printemps, 1927 : <https://archive.org/details/breviarium_romanum_pars_verna_1927> ;
+- `B31` : *Breviarium Romanum*, Pustet, Ratisbonne, 1931, partie d'automne :
+  <https://archive.org/details/bc.radom.pl.Breviarium-romanum-1931>.
 
 `reference/projet/martyrologes.json` contient l'empreinte des 40 martyrologes saisis dans le projet.
 Un test échoue si l'un d'eux est modifié.
@@ -102,7 +121,10 @@ dans `doc/import/journal.csv`. Relancer ensuite `comparer_fiches_do.py`.
 `python scripts/completer_couleurs.py` met aux fiches la couleur demandée par les rubriques.
 
 L'import corrige les secrètes du 6 mai et du 18 août, où Divinum Officium renvoie au mauvais commun (`SECRETES`, d'après
-le missel de 1957).
+le missel de 1957), et le sixième répons du quatrième dimanche d'août, renvoyé au cinquième (`REPONS`, rubriques du
+bréviaire, XXVII, 6). Pour 1939, il rend aux saints papes la messe et l'homélie qu'ils avaient avant 1942, à saint Pierre
+ses chants, et à l'octave de l'Assomption la messe d'avant 1950 (`models/utils/missel_1939.py`). Deux homélies, les
+13 juillet et 31 décembre, se déduisent de l'évangile du missel : aucun bréviaire d'été ou d'hiver d'avant 1942 n'a été lu.
 
 L'import remplace `models/do/`. Le rapport conserve les décisions écrites dans `doc/import/corrections.csv`.
 

@@ -11,7 +11,7 @@ import pytest
 
 from controllers import Rubriques1954 as R
 from controllers.Ordo1954 import OCTAVES
-from references import ANNEES, ANNEES_MEMOIRES_1954, calendrier_1957, memoires_1954, ordo
+from references import ANNEES, ANNEES_1954, calendrier_1957, office_1954, ordo
 from test_rubriques_1955 import decrire, meme as meme_1955
 
 
@@ -36,13 +36,13 @@ def memoires_du_missel(texte: str) -> int:
     return len(re.split(r',? ac | et (?=Octavae|Vigiliae|S\. Romani)', texte)) if texte else 0
 
 
-def test_calendrier_du_missel(ordo_1954):
+def ecarts_au_missel(moteur, calendrier: dict[str, str]) -> dict:
     """MR, Kalendarium : chaque jour de l'année, le rite et le nombre des mémoires."""
     ecarts = {}
-    for jour, texte in calendrier_1957().items():
-        j = fixes(ordo_1954, jour)
+    for jour, texte in calendrier.items():
+        j = fixes(moteur, jour)
         tete, _, memoires = texte.partition('Com. ')
-        if jour in DE_1956 or not texte and not j:
+        if not texte and not j:
             continue
         if not tete:                                            # 5 décembre : « Com. S. Sabbae Abb. »
             assert j.office.categorie == 'SIM' and memoires
@@ -51,8 +51,16 @@ def test_calendrier_du_missel(ordo_1954):
         if 'Vigilia' in tete and j.office.nature != R.VIGILE or tete.startswith('Octava') and not j.office.jour_octave \
                 or rite and rite != j.office.rite or memoires_du_missel(memoires) != len(j.commemoraisons):
             ecarts[jour] = texte, j.office.titre, [c.titre for c in j.commemoraisons]
-    # Mémoires que l'office ne fait pas : la vigile du 7 décembre, « in Missali tantum », et sainte Anastasie à l'aurore
-    assert set(ecarts) == {'12-07', '12-25'}
+    return ecarts
+
+
+# Mémoires que l'office ne fait pas : la vigile du 7 décembre, « in Missali tantum », et sainte Anastasie à l'aurore
+AU_MISSEL_SEUL = {'12-07', '12-25'}
+
+
+def test_calendrier_du_missel(ordo_1954):
+    calendrier = {jour: texte for jour, texte in calendrier_1957().items() if jour not in DE_1956}
+    assert set(ecarts_au_missel(ordo_1954, calendrier)) == AU_MISSEL_SEUL
 
 
 # --- Les tables --------------------------------------------------------------------------------
@@ -186,14 +194,16 @@ def test_annee_entiere(ordo_1954, annee):
     assert trouves == {j for jours in ECARTS.values() for j in jours.split() if j.startswith(str(annee))}
 
 
-@pytest.mark.parametrize('annee', ANNEES_MEMOIRES_1954)
+@pytest.mark.parametrize('annee', ANNEES_1954)
 def test_memoires_de_laudes_et_de_vepres(ordo_1954, annee):
     """Titre et ordre de chaque mémoire, dans l'office complet de Divinum Officium."""
     trouves = set()
-    for ligne in memoires_1954(annee):
+    for ligne in office_1954(annee):
+        if ligne['heure'] not in ('laudes', 'vepres'):
+            continue
         jour, laudes = date.fromisoformat(ligne['date']), ligne['heure'] == 'laudes'
         memoires = (ordo_1954.journee('', '', '', jour) if laudes else ordo_1954.vepres(jour)).commemoraisons
-        attendues = [t for t in ligne['memoires'].split(' / ') if t]
+        attendues = [t.split('|')[0] for t in ligne['memoires'].split(' / ') if t]
         seules, meme_ordre = rapprocher(attendues, [m.celebration for m in memoires])
         if seules or not meme_ordre:
             trouves.add(f"{ligne['date']}{'L' if laudes else 'V'}")
@@ -299,12 +309,6 @@ def test_couleurs(ordo_1954, jour, couleur):
 ])
 def test_notes(ordo_1954, jour, extrait):
     assert extrait in ordo_1954.office('', '', '', datetime.fromisoformat(jour))['note']
-
-
-def test_les_heures_sont_a_venir(ordo_1954):
-    heures = ordo_1954.heures('', '', '', date(2026, 1, 1))
-    assert not heures['hours'] and 'pas encore' in heures['notices'][0]
-    assert ordo_1954.messes('', '', '', date(2026, 1, 1)) == []
 
 
 def test_calendrier_universel_seulement(ordo_1954):

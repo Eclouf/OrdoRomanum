@@ -8,12 +8,13 @@
     models/do/<rubrique>/sanctoral.json   MM-JJ -> office du jour, puis commémoraisons
     models/do/<rubrique>/temporal.json    code DO (Adv1-0, Quad3-2…) -> office
     models/do/<rubrique>/mobiles.json     fêtes du sanctoral sans date fixe
-    models/do/<1955, 1960>/offices.json   fichier DO -> parties de l'office : antiennes, psaumes, leçons, hymnes…
+    Et pour les rubriques dont les heures et la messe se calculent (AVEC_TEXTES) :
+    models/do/<rubrique>/offices.json     fichier DO -> parties de l'office : antiennes, psaumes, leçons, hymnes…
                                           « careme » et « pascal » : parties qui changent en ces temps ;
                                           « jour » : le jour même de la fête
-    models/do/<1955, 1960>/messes.json    fichier DO -> parties de la messe : introït, oraisons, références des lectures…
+    models/do/<rubrique>/messes.json      fichier DO -> parties de la messe : introït, oraisons, références des lectures…
                                           « careme » et « pascal » comme ci-dessus
-    models/do/<1955, 1960>/psautier.json  psautier et ordinaire : jour de la semaine et temps liturgique
+    models/do/<rubrique>/psautier.json    psautier et ordinaire : jour de la semaine et temps liturgique
     models/do/1960/martyrologe.json       MM-JJ -> martyrologe français
                                           02-29 est le jour intercalaire : DO le lit le 24 février des années
                                           bissextiles et décale d'un jour les 24 à 28 ; sans éloge en 1960
@@ -29,8 +30,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 
-from models.utils import do_messes  # noqa: E402
-from models.utils.do_offices import dimanche_commemore, lien, parties, psautier  # noqa: E402
+from models.utils import do_messes, missel_1939  # noqa: E402
+from models.utils.do_offices import dimanche_commemore, lien, parties, psautier, suffrages  # noqa: E402
 from models.utils.do_parser import DepotDesMesses, DepotDO, ErreurDO, commun_pascal  # noqa: E402
 
 SORTIE = RACINE / 'models' / 'do'
@@ -42,13 +43,16 @@ RUBRIQUES = {
     '1955': 'Reduced - 1955',
     '1960': 'Rubrics 1960 - 1960',
 }
-AVEC_TEXTES = ('1955', '1960')      # rubriques dont les heures et la messe se calculent
+AVEC_TEXTES = ('1939', '1954', '1955', '1960')      # rubriques dont les heures et la messe se calculent
+AVANT_1955 = ('1939', '1954')
 # Fichiers que Divinum Officium n'emploie pas en 1955 : ce que le missel de 1957 garde (voir Ordo1955), et les dimanches
 # après la Fête-Dieu et après le Sacré-Cœur tels qu'ils se disaient dans l'octave (voir Office1955)
 AJOUTES = {'1955': {'Sancti/06-28r', 'Tempora/Pent02-0', 'Tempora/Pent03-0'}}
 # Secrètes où Divinum Officium renvoie au mauvais commun (celui d'un martyr, d'une vierge martyre). Le missel de 1957 donne
 # une autre prière, que Divinum Officium a ailleurs
 SECRETES = {'Sancti/05-06': 'Commune/C2a', 'Sancti/08-18r': 'Sancti/12-27'}
+# Répons que DO renvoie au cinquième au lieu du sixième (RB XXVII, 6 : les répons du mois reviennent chaque dimanche)
+REPONS = {('Tempora/084-0', 'Responsory6'): 'Tempora/081-0'}
 # 093-3/5/6 : Quatre-Temps de septembre ; Nat1-0, Nat2-0 : dimanches du temps de Noël
 CODES_TEMPORAL = re.compile(r'(?:Adv|Epi|Quadp?|Pasc|Pent)\d+-\d|Nat\d-0|Nat\d\d|093-[356]')
 
@@ -109,6 +113,8 @@ def importer_offices(depot: DepotDO, rubrique: str, tables: dict) -> tuple[dict,
     latin = depot.www / 'horas' / 'Latin'
     a_lire |= {f'Tempora/{p.stem}' for p in (latin / 'Tempora').glob('*.txt')
                if re.fullmatch(r'(?:0[89]|1[01])\d-\d|Nat\d\d|Epi1-0a|Quad5-5', p.stem)}
+    if rubrique in AVANT_1955:
+        a_lire.add('Tempora/Quad5-5Feria')      # la férie dont les Sept Douleurs font mémoire
     a_lire |= {f'Commune/{p.stem}' for p in (latin / 'Commune').glob('C*.txt') if re.match(r'C\d', p.stem)}
 
     def contexte(temps: str, jour: str = '') -> dict:
@@ -135,11 +141,18 @@ def importer_offices(depot: DepotDO, rubrique: str, tables: dict) -> tuple[dict,
         if nom == 'Sancti/01-06':  # le jour de la fête et non dans les offices qui en dépendent
             autres = parties(depot, nom, version, contexte('', 'Epiphaniæ'))
             office['jour'] = {s: p for s, p in autres.items() if p != office['parties'].get(s)}
+        if nom == 'Tempora/Pent23-0' and rubrique in AVANT_1955:  # ses leçons du deuxième nocturne, s'il est avancé au samedi
+            autres = parties(depot, nom, version, contexte(temps_du_fichier(nom)) | {'feria': '7'})
+            office['jour'] = {s: p for s, p in autres.items() if p != office['parties'].get(s)}
         offices[nom] = office
         if office['lien']:
             a_lire |= {f for f in (office['lien'][1], commun_pascal(office['lien'][1])) if depot.existe(f)}
 
-    if rubrique == '1955':
+    for (nom, section), source in REPONS.items():
+        offices[nom]['parties'][section] = offices[source]['parties'][section]
+    if rubrique == '1939':
+        missel_1939.corriger_offices(offices)
+    if rubrique in (*AVANT_1955, '1955'):
         nom = 'Tempora/Pent01-0'
         offices[f'{nom}a'] = {'titre': None, 'lien': None, 'parties': dimanche_commemore(
             depot, nom, version, contexte(temps_du_fichier(nom)))}
@@ -150,6 +163,8 @@ def importer_offices(depot: DepotDO, rubrique: str, tables: dict) -> tuple[dict,
         livre[nom.split('/')[1]] = psautier(depot, f'Psalterium/{nom}', version, contexte(''))
         samedi = psautier(depot, f'Psalterium/{nom}', version, contexte('') | {'feria': '7'})
         livre[nom.split('/')[1]] |= {f'{s} samedi': p for s, p in samedi.items() if p != livre[nom.split('/')[1]].get(s)}
+    if rubrique in AVANT_1955:
+        livre['Suffrages'] = suffrages(depot, version, contexte(''))
     # Cantiques : « (Canticum David * 1 Par. 29:10-13) »
     livre['Cantiques'] = {}
     for n in range(210, 234):
@@ -198,6 +213,10 @@ def importer_messes(depot: DepotDesMesses, rubrique: str, offices: dict) -> dict
                 if noms := offices.get(nom, {}).get('parties', {}).get('Name'):
                     messe['parties'].setdefault('Name', noms)
             a_lire |= {f for f in (messe['lien'][1], commun_pascal(messe['lien'][1])) if depot.existe(f)}
+    if rubrique in AVANT_1955:
+        messes['Ordo/Suffragium'] = {'lien': None, 'parties': do_messes.oraisons_du_temps(depot, version, contexte_de_messe(''))}
+    if rubrique == '1939':
+        missel_1939.corriger_messes(messes)
     return dict(sorted(messes.items()))
 
 

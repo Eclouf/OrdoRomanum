@@ -125,9 +125,9 @@ def test_annee_entiere(ordination, annee):
     ('2025-09-28', 2, 'Dimanche après la Pentecôte'),
     ('2025-03-09', 1, '1e Dimanche de Carême'),
     ('2025-06-11', 1, 'Quatre-Temps de Pentecôte'),
-    ('2024-11-17', 2, "6E DIMANCHE APRÈS L'ÉPIPHANIE"),
+    ('2024-11-17', 2, "6e Dimanche après l'Épiphanie"),
     ('2025-11-23', 2, '24e Dimanche après la Pentecôte'),
-    ('2025-11-30', 1, '1ER DIMANCHE DE L’AVENT'),
+    ('2025-11-30', 1, '1er Dimanche de l’Avent'),
     ('2025-12-17', 2, 'Quatre-Temps de l’Avent'),
     ('2025-04-18', 1, 'Vendredi Saint'),
     ('2025-04-20', 1, 'Pâques'),
@@ -166,9 +166,9 @@ def test_office_complet(ordination):
     """Ce que reçoivent l'interface et la ligne de commande."""
     fete = office(ordination, '2024-12-08')
     assert fete['commemorations'] == [
-        {'title': "2e DIMANCHE DE L'AVENT", 'lauds_only': False, 'privileged': True}]
-    assert fete['com'] == fete['mass']['commemoration'] == "2e DIMANCHE DE L'AVENT"
-    assert "Commémoration: 2e DIMANCHE DE L'AVENT" in fete['lauds']
+        {'title': "2e Dimanche de l'Avent", 'lauds_only': False, 'privileged': True}]
+    assert fete['com'] == fete['mass']['commemoration'] == "2e Dimanche de l'Avent"
+    assert "Commémoration: 2e Dimanche de l'Avent" in fete['lauds']
     assert (fete['vespers_of'], fete['transferred_from']) == ('today', None)
 
     fete = office(ordination, '2024-04-08')
@@ -178,7 +178,7 @@ def test_office_complet(ordination):
 
 @pytest.mark.parametrize('jour, vepres', [
     ('2026-08-29', 'Premières vêpres : 14e Dimanche après la Pentecôte'),
-    ('2023-12-23', "Premières vêpres : 4e DIMANCHE DE L'AVENT"),  # la vigile de Noël tombe un dimanche
+    ('2023-12-23', "Premières vêpres : 4e Dimanche de l'Avent"),  # la vigile de Noël tombe un dimanche
 ])
 def test_premieres_vepres(ordination, jour, vepres):
     assert office(ordination, jour)['vespers'].lower().replace('’', "'") == vepres.lower()
