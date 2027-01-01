@@ -37,11 +37,16 @@ Il faut [Python](https://www.python.org/downloads/) 3.13 ou plus récent, et [Gi
 ```
 git clone -b core https://github.com/Eclouf/OrdoRomanum.git
 cd OrdoRomanum
+python -m venv .venv
+source .venv/bin/activate          # Linux et macOS
+.venv\Scripts\Activate.ps1         # Windows (PowerShell)
 python -m pip install -r requirements.txt
 python main.py
 ```
 
 Une fois installée, l'application fonctionne sans Internet. Elle est vérifiée sous Windows ; macOS et Linux n'ont pas encore été essayés.
+
+L'environnement `.venv` est propre au projet et évite de modifier le Python du système. Il garde les dépendances du projet (SQLAlchemy, pandas, PySide6) à leurs versions prévues par `requirements.txt`, sans conflit avec d'autres projets ; c'est aussi la méthode attendue par `pip` sur Debian et Ubuntu récents, qui refusent les installations hors environnement virtuel. Il faut le réactiver avant chaque lancement ; `deactivate` permet d'en sortir.
 
 ## L'application
 
@@ -129,6 +134,8 @@ Une erreur dans l'ordo ? [Signalez-la](https://github.com/Eclouf/OrdoRomanum/iss
 possible, le livre qui donne la bonne réponse.
 
 ## Pour développer
+
+Dans l'environnement `.venv` créé à l'installation, activé au préalable : pytest s'y ajoute et les tests tournent avec les mêmes versions des dépendances que l'application.
 
 ```
 python -m pip install -r requirements-dev.txt
