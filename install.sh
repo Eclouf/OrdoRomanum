@@ -11,7 +11,7 @@ do
             ;;
         --debian) echo "OS: Debian"
             source venv/bin/activate
-            sudo apt install -y pkg-config python3-dev python3-venv libgirepository1.0-dev libcairo2-dev gir1.2-webkit2-4.0 libcanberra-gtk3-module
+            sudo apt install -y python3-venv libxcb-cursor0
             ;;
     esac
     shift

@@ -21,19 +21,21 @@ Python 3.13 or later.
 
 ```
 python -m pip install -r requirements.txt
-python main.py                     # application window
-python main.py --web               # same interface in the browser
+python main.py                     # desktop application
+python main.py --web               # the ordo as web pages, in the browser
 python commandlines.py --help      # command line
 python commandlines.py calendar 2026 --rubriques 1955
 ```
 
-The window and the browser show the same pages (`views/web`), served by your own computer only. On Linux the window
-needs WebKitGTK (see `install.sh`); without it the application opens the browser. macOS and Linux have not been tested yet.
+The desktop application calls the ordo engine directly: no server, no web page, no Internet. It prints a day, a month or
+a year, and saves them as PDF. The web pages (`views/web`) are a separate interface, served by your own computer only.
+macOS and Linux have not been tested yet.
 
 ## 🛠️ Languages and Frameworks
 
 - Core : *Python*
-- GUI : *Toga* window showing the web interface of `views/web` (HTML, CSS, JavaScript, WSGI)
+- Desktop application (`views/GUI`) : *Qt* (PySide6)
+- Web pages (`views/web`) : HTML, CSS, JavaScript, WSGI
   
 ## Acknowledgements      
 - [BenoitEirik](https://github.com/BenoitEirik)

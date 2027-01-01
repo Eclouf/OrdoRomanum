@@ -1,5 +1,5 @@
 # -*- encoding:utf-8 -*-
-"""Interface : pages et données servies par views/web, et fenêtre de l'application (sans l'ouvrir)."""
+"""Pages et données servies par views/web ; la fenêtre : test_fenetre.py."""
 import io
 import json
 import re
@@ -9,6 +9,7 @@ from wsgiref.validate import validator
 
 import pytest
 
+from views import donnees
 from views.web import serveur
 
 
@@ -80,6 +81,8 @@ def test_annee():
 def test_jour():
     jour = lire('/api/jour?date=2026-12-14&country=fr&diocese=strasbourg')
     assert (jour['degree'], jour['color'], jour['transferred_from']) == (1, 'Blanc', '2026-12-13')
+    saint_marcel = lire('/api/jour?date=2026-01-16')                # le rang ne redit pas la classe
+    assert (saint_marcel['degree'], saint_marcel['rank']) == (3, None)
     assert jour['commemorations'][0]['title'] == jour['vespers']['commemorations'][0]
 
     jour = lire('/api/jour?date=2026-03-15')
@@ -139,7 +142,7 @@ def test_messe_d_un_diocese():
 
 def demander_fiche(jour: str) -> list[str]:
     from datetime import datetime
-    messe = serveur.ordination().office('fr', 'strasbourg', '', datetime.fromisoformat(jour))['mass']
+    messe = donnees.ordination().office('fr', 'strasbourg', '', datetime.fromisoformat(jour))['mass']
     return [nom for nom, cle in (('À noter', 'notes'), ('Messe', 'title'), ('Gloria', 'gloria'), ('Credo', 'credo'),
                                  ('Préface', 'preface')) if str(messe.get(cle) or '').strip(' .:\n')]
 
@@ -166,7 +169,7 @@ def test_demandes_refusees(chemin, message):
     assert statut == '400 Bad Request' and message in json.loads(corps)['error']
 
 
-# --- Serveur et fenêtre -----------------------------------------------------------------------
+# --- Serveur ----------------------------------------------------------------------------------
 
 def test_serveur_local():
     premier, adresse = serveur.demarrer(0)
@@ -180,32 +183,3 @@ def test_serveur_local():
         for s in (premier, second):
             s.shutdown()
             s.server_close()
-
-
-def test_fenetre():
-    pytest.importorskip('toga_dummy')
-    from views.GUI.app import OrdoApp
-    app = OrdoApp()
-    try:
-        assert app.main_window.content is app.pages
-        assert app.adresse.startswith('http://127.0.0.1:')
-        assert 'Ouvrir dans le navigateur' in [c.text for c in app.commands if hasattr(c, 'text')]
-    finally:
-        assert app.on_exit(None)  # Toga appelle ainsi la méthode de fermeture
-
-
-def test_fenetre_sans_affichage_web(monkeypatch):
-    pytest.importorskip('toga_dummy')
-    from views.GUI import app as module
-
-    def absent(**_):
-        raise RuntimeError('WebKit absent')
-
-    ouvertes = []
-    monkeypatch.setattr(module.toga, 'WebView', absent)
-    monkeypatch.setattr(module.webbrowser, 'open', ouvertes.append)
-    app = module.OrdoApp()
-    try:
-        assert ouvertes == [app.adresse] and app.adresse in app.pages.text
-    finally:
-        assert app.on_exit(None)

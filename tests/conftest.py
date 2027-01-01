@@ -3,8 +3,8 @@ import os
 
 import pytest
 
-# Interface testée sans ouvrir de fenêtre ; à définir avant l'import de toga
-os.environ.setdefault('TOGA_BACKEND', 'toga_dummy')
+# La fenêtre se teste sans s'ouvrir à l'écran ; à définir avant la création de l'application Qt
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 
 
 @pytest.fixture(scope='session')
