@@ -35,7 +35,7 @@ Les textes sont indiqués par leurs premiers mots ou leur référence : c'est un
 Il faut [Python](https://www.python.org/downloads/) 3.13 ou plus récent, et [Git](https://git-scm.com/downloads).
 
 ```
-git clone -b core https://github.com/Eclouf/OrdoRomanum.git
+git clone https://github.com/Eclouf/OrdoRomanum.git
 cd OrdoRomanum
 python -m venv .venv
 source .venv/bin/activate          # Linux et macOS
