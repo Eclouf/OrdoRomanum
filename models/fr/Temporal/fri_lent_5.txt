@@ -10,7 +10,7 @@
 #office:
     ##common: Du temps de Carême.
     ##matins:
-    ##laudes: Laudes II
+    ##laudes: Laudes II. Commémoration: Notre-Dame des Sept Douleurs
     ##prime:
     ##terce:
     ##sext:
@@ -20,9 +20,9 @@
 
 
 #messe: Propre:
-    ##commemoration:
+    ##commemoration: Notre-Dame des Sept Douleurs
     ##gloria:
     ##credo:
-    ##preface: du Carême
+    ##preface: de la Sainte Croix
 
 #notes:

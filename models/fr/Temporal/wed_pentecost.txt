@@ -1,9 +1,10 @@
-#title: 
-#degree: 
+#title: Mercredi des Quatre-Temps de Pentecôte
+#degree: 1
 #category: 
+#occ: O1
 #rank: 
 #type: Temporal
-#color: 
+#color: 1
 
 #office: 
     ##common: 

@@ -1,12 +1,12 @@
-#title: Saints Marius, Marthe Audifax et Abachum
+#title: Férie
 #date: 
     ##day: 19
     ##month: 1
-#degree: 0
+#degree: 4
 #category: 8
 #rank: 
-#type: Sanctoral
-#color: 1
+#type: Temporal
+#color:
 
 
 #martirologe:
@@ -19,9 +19,9 @@ En Afrique, les saints martyrs Paul, Gerontius, Januarius, Saturninus, Successus
 
 
 #office: 
-    ##common: 16
+    ##common:
     ##matins: 
-    ##laudes: 
+    ##laudes: Commémoration: Saints Marius, Marthe Audifax et Abachum; Saint Canut, Roi et Martyr
     ##prime: 
     ##terce: 
     ##sext: 
@@ -31,7 +31,7 @@ En Afrique, les saints martyrs Paul, Gerontius, Januarius, Saturninus, Successus
 
 
 #messe: 5
-    ##commemoration: 
+    ##commemoration: Saints Marius, Marthe Audifax et Abachum; Saint Canut, Roi et Martyr
     ##gloria: oui
     ##credo:
     

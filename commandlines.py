@@ -9,13 +9,16 @@ COMMANDES DIRECTES:
   python commandlines.py sanctoral 2025-01-13
   python commandlines.py temporal 2025-04-20
   python commandlines.py calendar 2025
+  python commandlines.py ordinarium 2025-12-13 --country fr --diocese strasbourg
+  python commandlines.py ordinarium 2026-05-31 --simple    # l'essentiel en quelques lignes
+  python commandlines.py calendar 2025 --country it --diocese florence
+  python commandlines.py calendar 2025 --rubriques 1955    # ou 1954 ; calendrier universel
+  python commandlines.py dioceses
   python commandlines.py search saint
   python commandlines.py stats
   python commandlines.py build-indexes
 
-Exemples avec arguments:
-  python commandlines.py sanctoral --date 2025-01-13 --format json
-  python commandlines.py temporal --date 2025-04-20 --color on
+--format, --color et --debug se placent avant ou après la commande.
 """
 from __future__ import annotations
 import argparse
@@ -38,8 +41,8 @@ from controllers.SanctoralCtrl import SanctoralCtrl
 from controllers.TemporalCtrl import TemporalCtrl
 from controllers.CalendarCtrl import CalendarRom
 from controllers.ColorsCtrl import ColorsCtrl
-from controllers.OccurenceCtrl import OccurenceCtrl
 from controllers.Ordinarium import Ordination
+from controllers.Rubriques import PAR_DEFAUT, RUBRIQUES, ordination as ordination_selon
 
 USE_COLOR = True
 DEBUG = False
@@ -74,6 +77,7 @@ def print_menu():
     print("  7. Couleurs liturgiques")
     print("  8. Catégories")
     print("  9. Ordinarium")
+    print(" 10. Diocèses disponibles")
     print("  0. Quitter")
     print("\n Tapez le numéro de la commande ou 'help' pour plus d'aide")
 
@@ -170,6 +174,9 @@ def interactive_mode():
         elif choice in ['9', 'ordinarium', 'ordi']:
             cmd_ordinarium_interactive()
 
+        elif choice in ['10', 'dioceses', 'diocèses', 'diocese', 'diocèse']:
+            cmd_dioceses(argparse.Namespace(format='text'))
+
         elif choice in ['help', 'h', 'aide', '?']:
             show_help()
 
@@ -196,6 +203,7 @@ def show_help():
     print("  7. Couleurs           - Consulter couleurs liturgiques")
     print("  8. Catégories         - Consulter catégories")
     print("  9. Ordinarium         - Calcul avec règles diocésaines")
+    print(" 10. Diocèses           - Calendriers propres disponibles")
     print("  0. Quitter            - Sortir du programme")
 
     print("\n OPTIONS DE FORMAT:")
@@ -259,17 +267,25 @@ def cmd_calendar_interactive():
     print("🎯 CALENDRIER ANNUEL")
     print("="*50)
 
-    year_str = get_year_input("Année liturgique")
+    year_str = get_year_input("Année civile")
+    country = input("Pays [FR]: ").strip() or 'FR'
+    diocese = input("Diocèse (optionnel): ").strip()
     format_choice = input("Format (text/json) [text]: ").strip().lower() or 'text'
 
     args = argparse.Namespace()
     args.year = year_str
+    args.country = country
+    args.diocese = diocese
+    args.congregation = ''
     args.format = format_choice
     args.color = 'auto'
     args.debug = False
 
     print(f"\n🔍 Génération du calendrier pour {year_str}...")
-    cmd_calendar(args)
+    try:
+        cmd_calendar(args)
+    except ValueError as e:
+        print(f" {e}")
 
 
 def cmd_search_interactive():
@@ -360,10 +376,11 @@ def cmd_ordinarium_interactive():
     country = input("Pays [FR]: ").strip() or 'FR'
     diocese = input("Diocèse (optionnel): ").strip()
     congregation = input("Congrégation (optionnel): ").strip()
-    format_choice = input("Format (text/json) [text]: ").strip().lower() or 'text'
+    format_choice = input("Format (simple/text/json) [simple]: ").strip().lower() or 'simple'
 
     args = argparse.Namespace()
     args.date = date_str
+    args.simple = format_choice == 'simple'
     args.country = country
     args.diocese = diocese
     args.congregation = congregation
@@ -372,7 +389,10 @@ def cmd_ordinarium_interactive():
     args.debug = False
 
     print(f"\n🔍 Calcul ordinarium pour {date_str}...")
-    cmd_ordinarium(args)
+    try:
+        cmd_ordinarium(args)
+    except ValueError as e:
+        print(f" {e}")
 
 
 def to_serializable(obj: Any) -> Any:
@@ -499,6 +519,8 @@ def _render_sanctoral(model: ModelManager, fest: dict[str, Any]) -> str:
 
     parts: list[str] = []
     parts.append(f"{_h('Titre')}: {fest.get('title','')}")
+    if fest.get('transferred_from'):
+        parts.append(f"{_lbl('Fête transférée du')}: {fest['transferred_from']}")
     if cat_label:
         parts.append(f"{_lbl('Catégorie')}: {cat_label}")
     if col_label:
@@ -630,75 +652,76 @@ def cmd_temporal(args: argparse.Namespace) -> None:
 
 
 def cmd_calendar(args: argparse.Namespace) -> None:
+    """Ordo d'une année civile, un jour par ligne."""
     year = int(args.year)
-    calendar = CalendarRom()
-    cycles = calendar.liturgical_year(year)
-
+    rubriques = getattr(args, 'rubriques', PAR_DEFAUT)
+    days = ordination_selon(rubriques).annee(args.country, args.diocese, args.congregation, year)
     if args.format == 'json':
-        print(json.dumps({
-            'year': year,
-            'cycles': to_serializable(cycles)
-        }, ensure_ascii=False, indent=2))
-    else:
-        print(f"{_h(f'Calendrier Liturgique {year}')}")
-        print(f"{'='*50}")
+        print(json.dumps({'year': year, 'days': days}, ensure_ascii=False, indent=2))
+        return
 
-        for cycle_name, cycle_data in cycles.items():
-            print(f"\n{_lbl(f'Cycle {cycle_name.upper()}')}:\n")
-            for date, ordo_id in sorted(cycle_data.items()):
-                print(f"  {date.strftime('%Y-%m-%d')}: {ordo_id}")
+    lieu = f' ({args.diocese or args.country})' if args.diocese or args.country.lower() != 'fr' else ''
+    if rubriques != PAR_DEFAUT:
+        lieu += f', rubriques {RUBRIQUES[rubriques]}'
+    print(_h(f'Calendrier Liturgique {year}{lieu}'))
+    print('=' * 50)
+    classes = {1: 'I', 2: 'II', 3: 'III', 4: 'IV'}
+    largeur = 4 if rubriques == PAR_DEFAUT else 11
+    for fest in days:
+        rang = fest['rank_short'] if 'rank_short' in fest else classes.get(fest['degree'], '-')
+        com = '; '.join(c['title'] + (' (à laudes seulement)' if c['lauds_only'] else '') for c in fest['commemorations'])
+        print(f"{fest['date']}  {rang:<{largeur}}{fest['color'] or '':<8}{fest['title']}"
+              + (f" [transférée du {fest['transferred_from']}]" if fest['transferred_from'] else '')
+              + (f" ; mémoire : {com}" if com else ''))
+
+
+def cmd_dioceses(args: argparse.Namespace) -> None:
+    dioceses = Ordination().diocese_ctrl.liste()
+    if args.format == 'json':
+        print(json.dumps(dioceses, ensure_ascii=False, indent=2))
+        return
+    for country, names in dioceses.items():
+        print(f"{_lbl(country)}: {', '.join(names) or 'aucun diocèse'}")
+
+
+def _fiches() -> list[tuple[str, Path]]:
+    """(type, chemin) de chaque fiche. Celles des pays et des diocèses sont de type « diocese »."""
+    locale = BASE_DIR / 'models' / 'fr'
+    dossiers = [('temporal', locale / 'Temporal'), ('sanctoral', locale / 'Sanctoral')]
+    dossiers += [('diocese', d) for d in sorted(locale.iterdir()) if d.is_dir() and len(d.name) == 2]
+    return [(type_, f) for type_, d in dossiers for f in sorted(d.rglob('*.txt'))]
 
 
 def cmd_search(args: argparse.Namespace) -> None:
     query = args.query.lower()
     results = []
-
-    # Recherche dans les fichiers temporaux
-    temporal_dir = BASE_DIR / 'models' / 'fr' / 'Temporal'
-    if temporal_dir.exists():
-        for file_path in temporal_dir.glob('*.txt'):
-            try:
-                with open(file_path, 'r', encoding='utf-8') as f:
-                    content = f.read()
-                    if query in content.lower():
-                        results.append({
-                            'type': 'temporal',
-                            'file': file_path.name,
-                            'content': content[:200] + ('...' if len(content) > 200 else '')
-                        })
-            except:
-                pass
-
-    # Recherche dans les fichiers sanctoraux
-    sanctoral_dir = BASE_DIR / 'models' / 'fr' / 'Sanctoral'
-    if sanctoral_dir.exists():
-        for file_path in sanctoral_dir.glob('*.txt'):
-            try:
-                with open(file_path, 'r', encoding='utf-8') as f:
-                    content = f.read()
-                    if query in content.lower():
-                        results.append({
-                            'type': 'sanctoral',
-                            'file': file_path.name,
-                            'content': content[:200] + ('...' if len(content) > 200 else '')
-                        })
-            except:
-                pass
+    for type_, path in _fiches():
+        content = path.read_text(encoding='utf-8')
+        if query in content.lower():
+            title = next((l.split(':', 1)[1].strip() for l in content.splitlines() if l.startswith('#title:')), '')
+            results.append({
+                'type': type_,
+                'file': path.relative_to(BASE_DIR / 'models' / 'fr').as_posix(),
+                'title': title,
+                'line': next(l.strip() for l in content.splitlines() if query in l.lower()),
+            })
+    # Les fiches dont le titre correspond d'abord
+    results.sort(key=lambda r: query not in r['title'].lower())
 
     if args.format == 'json':
         print(json.dumps(results, ensure_ascii=False, indent=2))
-    else:
-        if not results:
-            print(f"Aucun résultat pour '{query}'")
-            return
-
-        print(f"{_h(f'Recherche: {query}')}")
-        print(f"{'='*50}")
-        print(f"{len(results)} résultats trouvés\n")
-
-        for result in results[:20]:  # Limiter à 20 résultats
-            print(f"{_lbl(result['type'].upper())}: {result['file']}")
-            print(f"  {result['content']}\n")
+        return
+    if not results:
+        print(f"Aucun résultat pour '{query}'")
+        return
+    print(f"{_h(f'Recherche: {query}')}")
+    print(f"{'='*50}")
+    print(f"{len(results)} résultats trouvés" + (" (20 premiers affichés)" if len(results) > 20 else '') + "\n")
+    for result in results[:20]:
+        print(f"{_lbl(result['type'].upper())}: {result['file']} — {result['title']}")
+        if query not in result['title'].lower():
+            debut = max(0, result['line'].lower().index(query) - 60)
+            print(f"  …{result['line'][debut:debut + 160]}…")
 
 
 def cmd_stats(args: argparse.Namespace) -> None:
@@ -711,14 +734,12 @@ def cmd_stats(args: argparse.Namespace) -> None:
 
     # Statistiques des répertoires
     models_dir = BASE_DIR / 'models' / 'fr'
-    for subdir_name in ['Temporal', 'Sanctoral', 'Common']:
-        subdir = models_dir / subdir_name
-        if subdir.exists():
-            files = list(subdir.glob('*.txt'))
-            stats['directories'][subdir_name] = {
-                'file_count': len(files),
-                'total_size': sum(f.stat().st_size for f in files)
-            }
+    for type_, name in (('temporal', 'Temporal'), ('sanctoral', 'Sanctoral'), ('diocese', 'Diocèses')):
+        files = [f for t, f in _fiches() if t == type_]
+        stats['directories'][name] = {
+            'file_count': len(files),
+            'total_size': sum(f.stat().st_size for f in files)
+        }
 
     # Comptages par type
     temporal_dir = models_dir / 'Temporal'
@@ -771,14 +792,36 @@ def cmd_category(args: argparse.Namespace) -> None:
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 
+def _render_heures(notices: list[str], heures: list[dict[str, Any]]) -> str:
+    """Ce qu'il faut dire à la messe et à chaque heure."""
+    lignes = list(notices)
+    for heure in heures:
+        lignes.append('\n' + _h(heure['name'].upper()) + (f" ({heure['form']})" if heure['form'] else ''))
+        for partie in heure['parts']:
+            source = f" [{partie['source']}]" if partie['source'] else ''
+            contenus = []
+            for l in partie['lines']:
+                contenu = ' – '.join(l[k] for k in ('psalm', 'text', 'note', 'source') if l.get(k))
+                contenus += [f"({l['heading']})"] if 'heading' in l else []
+                contenus.append(contenu + (f" ℟. {l['response']}" if 'response' in l else ''))
+            separateur = ' ' if len(contenus) == 1 else '\n      '
+            lignes.append(f"  {_lbl(partie['name'])}{source} :{separateur}" + separateur.join(contenus))
+    return '\n'.join(lignes)
+
+
 def cmd_ordinarium(args: argparse.Namespace) -> None:
     date = datetime.strptime(args.date, "%Y-%m-%d")
-    ordination = Ordination()
-    
+    ordination = ordination_selon(getattr(args, 'rubriques', PAR_DEFAUT))
+
     # Récupérer l'office pour la date donnée
     fest = ordination.office(args.country, args.diocese, args.congregation, date)
+    lieu_et_jour = (args.country, args.diocese, args.congregation, date.date())
+    heures, messes, abrege = ordination.heures(*lieu_et_jour), ordination.messes(*lieu_et_jour), ordination.abrege(*lieu_et_jour)
     if args.format == 'json':
-        print(json.dumps(to_serializable(fest), ensure_ascii=False, indent=2))
+        print(json.dumps(to_serializable(fest | {'hours': heures, 'masses': messes, 'summary': abrege}), ensure_ascii=False, indent=2))
+    elif args.simple:
+        print(_h(f"{date:%Y-%m-%d} – {fest['title']}"))
+        _print_text('\n'.join(heures['notices'] + [f"{_lbl(l['label'])} : {l['text']}" for l in abrege]))
     else:
         # Vérifier si c'est une fête temporelle ou sanctorale
         if fest.get('type') == 'temporal':
@@ -786,6 +829,7 @@ def cmd_ordinarium(args: argparse.Namespace) -> None:
         else:
             text = _render_sanctoral(None, fest)
         _print_text(text)
+        _print_text(_render_heures(heures['notices'], messes + heures['hours']))
 
 
 def main() -> None:
@@ -796,51 +840,59 @@ def main() -> None:
         Exemples d'usage:
           python commandlines.py sanctoral 2025-01-13
           python commandlines.py temporal 2025-04-20 --format json
-          python commandlines.py calendar 2025
+          python commandlines.py calendar 2025 --country fr --diocese strasbourg
+          python commandlines.py dioceses
           python commandlines.py search saint
           python commandlines.py stats
           python commandlines.py (mode interactif)
         """
     )
 
-    # Configuration globale
-    parser.add_argument("--format", choices=["text", "json"], default="text",
-                       help="Format de sortie")
-    parser.add_argument("--color", choices=["auto", "on", "off"], default="auto",
-                       help="Couleur en sortie texte")
-    parser.add_argument("--debug", action="store_true",
-                       help="Mode debug")
+    # Configuration globale. Répétée sur chaque commande, sans valeur par défaut pour ne pas effacer
+    # une option déjà donnée avant elle.
+    communes = argparse.ArgumentParser(add_help=False)
+    for cible, defaut in ((parser, {}), (communes, {'default': argparse.SUPPRESS})):
+        cible.add_argument("--format", choices=["text", "json"], help="Format de sortie", **({'default': 'text'} | defaut))
+        cible.add_argument("--color", choices=["auto", "on", "off"], help="Couleur en sortie texte",
+                           **({'default': 'auto'} | defaut))
+        cible.add_argument("--debug", action="store_true", help="Mode debug", **defaut)
+
+    lieu = argparse.ArgumentParser(add_help=False)
+    lieu.add_argument("--country", default="FR", help="Pays")
+    lieu.add_argument("--diocese", default="", help="Diocèse (voir la commande dioceses)")
+    lieu.add_argument("--congregation", default="", help="Congrégation")
+    lieu.add_argument("--rubriques", choices=list(RUBRIQUES), default=PAR_DEFAUT,
+                      help="Rubriques ; pour 1955 et 1954, calendrier universel seulement")
 
     subparsers = parser.add_subparsers(dest="command", help="Commandes disponibles")
 
     # Commandes principales (sans arguments requis)
-    subparsers.add_parser("stats", help="Statistiques du système")
-    subparsers.add_parser("build-indexes", help="Construire les index")
+    subparsers.add_parser("stats", parents=[communes], help="Statistiques du système")
+    subparsers.add_parser("dioceses", parents=[communes], help="Calendriers propres disponibles")
+    subparsers.add_parser("build-indexes", parents=[communes], help="Construire les index")
 
     # Commandes avec arguments requis
-    sanctoral_parser = subparsers.add_parser("sanctoral", help="Fête sanctorale")
+    sanctoral_parser = subparsers.add_parser("sanctoral", parents=[communes], help="Fête sanctorale")
     sanctoral_parser.add_argument("date", help="Date (YYYY-MM-DD)")
 
-    temporal_parser = subparsers.add_parser("temporal", help="Fiche temporelle")
+    temporal_parser = subparsers.add_parser("temporal", parents=[communes], help="Fiche temporelle")
     temporal_parser.add_argument("date", help="Date (YYYY-MM-DD)")
 
-    calendar_parser = subparsers.add_parser("calendar", help="Calendrier liturgique")
-    calendar_parser.add_argument("year", help="Année liturgique")
+    calendar_parser = subparsers.add_parser("calendar", parents=[communes, lieu], help="Ordo de l'année, un jour par ligne")
+    calendar_parser.add_argument("year", help="Année civile")
 
-    search_parser = subparsers.add_parser("search", help="Recherche")
+    search_parser = subparsers.add_parser("search", parents=[communes], help="Recherche")
     search_parser.add_argument("query", help="Terme à rechercher")
 
-    colors_parser = subparsers.add_parser("colors", help="Couleur liturgique")
+    colors_parser = subparsers.add_parser("colors", parents=[communes], help="Couleur liturgique")
     colors_parser.add_argument("id", help="ID de couleur")
 
-    category_parser = subparsers.add_parser("category", help="Catégorie")
+    category_parser = subparsers.add_parser("category", parents=[communes], help="Catégorie")
     category_parser.add_argument("id", help="ID de catégorie")
 
-    ordinarium_parser = subparsers.add_parser("ordinarium", help="Calcul ordinarium")
+    ordinarium_parser = subparsers.add_parser("ordinarium", parents=[communes, lieu], help="Calcul ordinarium")
     ordinarium_parser.add_argument("date", help="Date (YYYY-MM-DD)")
-    ordinarium_parser.add_argument("--country", default="FR", help="Pays")
-    ordinarium_parser.add_argument("--diocese", default="", help="Diocèse")
-    ordinarium_parser.add_argument("--congregation", default="", help="Congrégation")
+    ordinarium_parser.add_argument("--simple", action="store_true", help="La messe et l'office en quelques lignes")
 
     args = parser.parse_args()
 
@@ -896,6 +948,7 @@ def main() -> None:
         'build-indexes': cmd_build_indexes,
         'colors': cmd_colors,
         'category': cmd_category,
+        'dioceses': cmd_dioceses,
         'ordinarium': cmd_ordinarium,
     }
 
@@ -903,9 +956,9 @@ def main() -> None:
         try:
             command_map[args.command](args)
         except Exception as e:
-            print(f"Erreur lors de l'exécution: {e}")
             if DEBUG:
                 raise
+            sys.exit(f"Erreur lors de l'exécution: {e}")
     else:
         parser.print_help()
 

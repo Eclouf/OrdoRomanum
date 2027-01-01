@@ -1,22 +1,29 @@
-#title: Samedi in Albis
+#title: Saints Clet et Marcellin, Souverains Pontifes et Martyrs
 #date: 
     ##day: 26
     ##month: 4
-#degree: 1
+#degree: 3
 #category: 
-#rank: 1
-#type: Temporal
-#color: 
+#rank: 3
+#type: Sanctoral
+#color: 1
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Rome, l’anniversaire du bienheureux Clet, Pape et Martyr. Il fut le deuxième successeur de l’Apôtre Pierre dans le gouvernement de l’Église, et reçut la couronne du martyre, pendant la persécution de Domitien.
+Saint Marcellin, Pape et Martyr, dont l’anniversaire est mentionné le 8 des calendes de novembre (25 octobre).
+À Amasée, dans le Pont (aujourd’hui Amasya en Turquie), saint Basilée, Évêque et Martyr. Il souffrit une mort glorieuse sous l’empereur Licinius. Son corps fut jeté à la mer, mais un Chrétien, nommé Elpidiphore, averti par un ange, le retrouva et lui donna une sépulture honorable.
+À Braga, en Lusitanie, (aujourd’hui le Portugal), saint Pierre, Martyr, premier Évêque de cette ville.
+À Vienne, en France, saint Clarent, Évêque et Confesseur.
+À Vérone, saint Lucidius, Évêque.
+Au monastère de Centule, en France, saint Riquier, Prêtre et Confesseur.
+À Troyes, en Gaule, sainte Exupérance, Vierge.
 
 
 #office: 
     ##common: 
     ##matins: 
-    ##laudes: Commémoration: Saints Clet et Marcellin, Souverains Pontifes et Martyrs
+    ##laudes:
     ##prime: 
     ##terce: 
     ##sext: 
@@ -26,7 +33,7 @@
 
 
 #messe: 
-    ##commemoration: Saints Clet et Marcellin, Souverains Pontifes et Martyrs
+    ##commemoration:
     ##gloria: oui
     ##credo:
     

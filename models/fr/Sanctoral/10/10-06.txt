@@ -8,7 +8,7 @@
 #con: F3
 #rank: 
 #type: Sanctoral
-#color: 
+#color: 0
 
 
 #martirologe:

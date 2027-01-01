@@ -1,0 +1,366 @@
+date	origine	titre	rang	complement	autre	indications
+2038-01-01	temporal	In Circumcisione Domini	Duplex II. classis			Scriptura: Ad Romános, cap. 4
+2038-01-02	temporal	Sanctæ Mariæ Sabbato	Simplex			Vesp. de seq.
+2038-01-03	temporal	Sanctissimi Nominis Jesu	Duplex II. classis			
+2038-01-04	temporal	Die Quarta Januarii	Feria			
+2038-01-05	temporal	Die Quinta Januarii	Feria		Commemoratio: S. Telesphori Papæ et Martyris	Vesp. de seq.; nihil de præc.
+2038-01-06	temporal	In Epiphania Domini	Duplex I. classis			*L1 propria*
+2038-01-07	temporal	Die Septima Januarii	Feria			Scriptura: Ad Romános, cap. 9
+2038-01-08	temporal	Die Octava Januarii	Feria			Scriptura: Ad Romános, cap. 12
+2038-01-09	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: Die Nona Januarii	Vesp. de seq.
+2038-01-10	temporal	Sanctæ Familiæ Jesu Mariæ Joseph	Duplex majus		Commemoratio ad Laudes & Matutinum: Die Decima Januarii	
+2038-01-11	temporal	Die Undecima Januarii	Feria		Commemoratio: S. Hygini Papæ et Martyris	*L1 Incipit* Epístola prima beáti Pauli Apóstoli ad Corínthios e Dominica infra Octavam Epiphaniæ
+2038-01-12	temporal	Die Duodecima Januarii	Feria			Scriptura: Feria III infra Hebd I post Epiphaniam
+2038-01-13	temporal	Commemoratio Baptismatis Domini Nostri Jesu Christi	Duplex majus			Scriptura: Feria IV infra Hebd I post Epiphaniam
+2038-01-14	sanctoral	S. Hilarii Episcopi Confessoris Ecclesiæ Doctoris	Duplex	Commemoratio: S. Felicis Presbyteri et Martyris	Scriptura: Feria V infra Hebd I post Epiphaniam	
+2038-01-15	sanctoral	S. Pauli Primi Eremitæ et Confessoris	Duplex	Commemoratio: S. Mauri Abbatis	Scriptura: Feria VI infra Hebd I post Epiphaniam	
+2038-01-16	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: S. Marcelli Papæ et Martyris	Vesp. de seq.
+2038-01-17	temporal	Dominica II post Epiphaniam	Semiduplex Dominica minor	*I*	Commemoratio: S. Antonii Abbatis	*L1 Incipit* Epístola secúnda beáti Pauli Apóstoli ad Corínthios
+2038-01-18	sanctoral	Cathedræ S. Petri Romæ	Duplex majus	Commemoratio: S. Priscæ Virginis et Martyris	Tempora: Feria II infra Hebd II post Epiphaniam	*L1 propria*
+2038-01-19	temporal	Feria III infra Hebd II post Epiphaniam	Feria		Commemoratio: Ss. Marii, Marthæ, Audifacis, et Abachum Martyrum & S. Canuti Regis et Martyrum	
+2038-01-20	sanctoral	Ss. Fabiani et Sebastiani Martyrum	Duplex		Scriptura: Feria IV infra Hebd II post Epiphaniam	
+2038-01-21	sanctoral	S. Agnetis Virginis et Martyris	Duplex		Tempora: Feria V infra Hebd II post Epiphaniam	*L1* ex Communi Unius Virginis et Martyris in 2 loco
+2038-01-22	sanctoral	Ss. Vincentii et Anastasii Martyrum	Simplex		Scriptura: Feria VI infra Hebd II post Epiphaniam	
+2038-01-23	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: S. Raymundi de Peñafort Confessoris & S. Emerentianæ Virginis et Martyris	Vesp. de seq.
+2038-01-24	temporal	Dominica III Post Epiphaniam	Semiduplex Dominica minor	*I*	Commemoratio: S. Timothei Episcopi et Martyris	*L1 Incipit* Epístola beáti Pauli Apóstoli ad Gálatas
+2038-01-25	sanctoral	In Conversione S. Pauli Apostoli	Duplex majus		Tempora: Feria II infra Hebd III post Epiphaniam	*L1 propria*
+2038-01-26	sanctoral	S. Polycarpi Episcopi et Martyris	Duplex		Scriptura: Feria III infra Hebd III post Epiphaniam	
+2038-01-27	sanctoral	S. Joannis Chrysostomi Episcopi Confessoris et Ecclesiæ Doctoris	Duplex		Tempora: Feria IV infra Hebd III post Epiphaniam *I*	*L1 Incipit* Epístola beáti Pauli Apóstoli ad Ephésios ex Feria curr.
+2038-01-28	sanctoral	S. Petri Nolasci Confessoris	Duplex	Commemoratio: S. Agnetis Virginis et Martyris secundo	Scriptura: Feria V infra Hebd III post Epiphaniam	
+2038-01-29	sanctoral	S. Francisci Salesii Episcopi Confessoris et Ecclesiæ Doctoris	Duplex		Scriptura: Feria VI infra Hebd III post Epiphaniam	
+2038-01-30	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: S. Martinæ Virginis et Martyris	Vesp. de seq.
+2038-01-31	temporal	Dominica IV Post Epiphaniam	Semiduplex Dominica minor	*I*	Commemoratio: S. Joannis Bosco Confessoris	*L1 Incipit* Epístola beáti Pauli Apóstoli ad Philippénses
+2038-02-01	sanctoral	S. Ignatii Episcopi et Martyris	Duplex		Scriptura: Feria Secunda infra Hebd IV post Epiphaniam	Vesp. de seq.; com. de præc.
+2038-02-02	sanctoral	In Purificatione Beatæ Mariæ Virginis	Duplex II. classis		Tempora: Feria Tertia infra Hebd IV post Epiphaniam *I*	*L1 propria*
+2038-02-03	temporal	Feria IV infra Hebd IV post Epiphaniam	Feria		Commemoratio: S. Blasii Episcopi et Martyris	*L1 Incipit* Epístola beáti Pauli Apóstoli ad Colossénses ex heri
+2038-02-04	sanctoral	S. Andreæ Corsini Episcopi et Confessoris	Duplex		Tempora: Feria V infra Hebd IV post Epiphaniam *I*	*L1 Incipit* Epístola prima beáti Pauli Apóstoli ad Thessalonicénses ex Feria curr.
+2038-02-05	sanctoral	S. Agathæ Virginis et Martyris	Duplex		Tempora: Feria VI infra Hebd IV post Epiphaniam	*L1* ex Communi Unius Virginis et Martyris in 2 loco
+2038-02-06	sanctoral	S. Titi Episcopi et Confessoris	Duplex	Commemoratio: S. Dorotheæ Virginis et Martyris	Tempora: Sabbato infra Hebd IV post Epiphaniam *I*	*L1 Incipit* Epístola secúnda beáti Pauli Apóstoli ad Thessalonicénses ex Sabbato curr. Vesp. de seq.; com. de præc.
+2038-02-07	temporal	Dominica V Post Epiphaniam	Semiduplex Dominica minor	*I*	Commemoratio: S. Romualdi Abbatis	*L1 Incipit* Epístola prima beáti Pauli Apóstoli ad Timótheum
+2038-02-08	sanctoral	S. Joannis de Matha Confessoris	Duplex		Scriptura: Feria II infra Hebd V post Epiphaniam	
+2038-02-09	sanctoral	S. Cyrilli Episc. Alexandrini Confessoris et Ecclesiæ Doctoris	Duplex	Commemoratio: S. Apolloniæ Virginis et Martyris	Tempora: Feria III infra Hebd V post Epiphaniam *I*	*L1 Incipit* Epístola secúnda beáti Pauli Apóstoli ad Timótheum ex Feria curr.
+2038-02-10	sanctoral	S. Scholasticæ Virginis	Duplex		Scriptura: Feria IV infra Hebd V post Epiphaniam	
+2038-02-11	sanctoral	In Apparitione Beatæ Mariæ Virginis Immaculatæ	Duplex majus		Tempora: Feria V infra Hebd V post Epiphaniam *I*	*L1 propria*
+2038-02-12	sanctoral	Ss. Septem Fundatorum Ordinis Servorum B. M. V.	Duplex		Scriptura: Feria VI infra Hebd V post Epiphaniam	
+2038-02-13	temporal	Sanctæ Mariæ Sabbato	Simplex	*I*		*L1 Incipit* epístola beáti Pauli Apóstoli ad Philémonem Vesp. de seq.
+2038-02-14	temporal	Dominica VI Post Epiphaniam	Semiduplex Dominica minor	*I*	Commemoratio ad Laudes & Matutinum: S. Valentini Presbyteri et Martyris	*L1 Incipit* Epístola beáti Pauli Apóstoli ad Hebrǽos
+2038-02-15	temporal	Feria II infra Hebd VI post Epiphaniam	Feria		Commemoratio: SS. Faustini et Jovitæ	
+2038-02-16	temporal	Feria III infra Hebd VI post Epiphaniam	Feria			
+2038-02-17	temporal	Feria IV infra Hebd VI post Epiphaniam	Feria			
+2038-02-18	temporal	Feria V infra Hebd VI post Epiphaniam	Feria		Commemoratio: S. Simeonis Episcopi et Martyris	
+2038-02-19	temporal	Feria VI infra Hebd VI post Epiphaniam	Feria			
+2038-02-20	temporal	Sanctæ Mariæ Sabbato	Simplex			Vesp. de seq.
+2038-02-21	temporal	Dominica in Septuagesima	Semiduplex Dominica II. classis	*I*		*L1 Incipit* liber Génesis
+2038-02-22	sanctoral	In Cathedra S. Petri Apostoli Antiochiæ	Duplex majus		Tempora: Feria II infra Hebd Septuagesimæ	*L1 propria*
+2038-02-23	sanctoral	S. Petri Damiani Episcopi Confessoris et Ecclesiæ Doctoris	Duplex		Scriptura: Feria III infra Hebd Septuagesimæ	Vesp. de seq.; com. de præc.
+2038-02-24	sanctoral	S. Matthiæ Apostoli	Duplex II. classis		Tempora: Feria IV infra Hebd Septuagesimæ	*L1 propria*
+2038-02-25	temporal	Feria V infra Hebd Septuagesimæ	Feria			
+2038-02-26	temporal	Feria VI infra Hebd Septuagesimæ	Feria			
+2038-02-27	sanctoral	S. Gabrielis a Virgine Perdolente Confessoris	Duplex		Scriptura: Sabbato infra Hebd Septuagesimæ	Vesp. de seq.; com. de præc.
+2038-02-28	temporal	Dominica in Sexagesima	Semiduplex Dominica II. classis			
+2038-03-01	temporal	Feria II infra Hebd Sexagesimæ	Feria			
+2038-03-02	temporal	Feria III infra Hebd Sexagesimæ	Feria			
+2038-03-03	temporal	Feria IV infra Hebd Sexagesimæ	Feria			
+2038-03-04	sanctoral	S. Casimiri Confessoris	Simplex	Commemoratio: S. Lucii I Papæ et Martyris	Scriptura: Feria V infra Hebd Sexagesimæ	
+2038-03-05	temporal	Feria VI infra Hebd Sexagesimæ	Feria			
+2038-03-06	sanctoral	Ss. Perpetuæ et Felicitatis Martyrum	Duplex		Scriptura: Sabbato infra Hebd Sexagesimæ	Vesp. de seq.; com. de præc.
+2038-03-07	temporal	Dominica in Quinquagesima	Semiduplex Dominica II. classis		Commemoratio: S. Thomæ de Aquino Confessoris et Ecclesiæ Doctoris	
+2038-03-08	sanctoral	S. Joannis de Deo Confessoris	Duplex		Scriptura: Feria II infra Hebd Quinquagesimæ	
+2038-03-09	sanctoral	S. Franciscæ Romanæ Viduæ	Duplex		Scriptura: Feria III infra Hebd Quinquagesimæ	
+2038-03-10	temporal	Feria IV Cinerum	Feria privilegiata			
+2038-03-11	temporal	Feria V post Cineres	Feria major			
+2038-03-12	sanctoral	S. Gregorii Papæ Confessoris et Ecclesiæ Doctoris	Duplex		Commemoratio: Feria VI post Cineres	
+2038-03-13	temporal	Sabbato post Cineres	Feria major			Vesp. de seq.
+2038-03-14	temporal	Dominica I in Quadr	Semiduplex Dominica I. classis			
+2038-03-15	temporal	Feria Secunda infra Hebd I in Quadr	Feria major			
+2038-03-16	temporal	Feria Tertia infra Hebd I in Quadr	Feria major			
+2038-03-17	sanctoral	S. Patricii Episcopi et Confessoris	Duplex		Commemoratio: Feria Quarta Quattuor Temporum Quadragesimæ	
+2038-03-18	sanctoral	S. Cyrilli Episcopi Hierosolymitani Confessoris et Ecclesiæ Doctoris	Duplex		Commemoratio: Feria Quinta infra Hebd I in Quadr	Vesp. de seq.; com. de off. priv. tantum
+2038-03-19	sanctoral	S. Joseph Sponsi B.M.V. Confessoris	Duplex I. classis		Commemoratio: Feria Sexta Quattuor Temporum Quadragesimæ	*L1 propria*
+2038-03-20	temporal	Sabbato Quattuor Temporum Quadragesimæ	Feria major			Vesp. de seq.
+2038-03-21	temporal	Dominica II in Quadr	Semiduplex Dominica I. classis			
+2038-03-22	temporal	Feria Secunda infra Hebd II in Quadr	Feria major			
+2038-03-23	temporal	Feria Tertia infra Hebd II in Quadr	Feria major			
+2038-03-24	sanctoral	S. Gabrielis Archangeli	Duplex majus		Commemoratio: Feria Quarta infra Hebd II in Quadr	*L1 propria* Vesp. de seq.; com. de off. priv. tantum
+2038-03-25	sanctoral	In Annuntiatione Beatæ Mariæ Virginis	Duplex I. classis		Commemoratio: Feria Quinta infra Hebd II in Quadr	*L1 propria*
+2038-03-26	temporal	Feria Sexta infra Hebd II in Quadr	Feria major			
+2038-03-27	sanctoral	S. Joannis Damasceni Confessoris et Ecclesiæ Doctoris	Duplex		Commemoratio: Sabbato infra Hebd II in Quadr	*L1 propria* Vesp. de seq.; com. de præc.
+2038-03-28	temporal	Dominica III in Quadr	Semiduplex Dominica I. classis			
+2038-03-29	temporal	Feria Secunda infra Hebd III in Quadr	Feria major			
+2038-03-30	temporal	Feria Tertia infra Hebd III in Quadr	Feria major			
+2038-03-31	temporal	Feria Quarta infra Hebd III in Quadr	Feria major			
+2038-04-01	temporal	Feria Quinta infra Hebd III in Quadr	Feria major			
+2038-04-02	sanctoral	S. Francisci de Paula Confessoris	Duplex		Commemoratio: Feria Sexta infra Hebd III in Quadr	
+2038-04-03	temporal	Sabbato infra Hebd III in Quadr	Feria major			Vesp. de seq.
+2038-04-04	temporal	Dominica IV in Quadr	Semiduplex Dominica I. classis			
+2038-04-05	sanctoral	S. Vincentii Ferrerii Confessoris	Duplex		Commemoratio: Feria Secunda infra Hebd IV in Quadr	
+2038-04-06	temporal	Feria Tertia infra Hebd IV in Quadr	Feria major			
+2038-04-07	temporal	Feria Quarta infra Hebd IV in Quadr	Feria major			
+2038-04-08	temporal	Feria Quinta infra Hebd IV in Quadr	Feria major			
+2038-04-09	temporal	Feria Sexta infra Hebd IV in Quadr	Feria major			
+2038-04-10	temporal	Sabbato infra Hebd IV in Quadr	Feria major			Vesp. de seq.
+2038-04-11	temporal	Dominica I Passionis	Semiduplex Dominica I. classis	*I*		*L1 Incipit* liber Jeremíæ Prophétæ
+2038-04-12	temporal	Feria Secunda infra Hebd Passionis	Feria major			
+2038-04-13	temporal	Feria Tertia infra Hebd Passionis	Feria major		Commemoratio: S. Hermenegildi Martyris	
+2038-04-14	sanctoral	S. Justini Martyris	Duplex	Commemoratio: Ss. Tiburtii, Valeriani, et Maximi Martyrum	Commemoratio: Feria Quarta infra Hebd Passionis	*L1 propria*
+2038-04-15	temporal	Feria Quinta infra Hebd Passionis	Feria major			
+2038-04-16	temporal	Feria Sexta infra Hebd Passionis	Feria major			
+2038-04-17	temporal	Sabbato infra Hebd Passionis	Feria major		Commemoratio: S. Aniceti Papæ et Martyris	Vesp. de seq.
+2038-04-18	temporal	Dominica II Passionis seu in Palmis	Semiduplex Dominica I. classis			
+2038-04-19	temporal	Feria Secunda Hebdomadæ Sanctæ	Feria privilegiata			
+2038-04-20	temporal	Feria Tertia Hebdomadæ Sanctæ	Feria privilegiata			
+2038-04-21	temporal	Feria Quarta Hebdomadæ Sanctæ	Feria privilegiata			
+2038-04-22	temporal	Feria Quinta in Cena Domini	Feria privilegiata			
+2038-04-23	temporal	Feria Sexta in Passione et Morte Domini	Feria privilegiata			
+2038-04-24	temporal	Sabbato Sancto	Feria privilegiata			
+2038-04-25	temporal	Dominica Resurrectionis	Duplex I. classis			
+2038-04-26	temporal	Die II infra octavam Paschæ	Duplex I. classis			
+2038-04-27	temporal	Die III infra octavam Paschæ	Duplex I. classis			
+2038-04-28	temporal	Die IV infra octavam Paschæ	Duplex			
+2038-04-29	temporal	Die V infra octavam Paschæ	Duplex			
+2038-04-30	temporal	Die VI infra octavam Paschæ	Duplex			
+2038-05-01	temporal	Sabbato in Albis	Duplex		Transfer: S. Joseph Opificis	Vesp. de seq.
+2038-05-02	temporal	Dominica in Albis in Octava Paschæ	Duplex I. classis			Vesp. de præc.; com. de seq.
+2038-05-03	sanctoral	S. Joseph Opificis	Duplex I. classis		Tempora: Feria Secunda infra Hebd I post Octavam Paschæ *I*	*L1 propria*
+2038-05-04	sanctoral	S. Monicæ Viduæ	Duplex		Scriptura: Feria Tertia infra Hebd I post Octavam Paschæ	
+2038-05-05	sanctoral	S. Pii V Papæ et Confessoris	Duplex		Scriptura: Feria Quarta infra Hebd I post Octavam Paschæ	
+2038-05-06	sanctoral	S. Joannis Apostoli ante Portam Latinam	Duplex majus		Tempora: Feria Quinta infra Hebd I post Octavam Paschæ	*L1 propria*
+2038-05-07	sanctoral	S. Stanislai Episcopi et Martyris	Duplex		Scriptura: Feria Sexta infra Hebd I post Octavam Paschæ	
+2038-05-08	sanctoral	In Apparitione S. Michaëlis Archangeli	Duplex majus		Tempora: Sabbato infra Hebd I post Octavam Paschæ	*L1 propria* Vesp. de seq.; com. de præc.
+2038-05-09	temporal	Dominica II Post Pascha	Semiduplex Dominica minor		Commemoratio: S. Gregorii Nazianzeni Episcopi Confessoris et Ecclesiæ Doctoris	
+2038-05-10	sanctoral	S. Antonini Episcopi et Confessoris	Duplex	Commemoratio: Ss. Gordiani et Epimachi Martyrum	Tempora: Feria Secunda infra Hebd II post Octavam Paschæ	Vesp. de seq.; com. de præc.
+2038-05-11	sanctoral	Ss. Philippi et Jacobi Apostolorum	Duplex II. classis		Tempora: Feria Tertia infra Hebd II post Octavam Paschæ	*L1 propria*
+2038-05-12	sanctoral	Ss. Nerei, Achillei et Domitillæ Virg. atque Pancratii Martyrum	Simplex		Scriptura: Feria Quarta infra Hebd II post Octavam Paschæ	
+2038-05-13	sanctoral	S. Roberti Bellarmino Episcopi Confessoris et Ecclesiæ Doctoris	Duplex		Tempora: Feria Quinta infra Hebd II post Octavam Paschæ	*L1 propria*
+2038-05-14	temporal	Feria Sexta infra Hebd II post Octavam Paschæ	Feria		Commemoratio: S. Bonifatii Martyris	
+2038-05-15	sanctoral	S. Joannis Baptistæ de la Salle Confessoris	Duplex		Scriptura: Sabbato infra Hebd II post Octavam Paschæ	Vesp. de seq.; com. de præc.
+2038-05-16	temporal	Dominica III Post Pascha	Semiduplex Dominica minor	*I*	Commemoratio ad Laudes & Matutinum: S. Ubaldi Episcopi et Confessoris	*L1 Incipit* liber Apocalýpsis beáti Joánnis Apóstoli
+2038-05-17	sanctoral	S. Paschalis Baylon Confessoris	Duplex		Scriptura: Feria Secunda infra Hebd III post Octavam Paschæ	
+2038-05-18	sanctoral	S. Venantii Martyris	Duplex		Scriptura: Feria Tertia infra Hebd III post Octavam Paschæ	
+2038-05-19	sanctoral	S. Petri Celestini Papæ et Confessoris	Duplex	Commemoratio: S. Pudentianæ Virginis	Scriptura: Feria Quarta infra Hebd III post Octavam Paschæ	
+2038-05-20	sanctoral	S. Bernardini Senensis Confessoris	Simplex		Scriptura: Feria Quinta infra Hebd III post Octavam Paschæ	
+2038-05-21	temporal	Feria Sexta infra Hebd III post Octavam Paschæ	Feria			
+2038-05-22	temporal	Sanctæ Mariæ Sabbato	Simplex			Vesp. de seq.
+2038-05-23	temporal	Dominica IV Post Pascha	Semiduplex Dominica minor	*I*		*L1 Incipit* Epístola cathólica beáti Jacóbi Apóstoli
+2038-05-24	temporal	Feria Secunda infra Hebd IV post Octavam Paschæ	Feria			
+2038-05-25	sanctoral	S. Gregorii VII Papæ et Confessoris	Duplex	Commemoratio: S. Urbanis Papæ et Martyris	Scriptura: Feria Tertia infra Hebd IV post Octavam Paschæ	
+2038-05-26	sanctoral	S. Philippi Neri Confessoris	Duplex	Commemoratio: S. Eleutherii Papæ et Martyris	Scriptura: Feria Quarta infra Hebd IV post Octavam Paschæ	
+2038-05-27	sanctoral	S. Bedæ Venerabilis Confessoris et Ecclesiæ Doctoris	Duplex	Commemoratio: S. Joannis Papæ et Martyris	Scriptura: Feria Quinta infra Hebd IV post Octavam Paschæ	
+2038-05-28	sanctoral	S. Augustini Episcopi et Confessoris	Duplex		Scriptura: Feria Sexta infra Hebd IV post Octavam Paschæ	
+2038-05-29	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: S. Mariæ Magdalenæ de Pazzis Virginis	Vesp. de seq.
+2038-05-30	temporal	Dominica V Post Pascha	Semiduplex Dominica minor	*I*	Commemoratio ad Laudes & Matutinum: S. Felicis I Papæ et Martyris	*L1 Incipit* Epístola prima beáti Petri Apóstoli Vesp. de seq.; com. de præc.
+2038-05-31	sanctoral	Beatæ Mariæ Virginis Reginæ	Duplex II. classis	Commemoratio ad Laudes & Matutinum: S. Petronillæ Virginis	Tempora: Feria Secunda in Rogationibus	*L1 propria*
+2038-06-01	sanctoral	S. Angelæ Mericiæ Virginis	Duplex		Scriptura: Feria Tertia in Rogationibus	
+2038-06-02	temporal	Feria Quarta in Rogationibus in Vigilia Ascensionis	Feria		Commemoratio: Ss. Marcellini, Petri, atque Erasmi, Episcopi, Martyrum	Vesp. de seq.
+2038-06-03	temporal	In Ascensione Domini	Duplex I. classis			
+2038-06-04	sanctoral	S. Francisci Caracciolo Confessoris	Duplex		Tempora: Feria VI post Ascensionem *I*	*L1 Incipit* Epístola secúnda beáti Petri Apóstoli ex Feria curr.
+2038-06-05	sanctoral	S. Bonifatii Episcopi et Martyris	Duplex		Scriptura: Sabbato post Ascensionem	Vesp. de seq.; com. de præc.
+2038-06-06	temporal	Dominica post Ascensionem	Semiduplex Dominica minor	*I*	Commemoratio: S. Norberti Episcopi et Confessoris	*L1 Incipit* Epístola prima beáti Joánnis Apóstoli
+2038-06-07	temporal	Feria II post Ascensionem	Feria			
+2038-06-08	temporal	Feria III post Ascensionem	Feria			
+2038-06-09	temporal	Feria IV post Ascensionem	Feria	*I*	Commemoratio: Ss. Primi et Feliciani Martyrum	*L1 Incipit* Epístola secúnda beáti Joánnis Apóstoli
+2038-06-10	sanctoral	S. Margaritæ Reginæ Viduæ	Simplex		Scriptura: Feria V infra Hebd post Ascensionem	
+2038-06-11	sanctoral	S. Barnabæ Apostoli	Duplex majus		Tempora: Feria VI infra Hebd post Ascensionem	*L1 propria*
+2038-06-12	temporal	Sabbato in Vigilia Pentecostes	Duplex	*I*		*L1 Incipit* Epístola cathólica beáti Judæ Apóstoli Vesp. de seq.
+2038-06-13	temporal	Dominica Pentecostes	Duplex I. classis			
+2038-06-14	temporal	Die II infra octavam Pentecostes	Duplex I. classis			
+2038-06-15	temporal	Die III infra octavam Pentecostes	Duplex I. classis			
+2038-06-16	temporal	Feria Quarta Quattuor Temporum Pentecostes	Duplex			
+2038-06-17	temporal	Feria Quinta infra octavam Pentecostes	Duplex			
+2038-06-18	temporal	Feria Sexta Quattuor Temporum Pentecostes	Duplex			
+2038-06-19	temporal	Sabbato Quattuor Temporum Pentecostes	Duplex			Vesp. de seq.
+2038-06-20	temporal	Dominica Sanctissimæ Trinitatis	Duplex I. classis			
+2038-06-21	sanctoral	S. Aloisii Gonzagæ Confessoris	Duplex		Tempora: Feria Secunda infra Hebd I post Octavam Pentecostes *I*	*L1 Incipit* liber primus Regum ex Feria curr.
+2038-06-22	sanctoral	S. Paulini Episcopi et Confessoris	Duplex		Scriptura: Feria Tertia infra Hebd I post Octavam Pentecostes	
+2038-06-23	temporal	Feria Quarta infra Hebd I post Octavam Pentecostes	Feria			Vesp. de seq.
+2038-06-24	temporal	Festum Sanctissimi Corporis Christi	Duplex I. classis		Transfer: In Nativitate S. Joannis Baptistæ	Vesp. de præc.; com. de seq.
+2038-06-25	sanctoral	In Nativitate S. Joannis Baptistæ	Duplex I. classis		Tempora: Feria VI infra Hebd I post Octavam Pentecostes	*L1 propria*
+2038-06-26	sanctoral	Ss. Joannis et Pauli Martyrum	Duplex		Scriptura: Sabbato infra Hebd I post Octavam Pentecostes	Vesp. de seq.; com. de præc.
+2038-06-27	temporal	Dominica II Post Pentecosten	Semiduplex Dominica minor			
+2038-06-28	sanctoral	S. Irenæi Episcopi et Martyris	Duplex		Scriptura: Feria II infra Hebd II post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2038-06-29	sanctoral	SS. Apostolorum Petri et Pauli	Duplex I. classis		Tempora: Feria III infra Hebd II post Octavam Pentecostes	*L1 propria*
+2038-06-30	sanctoral	In Commemoratione S. Pauli Apostoli	Duplex majus		Tempora: Feria IV infra Hebd II post Octavam Pentecostes	*L1 propria* Vesp. de seq.; nihil de præc.
+2038-07-01	sanctoral	Pretiosissimi Sanguinis Domini Nostri Jesu Christi	Duplex I. classis		Tempora: Feria V infra Hebd II post Octavam Pentecostes	*L1 propria* Vesp. de seq.; com. de præc.
+2038-07-02	temporal	Sacratissimi Cordis Domini Nostri Jesu Christi	Duplex I. classis			
+2038-07-03	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: S. Leonis Papæ et Confessoris	Vesp. de seq.
+2038-07-04	temporal	Dominica III Post Pentecosten	Semiduplex Dominica minor			
+2038-07-05	sanctoral	S. Antonii Mariæ Zaccaria Confessoris	Duplex		Scriptura: Feria secunda infra Hebd III post Octavam Pentecostes	
+2038-07-06	temporal	Feria tertia infra Hebd III post Octavam Pentecostes	Feria			
+2038-07-07	sanctoral	Ss. Cyrilli et Methodii Pont. et Conf.	Duplex		Scriptura: Feria quarta infra Hebd III post Octavam Pentecostes	
+2038-07-08	sanctoral	S. Elisabeth Reg. Portugaliæ Viduæ	Simplex		Scriptura: Feria quinta infra Hebd III post Octavam Pentecostes	
+2038-07-09	temporal	Feria sexta infra Hebd III post Octavam Pentecostes	Feria			
+2038-07-10	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum	Vesp. de seq.
+2038-07-11	temporal	Dominica IV Post Pentecosten	Semiduplex Dominica minor		Commemoratio ad Laudes & Matutinum: S. Pii I Papæ et Martyris	
+2038-07-12	sanctoral	S. Joannis Gualberti Abbatis	Duplex	Commemoratio: Ss. Naboris et Felicis Martyrum	Scriptura: Feria secunda infra Hebd IV post Octavam Pentecostes	
+2038-07-13	sanctoral	S. Anacleti Papæ et Martyris	Simplex		Scriptura: Feria tertia infra Hebd IV post Octavam Pentecostes	
+2038-07-14	sanctoral	S. Bonaventuræ Episcopi Confessoris et Ecclesiæ Doctoris	Duplex		Scriptura: Feria quarta infra Hebd IV post Octavam Pentecostes	
+2038-07-15	sanctoral	S. Henrici Imperatoris Confessoris	Simplex		Scriptura: Feria quinta infra Hebd IV post Octavam Pentecostes	
+2038-07-16	sanctoral	In Commemoratione Beatæ Mariæ Virginis de Monte Carmelo	Duplex majus		Tempora: Feria sexta infra Hebd IV post Octavam Pentecostes	*L1* ut in Festis Beatæ Mariæ Virginis
+2038-07-17	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: S. Alexii Confessoris	Vesp. de seq.
+2038-07-18	temporal	Dominica V Post Pentecosten	Semiduplex Dominica minor	*I*	Commemoratio: S. Camilli de Lellis Confessoris & Ss. Symphorosæ et Septem Filiorum Martyrum	*L1 Incipit* liber secúndus Regum
+2038-07-19	sanctoral	S. Vincentii a Paulo Confessoris	Duplex		Scriptura: Feria secunda infra Hebd V post Octavam Pentecostes	
+2038-07-20	sanctoral	S. Hieronymi Æmiliani Confessoris	Duplex	Commemoratio: S. Margaritæ, Virginis et Martyris	Scriptura: Feria tertia infra Hebd V post Octavam Pentecostes	
+2038-07-21	temporal	Feria quarta infra Hebd V post Octavam Pentecostes	Feria		Commemoratio: S. Praxedis Virginis	
+2038-07-22	sanctoral	S. Mariæ Magdalenæ Pœnitentis	Duplex		Tempora: Feria quinta infra Hebd V post Octavam Pentecostes	*L1 propria*
+2038-07-23	sanctoral	S. Apollinaris Episcopi et Martyris	Duplex	Commemoratio: S. Liborii Episcopi et Confessoris	Scriptura: Feria sexta infra Hebd V post Octavam Pentecostes	
+2038-07-24	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: S. Christinæ Virginis et Martyris	Vesp. de seq.; nihil de præc.
+2038-07-25	sanctoral	S. Jacobi Apostoli	Duplex II. classis	Commemoratio: S. Christophori Martyris	Commemoratio: Dominica VI Post Pentecosten	*L1* ex Communi Apostolorum Vesp. de præc.; com. de seq.
+2038-07-26	sanctoral	S. Annæ Matris B.M.V.	Duplex II. classis		Tempora: Feria secunda infra Hebd VI post Octavam Pentecostes	*L1* ex Communi non Virginum non Martyrum
+2038-07-27	temporal	Feria tertia infra Hebd VI post Octavam Pentecostes	Feria		Commemoratio: S. Pantaleonis Martyris	
+2038-07-28	sanctoral	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris	Simplex		Scriptura: Feria quarta infra Hebd VI post Octavam Pentecostes	
+2038-07-29	sanctoral	S. Marthæ Virginis	Simplex	Commemoratio: Ss. Felicis, Simplicii, Faustini et Beatricis Martyrum	Scriptura: Feria quinta infra Hebd VI post Octavam Pentecostes	
+2038-07-30	temporal	Feria sexta infra Hebd VI post Octavam Pentecostes	Feria		Commemoratio: S. Abdon et Sennen Martyrum	
+2038-07-31	sanctoral	S. Ignatii Confessoris	Duplex majus		Scriptura: Sabbato infra Hebd VI post Octavam Pentecostes	Vesp. de seq.; com. de præc.
+2038-08-01	temporal	Dominica VII Post Pentecosten I. Augusti	Semiduplex Dominica minor	*I*	Commemoratio: S. Petri ad Vincula & Ss. Martyrum Machabæorum	*L1 Incípiunt* Parábolæ Salomónis
+2038-08-02	sanctoral	S. Alfonsi Mariæ de Ligorio Episcopi Confessoris et Ecclesiæ Doctoris	Duplex	Commemoratio: S. Stephani Papæ Martyris	Scriptura: Feria secunda infra Hebd VII post Octavam Pentecostes I. Augusti	
+2038-08-03	sanctoral	De Inventione S. Stephani Protomartyris	Simplex		Tempora: Feria tertia infra Hebd VII post Octavam Pentecostes I. Augusti	*L1 propria*
+2038-08-04	sanctoral	S. Dominici Confessoris	Duplex majus		Scriptura: Feria quarta infra Hebd VII post Octavam Pentecostes I. Augusti	
+2038-08-05	sanctoral	Sanctæ Mariæ Virginis ad Nives	Duplex majus		Tempora: Feria quinta infra Hebd VII post Octavam Pentecostes I. Augusti	*L1* ut in Festis Beatæ Mariæ Virginis Vesp. de seq.; com. de præc.
+2038-08-06	sanctoral	In Transfiguratione Domini Nostri Jesu Christi	Duplex II. classis	Commemoratio ad Laudes & Matutinum: Ss. Xysti II Papæ, Felicissimi et Agapiti Martyrum	Tempora: Feria sexta infra Hebd VII post Octavam Pentecostes I. Augusti	*L1 propria*
+2038-08-07	sanctoral	S. Cajetani Confessoris	Duplex	Commemoratio: S. Donati Episcopi et Martyris	Scriptura: Sabbato infra Hebd VII post Octavam Pentecostes I. Augusti	Vesp. de seq.; com. de præc.
+2038-08-08	temporal	Dominica VIII Post Pentecosten II. Augusti	Semiduplex Dominica minor	*I*	Commemoratio ad Laudes & Matutinum: Ss. Cyriaci, Largi et Smaragdi Martyrum	*L1 Incipit* liber Ecclesiástes
+2038-08-09	sanctoral	S. Joannis Mariæ Vianney Confessoris	Duplex	Commemoratio: In Vigilia S. Laurentii Mart. & S. Romani Martyris	Scriptura: Feria secunda infra Hebd VIII post Octavam Pentecostes II. Augusti	Vesp. de seq.; com. de præc.
+2038-08-10	sanctoral	S. Laurentii Martyris	Duplex II. classis		Tempora: Feria tertia infra Hebd VIII post Octavam Pentecostes II. Augusti	*L1 propria*
+2038-08-11	temporal	Feria quarta infra Hebd VIII post Octavam Pentecostes II. Augusti	Feria		Commemoratio: Ss. Tiburtii et Susannæ Virginis, Martyrum	
+2038-08-12	sanctoral	S. Claræ Virginis	Duplex		Scriptura: Feria quinta infra Hebd VIII post Octavam Pentecostes II. Augusti	
+2038-08-13	temporal	Feria sexta infra Hebd VIII post Octavam Pentecostes II. Augusti	Feria		Commemoratio: Ss. Hippolyti et Cassiani Martyrum	
+2038-08-14	sanctoral	In Vigilia Assumptionis B.M.V.	Simplex	Commemoratio: S. Eusebii Confessoris	Tempora: Sabbato infra Hebd VIII post Octavam Pentecostes II. Augusti	*L1 Homilia* Vesp. de seq.; nihil de præc.
+2038-08-15	sanctoral	In Assumptione Beatæ Mariæ Virginis	Duplex I. classis			*L1 propria* Vesp. de præc.; nihil de seq.
+2038-08-16	sanctoral	S. Joachim Confessoris, Patris B. M. V.	Duplex II. classis		Tempora: Feria secunda infra Hebd IX post Octavam Pentecostes III. Augusti	*L1* ex Communi Confessoris non pontificis
+2038-08-17	sanctoral	S. Hyacinthi Confessoris	Duplex		Tempora: Feria tertia infra Hebd IX post Octavam Pentecostes III. Augusti	*L1 Incipit* liber Sapiéntiæ e Dominica III. Augusti
+2038-08-18	temporal	Feria quarta infra Hebd IX post Octavam Pentecostes III. Augusti	Feria		Commemoratio: S. Agapiti Martyris	
+2038-08-19	sanctoral	S. Joannis Eudes Confessoris	Duplex		Scriptura: Feria quinta infra Hebd IX post Octavam Pentecostes III. Augusti	
+2038-08-20	sanctoral	S. Bernardi Abbatis et Ecclesiæ Doctoris	Duplex		Scriptura: Feria sexta infra Hebd IX post Octavam Pentecostes III. Augusti	
+2038-08-21	sanctoral	S. Joannæ Franciscæ Frémiot de Chantal Viduæ	Duplex		Scriptura: Sabbato secunda infra Hebd IX post Octavam Pentecostes III. Augusti	Vesp. de seq.; com. de præc.
+2038-08-22	sanctoral	Immaculati Cordis Beatæ Mariæ Virginis	Duplex II. classis	Commemoratio: Ss. Timothei, Hippolyti et Symphoriani Martyres	Commemoratio: Dominica X Post Pentecosten IV. Augusti *I*	*L1* ut in Festis Beatæ Mariæ Virginis
+2038-08-23	sanctoral	S. Philippi Benitii Confessoris	Duplex		Scriptura: Feria secunda infra Hebd X post Octavam Pentecostes IV. Augusti	Vesp. de seq.; com. de præc.
+2038-08-24	sanctoral	S. Bartholomæi Apostoli	Duplex II. classis		Tempora: Feria tertia infra Hebd X post Octavam Pentecostes IV. Augusti	*L1* ex Communi Apostolorum
+2038-08-25	sanctoral	S. Ludovici Regis Franciæ Confessoris	Simplex		Scriptura: Feria quarta infra Hebd X post Octavam Pentecostes IV. Augusti	
+2038-08-26	temporal	Feria quinta infra Hebd X post Octavam Pentecostes IV. Augusti	Feria		Commemoratio: S. Zephyrini Papæ et Martyris	
+2038-08-27	sanctoral	S. Josephi Calasanctii Confessoris	Duplex		Scriptura: Feria sexta infra Hebd X post Octavam Pentecostes IV. Augusti	
+2038-08-28	sanctoral	S. Augustini Episcopi et Confessoris et Ecclesiæ Doctoris	Duplex	Commemoratio: S. Hermetis Martyris	Scriptura: Sabbato infra Hebd X post Octavam Pentecostes IV. Augusti	Vesp. de seq.; com. de præc.
+2038-08-29	temporal	Dominica XI Post Pentecosten I. Septembris	Semiduplex Dominica minor	*I*	Commemoratio: In Decollatione S. Joannis Baptistæ & S. Sabinæ Martyris	*L1 Incipit* liber Job
+2038-08-30	sanctoral	S. Rosæ a Sancta Maria Limanæ Virginis	Duplex	Commemoratio: Ss. Felicis et Adaucti Martyrum	Scriptura: Feria secunda infra Hebd XI post Octavam Pentecostes I. Septembris	
+2038-08-31	sanctoral	S. Raymundi Nonnati Confessoris	Duplex		Scriptura: Feria tertia infra Hebd XI post Octavam Pentecostes I. Septembris	
+2038-09-01	temporal	Feria quarta infra Hebd XI post Octavam Pentecostes I. Septembris	Feria		Commemoratio: S. Ægidii Abbatis & Ss. Duodecim Fratrum Mártyrum	
+2038-09-02	sanctoral	S. Stephani Hungariæ Regis Confessoris	Simplex		Scriptura: Feria quinta infra Hebd XI post Octavam Pentecostes I. Septembris	
+2038-09-03	sanctoral	S. Pii X Papæ Confessoris	Duplex		Scriptura: Feria sexta infra Hebd XI post Octavam Pentecostes I. Septembris	
+2038-09-04	temporal	Sanctæ Mariæ Sabbato	Simplex			Vesp. de seq.
+2038-09-05	temporal	Dominica XII Post Pentecosten II. Septembris	Semiduplex Dominica minor		Commemoratio ad Laudes & Matutinum: S. Laurentii Justiniani Episcopi et Confessoris	
+2038-09-06	temporal	Feria secunda infra Hebd XII post Octavam Pentecostes II. Septembris	Feria			
+2038-09-07	temporal	Feria Tertia infra Hebd XII post Octavam Pentecostes II. Septembris	Feria			Vesp. de seq.; nihil de præc.
+2038-09-08	sanctoral	In Nativitate Beatæ Mariæ Virginis	Duplex II. classis	Commemoratio ad Laudes & Matutinum: S. Hadriani Martyris	Tempora: Feria Quarta infra Hebd XII post Octavam Pentecostes II. Septembris	*L1 propria*
+2038-09-09	temporal	Feria Quinta infra Hebd XII post Octavam Pentecostes II. Septembris	Feria		Commemoratio: S. Gorgonii Martyris	
+2038-09-10	sanctoral	S. Nicolai de Tolentino Confessoris	Duplex		Scriptura: Feria Sexta infra Hebd XII post Octavam Pentecostes II. Septembris	
+2038-09-11	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: Ss. Proti et Hyacinthi Martyrum	Vesp. de seq.
+2038-09-12	temporal	Dominica XIII Post Pentecosten III. Septembris	Semiduplex Dominica minor	*I*	Commemoratio: S. Nominis Beatæ Mariæ Virginis	*L1 Incipit* liber Tobíæ
+2038-09-13	temporal	Feria Secunda infra Hebd XIII post Octavam Pentecostes III. Septembris	Feria			
+2038-09-14	sanctoral	In Exaltatione Sanctæ Crucis	Duplex majus		Tempora: Feria Tertia infra Hebd XIII post Octavam Pentecostes III. Septembris	*L1 propria* Vesp. de seq.; com. de præc.
+2038-09-15	sanctoral	Septem Dolorum Beatæ Mariæ Virginis	Duplex II. classis	Commemoratio: S. Nicomedis Martyris	Commemoratio ad Laudes tantum: Feria Quarta Quattuor Temporum Septembris	*L1 propria*
+2038-09-16	sanctoral	Ss. Cornelii Papæ et Cypriani Episcopi, Martyrum	Simplex	Commemoratio: Ss. Euphemiæ, Luciæ et Geminiani Martyrum	Scriptura: Feria Quinta infra Hebd XIII post Octavam Pentecostes III. Septembris	
+2038-09-17	sanctoral	Impressionis Stigmatum S. Francisci	Duplex		Commemoratio ad Laudes tantum: Feria Sexta Quattuor Temporum Septembris	*L1 propria*
+2038-09-18	sanctoral	S. Josephi de Cupertino Confessoris	Duplex		Commemoratio ad Laudes tantum: Sabbato Quattuor Temporum Septembris	*L1 propria* Vesp. de seq.; com. de præc.
+2038-09-19	temporal	Dominica XIV Post Pentecosten IV. Septembris	Semiduplex Dominica minor	*I*	Commemoratio: S. Januarii Episcopi et Sociorum Martyrum	*L1 Incipit* liber Judith
+2038-09-20	sanctoral	Ss. Eustachii et Sociorum Martyrum	Duplex		Scriptura: Feria Secunda infra Hebd XIV post Octavam Pentecostes IV. Septembris	Vesp. de seq.; com. de præc.
+2038-09-21	sanctoral	S. Matthæi Apostoli et Evangelistæ	Duplex II. classis		Tempora: Feria Tertia infra Hebd XIV post Octavam Pentecostes IV. Septembris	*L1* ex Communi Evangelistarum
+2038-09-22	sanctoral	S. Thomæ de Villanova Episcopi et Confessoris	Duplex	Commemoratio: Ss. Mauritii et Sociorum Martyrum	Scriptura: Feria Quarta infra Hebd XIV post Octavam Pentecostes IV. Septembris	
+2038-09-23	sanctoral	S. Lini Papæ et Martyris	Simplex	Commemoratio: S. Theclæ Virginis et Martyris	Scriptura: Feria Quinta infra Hebd XIV post Octavam Pentecostes IV. Septembris	
+2038-09-24	sanctoral	Beatæ Mariæ Virginis de Mercede	Duplex majus		Tempora: Feria Sexta infra Hebd XIV post Octavam Pentecostes IV. Septembris	*L1* ut in Festis Beatæ Mariæ Virginis
+2038-09-25	temporal	Sanctæ Mariæ Sabbato	Simplex			Vesp. de seq.
+2038-09-26	temporal	Dominica XV Post Pentecosten V. Septembris	Semiduplex Dominica minor	*I*	Commemoratio ad Laudes & Matutinum: Ss. Cypriani et Justinæ Virginis, Martyrum	*L1 Incipit* liber Esther
+2038-09-27	sanctoral	Ss. Cosmæ et Damiani Martyrum	Simplex		Scriptura: Feria Secunda infra Hebd XV post Octavam Pentecostes V. Septembris	
+2038-09-28	sanctoral	S. Wenceslai Ducis et Martyris	Simplex		Scriptura: Feria Tertia infra Hebd XV post Octavam Pentecostes V. Septembris	Vesp. de seq.; nihil de præc.
+2038-09-29	sanctoral	In Dedicatione S. Michaëlis Archangelis	Duplex I. classis		Tempora: Feria Quarta infra Hebd XV post Octavam Pentecostes V. Septembris	*L1 propria*
+2038-09-30	sanctoral	S. Hieronymi Presbyteris Confessoris et Ecclesiæ Doctoris	Duplex		Scriptura: Feria Quinta infra Hebd XV post Octavam Pentecostes V. Septembris	
+2038-10-01	temporal	Feria Sexta infra Hebd XV post Octavam Pentecostes V. Septembris	Feria		Commemoratio: S. Remigii Episcopi et Confessoris	
+2038-10-02	sanctoral	Ss. Angelorum Custodum	Duplex majus		Tempora: Sabbato infra Hebd XV post Octavam Pentecostes V. Septembris	*L1 propria* Vesp. de seq.; com. de præc.
+2038-10-03	temporal	Dominica XVI Post Pentecosten I. Octobris	Semiduplex Dominica minor	*I*	Commemoratio: S. Theresiæ a Jesu Infante Virginis	*L1 Incipit* liber primus Machabæórum
+2038-10-04	sanctoral	S. Francisci Confessoris	Duplex majus		Scriptura: Feria Secunda infra Hebd XVI post Octavam Pentecostes I. Octobris	
+2038-10-05	temporal	Feria Tertia infra Hebd XVI post Octavam Pentecostes I. Octobris	Feria		Commemoratio: Ss. Placidi et Sociorum Martyrum	
+2038-10-06	sanctoral	S. Brunonis Confessoris	Duplex		Scriptura: Feria Quarta infra Hebd XVI post Octavam Pentecostes I. Octobris	Vesp. de seq.; com. de præc.
+2038-10-07	sanctoral	Sacratissimi Rosarii Beatæ Mariæ Virginis	Duplex II. classis	Commemoratio ad Laudes & Matutinum: S. Marci Papæ Confessoris & Ss. Sergii, Bacchi, Marcelli et Apulei Martyrum	Tempora: Feria Quinta infra Hebd XVI post Octavam Pentecostes I. Octobris	*L1 propria*
+2038-10-08	sanctoral	S. Birgittæ Viduæ	Duplex		Scriptura: Feria Sexta infra Hebd XVI post Octavam Pentecostes I. Octobris	
+2038-10-09	sanctoral	S. Joannis Leonardi Confessoris	Duplex	Commemoratio: Ss. Dionysii Epíscopi, Rustici et Eleutherii Martyrum	Scriptura: Sabbato infra Hebd XVI post Octavam Pentecostes I. Octobris	Vesp. de seq.; com. de præc.
+2038-10-10	temporal	Dominica XVII Post Pentecosten II. Octobris	Semiduplex Dominica minor		Commemoratio ad Laudes & Matutinum: S. Francisci Borgiæ Confessoris	Vesp. de seq.; com. de præc.
+2038-10-11	sanctoral	Maternitatis Beatæ Mariæ Virginis	Duplex II. classis		Tempora: Feria Secunda infra Hebd XVII post Octavam Pentecostes II. Octobris	*L1 propria*
+2038-10-12	temporal	Feria Tertia infra Hebd XVII post Octavam Pentecostes II. Octobris	Feria			
+2038-10-13	sanctoral	S. Eduardi Regis Confessoris	Simplex		Scriptura: Feria Quarta infra Hebd XVII post Octavam Pentecostes II. Octobris	
+2038-10-14	sanctoral	S. Callisti Papæ et Martyris	Duplex		Scriptura: Feria Quinta infra Hebd XVII post Octavam Pentecostes II. Octobris	
+2038-10-15	sanctoral	S. Teresiæ Virginis	Duplex		Scriptura: Feria Sexta infra Hebd XVII post Octavam Pentecostes II. Octobris	
+2038-10-16	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: S. Hedwigis Viduæ	Vesp. de seq.
+2038-10-17	temporal	Dominica XVIII Post Pentecosten III. Octobris	Semiduplex Dominica minor		Commemoratio: S. Margaritæ Mariæ Alacoque Virginis	Vesp. de seq.; com. de præc.
+2038-10-18	sanctoral	S. Lucæ Evangelistæ	Duplex II. classis		Tempora: Feria Secunda infra Hebd XVIII post Octavam Pentecostes III. Octobris	*L1* ex Communi Evangelistarum
+2038-10-19	sanctoral	S. Petri de Alcantara Confessoris	Duplex		Scriptura: Feria Tertia infra Hebd XVIII post Octavam Pentecostes III. Octobris	
+2038-10-20	sanctoral	S. Joannis Cantii Confessoris	Duplex		Scriptura: Feria Quarta infra Hebd XVIII post Octavam Pentecostes III. Octobris	
+2038-10-21	temporal	Feria Quinta infra Hebd XVIII post Octavam Pentecostes III. Octobris	Feria		Commemoratio: S. Hilarionis Abbatis & Ss. Ursulæ et Sociarum Virg. et Mart.	
+2038-10-22	temporal	Feria Sexta infra Hebd XVIII post Octavam Pentecostes III. Octobris	Feria			
+2038-10-23	temporal	Sanctæ Mariæ Sabbato	Simplex			Vesp. de seq.
+2038-10-24	temporal	Dominica XIX Post Pentecosten IV. Octobris	Semiduplex Dominica minor	*I*	Commemoratio: S. Raphaëlis Archangeli	*L1 Incipit* liber secúndus Machabæórum
+2038-10-25	temporal	Feria Secunda infra Hebd XIX post Octavam Pentecostes IV. Octobris	Feria		Commemoratio: Ss. Chrysanthi et Dariæ Martyrum	
+2038-10-26	sanctoral	S. Evaristi Papæ et Martyris	Simplex		Scriptura: Feria Tertia infra Hebd XIX post Octavam Pentecostes IV. Octobris	
+2038-10-27	temporal	Feria Quarta infra Hebd XIX post Octavam Pentecostes IV. Octobris	Feria			Vesp. de seq.; nihil de præc.
+2038-10-28	sanctoral	Ss. Simonis et Judæ Apostolorum	Duplex II. classis		Tempora: Feria Quinta infra Hebd XIX post Octavam Pentecostes IV. Octobris	*L1 propria*
+2038-10-29	temporal	Feria Sexta infra Hebd XIX post Octavam Pentecostes IV. Octobris	Feria			*L1* De libro secúndo Machabæórum e Feria Secunda post Dominicam V. Octobris
+2038-10-30	temporal	Sanctæ Mariæ Sabbato	Simplex			Vesp. de seq.; nihil de præc.
+2038-10-31	sanctoral	Domini Nostri Jesu Christi Regis	Duplex I. classis		Commemoratio: Dominica XX Post Pentecosten I. Novembris *I*	*L1 propria* Vesp. de præc.; com. de seq.
+2038-11-01	sanctoral	Omnium Sanctorum	Duplex I. classis		Tempora: Feria Secunda infra Hebd XX post Octavam Pentecostes I. Novembris	*L1 propria*
+2038-11-02	sanctoral	In Commemoratione Omnium Fidelium Defunctorum	Duplex		Tempora: Feria Tertia infra Hebd XX post Octavam Pentecostes I. Novembris	*L1 propria*
+2038-11-03	temporal	Feria Quarta infra Hebd XX post Octavam Pentecostes I. Novembris	Feria			*L1 Incipit* liber Ezechiélis Prophétæ e Dominica I. Novembris
+2038-11-04	sanctoral	S. Caroli Episcopi et Confessoris	Duplex	Commemoratio: Ss. Vitalis et Agricolæ, Martyrum	Scriptura: Feria Quinta infra Hebd XX post Octavam Pentecostes I. Novembris	
+2038-11-05	temporal	Feria Sexta infra Hebd XX post Octavam Pentecostes I. Novembris	Feria			
+2038-11-06	temporal	Sanctæ Mariæ Sabbato	Simplex			Vesp. de seq.
+2038-11-07	temporal	Dominica XXI Post Pentecosten III. Novembris	Semiduplex Dominica minor	*I*		*L1 Incipit* liber Daniélis Prophétæ
+2038-11-08	temporal	Feria Secunda infra Hebd XXI post Octavam Pentecostes III. Novembris	Feria		Commemoratio: Ss. Quatuor Coronatorum Martyrum	Vesp. de seq.; nihil de præc.
+2038-11-09	sanctoral	In Dedicatione Archibasilicæ Ss. Salvatoris	Duplex II. classis	Commemoratio ad Laudes & Matutinum: S. Theodori Martyris	Tempora: Feria Tertia infra Hebd XXI post Octavam Pentecostes III. Novembris	*L1 propria*
+2038-11-10	sanctoral	S. Andreæ Avellini Confessoris	Duplex	Commemoratio: Ss. Tryphonis, Respicii, et Nymphæ Virg., Martyrum	Scriptura: Feria Quarta infra Hebd XXI post Octavam Pentecostes III. Novembris	
+2038-11-11	sanctoral	S. Martini Episcopi et Confessoris	Duplex	Commemoratio: S. Mennæ Martyris	Tempora: Feria Quinta infra Hebd XXI post Octavam Pentecostes III. Novembris	*L1 propria*
+2038-11-12	sanctoral	S. Martini I Papæ et Martyris	Simplex		Scriptura: Feria Sexta infra Hebd XXI post Octavam Pentecostes III. Novembris	
+2038-11-13	temporal	Sanctæ Mariæ Sabbato	Simplex		Commemoratio: S. Didaci Confessoris	Vesp. de seq.
+2038-11-14	temporal	Dominica XXII Post Pentecosten IV. Novembris	Semiduplex Dominica minor	*I*	Commemoratio: S. Josaphat Episcopi et Martyris	*L1 Incipit* liber Osée Prophétæ
+2038-11-15	sanctoral	S. Alberti Magni Episcopi Confessoris et Ecclesiæ Doctoris	Duplex		Scriptura: Feria Secunda infra Hebd XXII post Octavam Pentecostes IV. Novembris	
+2038-11-16	sanctoral	S. Gertrudis Virginis	Duplex		Tempora: Feria Tertia infra Hebd XXII post Octavam Pentecostes IV. Novembris *I*	*L1 Incipit* Joël Prophéta ex Feria curr.
+2038-11-17	sanctoral	S. Gregorii Thaumaturgi Episcopi et Confessoris	Simplex		Scriptura: Feria Quarta infra Hebd XXII post Octavam Pentecostes IV. Novembris	
+2038-11-18	sanctoral	In Dedicatione Basilicarum Ss. Apostolorum Petri et Pauli	Duplex majus		Tempora: Feria Quinta infra Hebd XXII post Octavam Pentecostes IV. Novembris *I*	*L1 propria*
+2038-11-19	sanctoral	S. Elisabeth Viduæ	Duplex	Commemoratio: S. Pontiani Papæ et Martyris	Tempora: Feria Sexta infra Hebd XXII post Octavam Pentecostes IV. Novembris *I*	*L1 Incipit* Amos Prophéta ex heri *L2 Incipit* Abdías Prophéta ex Feria curr.
+2038-11-20	sanctoral	S. Felicis de Valois Confessoris	Duplex		Tempora: Sabbato infra Hebd XXII post Octavam Pentecostes IV. Novembris *I*	*L1 Incipit* Jonas Prophéta ex Sabbato curr. Vesp. de seq.; com. de præc.
+2038-11-21	temporal	Dominica XXIV et Ultima Post Pentecosten V. Novembris	Semiduplex Dominica minor	*I*	Commemoratio: In Præsentatione Beatæ Mariæ Virginis	*L1 Incipit* Michǽas Prophéta
+2038-11-22	sanctoral	S. Cæciliæ Virginis et Martyris	Duplex		Tempora: Feria Secunda infra Hebd XXIV post Octavam Pentecostes V. Novembris *I*	*L1* ex Communi Unius Virginis et Martyris
+2038-11-23	sanctoral	S. Clementis Papæ et Martyris	Duplex	Commemoratio: S. Felicitatis Martyris	Tempora: Feria Tertia infra Hebd XXIV post Octavam Pentecostes V. Novembris *I*	*L1 Incipit* Nahum Prophéta ex heri *L2 Incipit* Hábacuc Prophéta ex Feria curr.
+2038-11-24	sanctoral	S. Joannis a Cruce Confessoris et Ecclesiæ Doctoris	Duplex	Commemoratio: S. Chrysogoni Martyris	Tempora: Feria Quarta infra Hebd XXIV post Octavam Pentecostes V. Novembris *I*	*L1 Incipit* Sophonías Prophéta ex Feria curr.
+2038-11-25	sanctoral	S. Catharinæ Virginis et Martyris	Duplex		Tempora: Feria Quinta infra Hebd XXIV post Octavam Pentecostes V. Novembris *I*	*L1 Incipit* Aggǽus Prophéta ex Feria curr.
+2038-11-26	sanctoral	S. Silvestri Abbatis	Duplex	Commemoratio: S. Petri Alexandrini Episcopi et Martyris	Tempora: Feria Sexta infra Hebd XXIV post Octavam Pentecostes V. Novembris *I*	*L1 Incipit* Zacharías Prophéta ex Feria curr.
+2038-11-27	temporal	Sanctæ Mariæ Sabbato	Simplex	*I*		*L1 Incipit* Malachías Prophéta Vesp. de seq.
+2038-11-28	temporal	Dominica I Adventus	Semiduplex Dominica I. classis	*I*		*L1 Incipit* liber Isaíæ Prophétæ
+2038-11-29	temporal	Feria II infra Hebd I Adventus	Feria major		Commemoratio: S. Saturnini Martyris	Vesp. de seq.; com. de præc.
+2038-11-30	sanctoral	S. Andreæ Apostoli	Duplex II. classis		Commemoratio: Feria III infra Hebd I Adventus	*L1 propria*
+2038-12-01	temporal	Feria IV infra Hebd I Adventus	Feria major			
+2038-12-02	temporal	Feria V infra Hebd I Adventus	Feria major		Commemoratio: S. Bibianæ Virginis et Martyris	
+2038-12-03	sanctoral	S. Francisci Xaverii Confessoris	Duplex majus		Commemoratio: Feria VI infra Hebd I Adventus	
+2038-12-04	sanctoral	S. Petri Chrysologi Episcopi Confessoris et Ecclesiæ Doctoris	Duplex	Commemoratio: S. Barbaræ Virginis et Martyris	Commemoratio: Sabbato infra Hebd I Adventus	Vesp. de seq.; com. de præc.
+2038-12-05	temporal	Dominica II Adventus	Semiduplex Dominica II. classis		Commemoratio: S. Sabbæ Abbatis	
+2038-12-06	sanctoral	S. Nicolai Episcopi et Confessoris	Duplex		Commemoratio: Feria II infra Hebd II Adventus	
+2038-12-07	sanctoral	S. Ambrosii Episcopi Confessoris et Ecclesiæ Doctoris	Duplex		Commemoratio: Feria III infra Hebd II Adventus	Vesp. de seq.; com. de off. priv. tantum
+2038-12-08	sanctoral	In Conceptione Immaculata Beatæ Mariæ Virginis	Duplex I. classis		Commemoratio: Feria IV infra Hebd II Adventus	*L1 propria*
+2038-12-09	temporal	Feria V infra Hebd II Adventus	Feria major			
+2038-12-10	temporal	Feria VI infra Hebd II Adventus	Feria major		Commemoratio: S. Melchiadis Papæ et Martyris	
+2038-12-11	temporal	Sabbato infra Hebd II Adventus	Feria major		Commemoratio: S. Damasi Papæ et Confessoris	Vesp. de seq.
+2038-12-12	temporal	Dominica III Adventus	Semiduplex Dominica II. classis			
+2038-12-13	sanctoral	S. Luciæ Virginis et Martyris	Duplex		Commemoratio: Feria II infra Hebd III Adventus	
+2038-12-14	temporal	Feria III infra Hebd III Adventus	Feria major			
+2038-12-15	temporal	Feria IV Quattuor Temporum in Adventu	Feria major			
+2038-12-16	temporal	Feria V infra Hebd III Adventus	Feria major		Commemoratio: S. Eusebii Episcopi et Martyris	
+2038-12-17	temporal	Feria VI Quattuor Temporum in Adventu	Feria major			
+2038-12-18	temporal	Sabbato Quattuor Temporum in Adventu	Feria major			Vesp. de seq.
+2038-12-19	temporal	Dominica IV Adventus	Semiduplex Dominica II. classis			
+2038-12-20	temporal	Feria II infra Hebd IV Adventus	Feria major			Vesp. de seq.; com. de præc.
+2038-12-21	sanctoral	S. Thomæ Apostoli	Duplex II. classis		Commemoratio: Feria III infra Hebd IV Adventus	*L1* ex Communi Apostolorum
+2038-12-22	temporal	Feria IV infra Hebd IV Adventus	Feria major			
+2038-12-23	temporal	Feria V infra Hebd IV Adventus	Feria major			
+2038-12-24	temporal	In Vigilia Nativitatis Domini	Duplex I. classis		Commemoratio: Feria VI infra Hebd IV Adventus	*L1 Homilia* Vesp. de seq.; nihil de præc.
+2038-12-25	temporal	In Nativitate Domini	Duplex I. classis			*L1 propria* Vesp. de præc.; com. de seq.
+2038-12-26	temporal	S. Stephani Protomartyris	Duplex II. classis		Commemoratio: Dominica Infra Octavam Nativitatis	*L1 propria* Vesp. de præc.; com. de seq.
+2038-12-27	temporal	S. Joannis Apostoli et Evangelistæ	Duplex II. classis		Commemoratio: Diei III infra Octavam Nativitatis	*L1 propria* Vesp. de præc.; com. de seq.
+2038-12-28	temporal	Ss. Innocentium	Duplex II. classis		Commemoratio: Diei IV infra Octavam Nativitatis	*L1 propria*
+2038-12-29	temporal	S. Thomæ Cantuariensis Episcopi et Martyris	Duplex	*I*	Commemoratio: Diei V infra Octavam Nativitatis	*L1 Incipit* Epístola beáti Pauli Apóstoli ad Romános
+2038-12-30	temporal	Diei VI infra Octavam Nativitatis	Feria major			
+2038-12-31	temporal	S. Silvestri Papæ et Confessoris	Duplex		Commemoratio: Diei VII infra Octavam Nativitatis	Vesp. de seq.; nihil de præc.

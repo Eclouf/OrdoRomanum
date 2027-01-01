@@ -1,17 +1,17 @@
-#title: 1e Dimanche après la Pentecôte
-#degree: 2
+#title: Fête de la Très Sainte Trinité
+#degree: 1
 #category:
-#occ: D2
-#con: D2
+#occ: D1
+#con: D1
 #rank:
 #type: Temporal
-#color: 2
+#color: 0
 
 #office:
     ##common: per Annunm
     ##matins:
     ##laudes:
-    ##prime: Psaume 117
+    ##prime: Psaume 53
     ##terce:
     ##sext:
     ##none:

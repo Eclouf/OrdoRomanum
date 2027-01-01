@@ -1,15 +1,15 @@
-#title: Saints Placide et ses Compagnons, Martyrs
+#title: Férie
 #date: 
     ##day: 5
     ##month: 10
-#degree: 2
+#degree: 4
 #category: 15
-#occ: F3
-#con: F3
+#occ: f4
+#con: f4
 #rank: 
 #rank: 
-#type: Sanctoral
-#color: 1
+#type: Temporal
+#color:
 
 
 #martirologe:
@@ -28,7 +28,7 @@ Le même jour, saint Attilan, évêque de Zamora, dont le nom fut compté parmi 
 #office: 
     ##common: 
     ##matins: 
-    ##laudes: Mémoire: Saints Placide et ses Compagnons, Martyrs
+    ##laudes: Commémoration: Saints Placide et ses Compagnons, Martyrs
     ##prime: 
     ##terce: 
     ##sext: 

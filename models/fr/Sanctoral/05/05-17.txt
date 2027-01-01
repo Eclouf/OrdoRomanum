@@ -6,11 +6,15 @@
 #category: 15
 #rank: 3
 #type: Sanctoral
-#color: 
+#color: 0
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Villareal, en Espagne, saint Pascal Baylon, de l’Ordre des Frères Mineurs, Confesseur, homme d’une innocence et d’une pénitence admirables. Le pape Léon XIII l’a déclaré patron céleste des congrès eucharistiques et des confréries du Très Saint Sacrement.
+À Nyon, en Gaule (aujourd’hui en Suisse), les saints Herade, Paul, Aquilin et deux autres martyrs.
+À Chalcédoine, les saints Martyrs Solocane et ses compagnons soldats, sous l’empereur Maximien.
+À Alexandrie, les saints Martyrs Adrion, Victor et Basilla.
+Le même jour, sainte Restitute, Vierge et Martyre. Sous l’empereur Valérien, elle fut tourmentée de bien des manières en Afrique par le juge Procule, puis exposée sur la mer dans une barque pleine de poix et d’étoupes pour être brûlée au milieu des eaux. Mais quand on y eut mis le feu, les flammes se retournèrent contre ceux qui les avaient allumées, et Restitute, en priant, rendit son âme à Dieu. Son corps, avec la barque, aborda miraculeusement à l’île d’Enaria (aujourd’hui Ischia), près de Naples, en Campanie, et les Chrétiens le reçurent avec de grandes marques de piété. Dans la suite, Constantin le Grand fit bâtir à Naples une basilique en son honneur.
 
 
 #office: 

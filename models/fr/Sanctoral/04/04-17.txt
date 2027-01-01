@@ -1,16 +1,24 @@
-#title: Jeudi Saint
+#title: Férie
 #date: 
     ##day: 17
     ##month: 4
-#degree: 1
+#degree: 4
 #category: 
-#rank: 1
+#rank: 4
 #type: Temporal
 #color: 
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Rome, saint Anicet, Pape et Martyr, qui, durant la persécution de Marc Aurèle Antonin et de Lucius Verus, reçut la palme du martyre.
+À Cordoue, en Espagne, les saints Martyrs Élie, Prêtre, Paul et Isidore, Moines, qui, pendant la persécution des Arabes, furent mis à mort pour avoir professé la foi chrétienne.
+À Antioche, les saints Martyrs Pierre, Diacre, et Hermogène, son serviteur.
+En Afrique, l’anniversaire du bienheureux Mappalique, Martyr. Ainsi que le rapporte saint Cyprien, dans sa lettre aux martyrs et aux confesseurs, ce Chrétien obtint avec plusieurs autres la couronne du martyre.
+Dans la même contrée, les saints Martyrs Fortunat et Marcien.
+À Vienne, en France, saint Pantagathe, Évêque.
+À Tortone, saint Innocent, Évêque et Confesseur.
+À Cîteaux, en France, saint Étienne, Abbé, qui habita le premier cette solitude, et eut la joie d’y recevoir saint Bernard avec ses compagnons.
+Au monastère de la Chaise-Dieu, diocèse de Clermont, en France, saint Robert, Confesseur. Il fut le fondateur et le premier Abbé de ce monastère.
 
 
 #office: 
@@ -27,7 +35,7 @@
 
 #messe: 
     ##commemoration: Saint Anicet, Pape et Martyr
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:

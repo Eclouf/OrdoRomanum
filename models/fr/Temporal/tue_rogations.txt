@@ -1,9 +1,11 @@
-#title: 
-#degree: 
+#title: Mardi des Rogations
+#degree: 4
 #category: 
+#occ: f4
+#con: f4
 #rank: 
 #type: Temporal
-#color: 
+#color: 3
 
 #office: 
     ##common: 

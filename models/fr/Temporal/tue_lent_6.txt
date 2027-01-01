@@ -1,8 +1,8 @@
-#title: Mardi de la 6e semaine de Carême
-#degree: 3
+#title: Mardi Saint
+#degree: 1
 #category:
-#occ: f3
-#con: f3
+#occ: f1
+#con: f1
 #rank:
 #type: Temporal
 #color: 3
@@ -23,6 +23,6 @@
     ##commemoration:
     ##gloria:
     ##credo:
-    ##preface: du Carême
+    ##preface: de la Sainte Croix
 
 #notes:

@@ -1,8 +1,8 @@
-#title: Très Saint Nom de Jésus
+#title: Férie
 #date: 
     ##day: 5
     ##month: 1
-#degree: 2
+#degree: 4
 #category: 
 #rank:
 #type: Temporal
@@ -31,11 +31,11 @@ Le même jour, la sainte vierge Apollinaire (vers l'an 440).
     ##compline: du dimanche, ton de l'Epiphanie.
 
 
-#messe: In nomine Jesu
+#messe:
     ##commemoration: Saint Télesphore
-    ##gloria: oui
-    ##credo: oui
-    ##preface: de la Nativité.
+    ##gloria:
+    ##credo:
+    ##preface:
     
 #notes:
 

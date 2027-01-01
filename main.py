@@ -1,19 +1,44 @@
 # -*- encoding:utf-8 -*-
-from views.GUI.app import TogaApp
+"""
+    Ordo Romanum.
+
+    python main.py          application dans sa fenêtre
+    python main.py --web    même interface dans le navigateur
+"""
+import argparse
+import threading
+import webbrowser
 
 
-"""
-    Main class. Responsible for running the application.
-    @staticmethod: indicates that the method can be executed without instantiating the class
-"""
-class Main:
-    @staticmethod
-    def run():
+def ouvrir_dans_le_navigateur(port: int) -> None:
+    from views.web import serveur
+    server, adresse = serveur.demarrer(port)
+    print(f'Ordo Romanum : {adresse}  (Ctrl+C pour arrêter)')
+    webbrowser.open(adresse)
+    try:
+        threading.Event().wait()
+    except KeyboardInterrupt:
+        server.shutdown()
+
+
+def main() -> None:
+    from views.web.serveur import PORT
+    parser = argparse.ArgumentParser(description='Ordo Romanum')
+    parser.add_argument('--web', action='store_true', help='ouvrir dans le navigateur')
+    parser.add_argument('--port', type=int, default=PORT, help='port du serveur local, avec --web')
+    args = parser.parse_args()
+    if not args.web:
         try:
-            guiApp = TogaApp("Ordo Romanum", "com.eclouf.ordoromanum")
-            guiApp.main_loop()
+            from views.GUI.app import OrdoApp
+            app = OrdoApp()
         except Exception as e:
-            print(str(e))
+            # Toga absent, ou pas d'écran
+            print(f'Fenêtre indisponible ({e}) : ouverture dans le navigateur.')
+        else:
+            app.main_loop()
+            return
+    ouvrir_dans_le_navigateur(args.port)
+
 
 if __name__ == '__main__':
-    Main.run()
+    main()

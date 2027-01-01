@@ -1,0 +1,28 @@
+#title: Mardi de la quatrième semaine de l'Avent
+#degree: 2
+#category:
+#occ: f2
+#con: f2
+#rank:
+#type: Temporal
+#color: 3
+
+#office:
+    ##common:
+    ##matins:
+    ##laudes:
+    ##prime:
+    ##terce:
+    ##sext:
+    ##none:
+    ##vespers:
+    ##compline:
+
+
+#messe:
+    ##commemoration:
+    ##gloria:
+    ##credo:
+    ##preface:
+
+#notes:

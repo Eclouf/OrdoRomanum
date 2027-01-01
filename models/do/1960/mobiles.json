@@ -1,0 +1,8 @@
+{
+"Sancti/02-02-quadp": {"source": "Sancti/02-02-quadp", "titre": "Purification de la Bienheureuse Vierge Marie", "titre_latin": "In Purificatione Beatæ Mariæ Virginis", "rang": "Duplex 2 class", "valeur": 5.1, "commun": "ex C11", "fichiers": ["Francais/Sancti/02-02", "Latin/Sancti/02-02"], "classe": 2},
+"Sancti/07-16sab": {"source": "Sancti/07-16sab", "titre": null, "titre_latin": "Sanctæ Mariæ Sabbato", "rang": "Feria", "valeur": 1.4, "commun": "ex C10", "fichiers": ["Latin/Sancti/07-16sab"], "classe": 4},
+"Sancti/10-DUr": {"source": "Sancti/10-DUr", "titre": "Notre Seigneur Jésus-Christ Roi", "titre_latin": "Domini Nostri Jesu Christi Regis", "rang": "Duplex 1 class", "valeur": 6.5, "commun": null, "fichiers": ["Francais/Sancti/10-DU", "Latin/Sancti/10-DU"], "classe": 1},
+"Sancti/11-02oct": {"source": "Sancti/11-02oct", "titre": "Deuxième jour dans l’octave de la Toussaint", "titre_latin": "Secunda die infra Octavam Omnium Sanctorum", "rang": "Semiduplex", "valeur": 2.0, "commun": "vide Sancti/11-01", "fichiers": ["Francais/Sancti/11-02oct", "Latin/Sancti/11-02oct"], "classe": 3},
+"Sancti/11-03sec": {"source": "Sancti/11-03sec", "titre": "Commémoration de tous les Fidèles Défunts", "titre_latin": "In Commemoratione Omnium Fidelium Defunctorum", "rang": "I. classis", "valeur": 6.0, "commun": "ex C9", "fichiers": ["Francais/Sancti/11-02", "Latin/Sancti/11-02"], "classe": 1},
+"Sancti/12-24s": {"source": "Sancti/12-24s", "titre": "Vigile de la Nativité de notre Seigneur Jésus-Christ", "titre_latin": "In Vigilia Nativitatis Domini", "rang": "Duplex I classis", "valeur": 6.9, "commun": null, "fichiers": ["Francais/Sancti/12-24", "Latin/Sancti/12-24"], "classe": 1}
+}

@@ -1,9 +1,11 @@
-#title: 
-#degree: 
+#title: Dimanche de Pâques
+#degree: 1
 #category: 
+#occ: D1
+#con: D1
 #rank: 
 #type: Temporal
-#color: 
+#color: 0
 
 #office: 
     ##common: 

@@ -1,11 +1,11 @@
-#title: Vendredi de la 6e semaine de Carême
-#degree: 3
+#title: Vendredi Saint
+#degree: 1
 #category:
-#occ: f3
-#con: f3
+#occ: f1
+#con: f1
 #rank:
 #type: Temporal
-#color: 3
+#color: 4
 
 #office:
     ##common: Du temps de Carême.
@@ -23,6 +23,6 @@
     ##commemoration:
     ##gloria:
     ##credo:
-    ##preface: du Carême
+    ##preface:
 
 #notes:

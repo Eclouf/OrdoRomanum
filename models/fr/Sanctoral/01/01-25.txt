@@ -6,7 +6,7 @@
 #category: 0
 #rank: 3
 #type: Sanctoral
-#color: 
+#color: 0
 
 
 #martirologe:
@@ -33,7 +33,7 @@ De même, les saints martyrs Donat, Sabin et Agapie.
 #messe: Propre: Scio
     ##commemoration: 
     ##gloria: oui
-    ##credo: oui
+    ##credo:
     ##preface: des Apôtres
     
 #notes:

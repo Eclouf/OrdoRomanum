@@ -2,7 +2,7 @@
 #date: 
     ##day: 26
     ##month: 1
-#degree: 2
+#degree: 3
 #category: 12
 #rank: 
 #type: Sanctoral

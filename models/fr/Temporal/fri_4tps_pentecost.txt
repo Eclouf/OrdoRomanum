@@ -1,9 +1,11 @@
-#title: 
-#degree: 
+#title: Vendredi des Quatre-Temps de Septembre
+#degree: 2
 #category: 
+#occ: f2
+#con: f2
 #rank: 
 #type: Temporal
-#color: 
+#color: 3
 
 #office: 
     ##common: 

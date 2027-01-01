@@ -6,17 +6,24 @@
 #category: 
 #rank: 2
 #type: Sanctoral
-#color: 
+#color: 0
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Rome, au Latran, la Dédicace de la basilique du Très-Saint-Sauveur, mère et tête de toutes les églises de la Ville et du monde.
+À Amasée, dans le Pont, l’anniversaire de saint Théodore, soldat. Au temps de l’empereur Maximien, pour avoir confessé la foi chrétienne, il fut meurtri cruellement et mis en prison, puis réconforté par une apparition du Seigneur qui l’exhorta à persévérer avec courage et constance. Après avoir été étendu sur le chevalet et déchiré avec des peignes de fer, d’une façon si barbare que ses entrailles étaient mises à nu, il fut jeté dans un brasier ardent pour y être consumé. Saint Grégoire de Nysse a célébré ses louanges dans un célèbre panégyrique.
+À Tyane, en Cappadoce, la passion de saint Oreste, sous l’empereur Dioclétien.
+À Thessalonique, saint Alexandre, Martyr, sous l’empereur Maximien.
+À Bourges, en Aquitaine, saint Ursin, Confesseur. Ordonné à Rome par les successeurs des Apôtres, il fut désigné pour être le premier évêque de cette ville de Bourges.
+À Naples, en Campanie, saint Agrippin, Évêque, célèbre par ses miracles.
+À Constantinople, les saintes Vierges Eustolie Romaine, et Sopatre, fille de l’empereur Maurice.
+À Beyrouth, en Syrie, commémoraison de l’image du Sauveur, laquelle ayant été crucifiée par les Juifs, répandit du sang en telle abondance que les églises d’Orient et d’Occident purent en recevoir à leur gré.
 
 
 #office: 
     ##common: 
     ##matins: 
-    ##laudes: Commémoration: Vingt-deuxième Dimanche après la Pentecôte; Saint Théodore, Martyr
+    ##laudes: Commémoration: Saint Théodore, Martyr
     ##prime: 
     ##terce: 
     ##sext: 
@@ -26,7 +33,7 @@
 
 
 #messe: 
-    ##commemoration: Vingt-deuxième Dimanche après la Pentecôte; Saint Théodore, Martyr
+    ##commemoration: Saint Théodore, Martyr
     ##gloria: oui
     ##credo:
     

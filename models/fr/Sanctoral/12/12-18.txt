@@ -1,16 +1,22 @@
-#title: Jeudi de la troisième semaine de l'Avent
+#title: Férie
 #date: 
     ##day: 18
     ##month: 12
-#degree: 2
+#degree: 4
 #category: 
-#rank: 2
+#rank: 4
 #type: Temporal
 #color: 
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Philippes, en Macédoine, l’anniversaire des saints Martyrs Ruf et Zosime. Ils étaient du nombre de ces disciples du Sauveur qui fondèrent la primitive Église parmi les Juifs et les Grecs, et dont saint Polycarpe a décrit l’heureux combat dans sa lettre aux Philippiens.
+À Laodicée, en Syrie, la passion des saints Théotime et Basilien.
+En Afrique, les saints Quincte, Simplice et d’autres martyrs, qui souffrirent durant la persécution de Dèce et de Valérien.
+De plus, en Afrique, saint Moysète, Martyr.
+Encore en Afrique, les saints Victur, Victor, Victorin, Adjuteur, Quart et trente autres martyrs.
+À Mopsueste, en Cilicie (aujourd’hui Yakapınar en Turquie), saint Auxence, Évêque. Autrefois soldat sous Licinius, il aima mieux déposer la livrée militaire que d’offrir des raisins à Bacchus. Devenu évêque, il se rendit digne de louanges par ses vertus, puis reposa en paix.
+À Tours, en Gaule, saint Gatien, qui fut ordonné premier évêque de cette ville par le pape saint Fabien. Devenu célèbre par ses nombreux miracles, il s’endormit dans le Seigneur.
 
 
 #office: 
@@ -27,7 +33,7 @@
 
 #messe: 
     ##commemoration: 
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:

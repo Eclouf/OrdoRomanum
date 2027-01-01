@@ -1,16 +1,22 @@
-#title: Premier Dimanche de la Passion
+#title: Férie
 #date: 
     ##day: 6
     ##month: 4
-#degree: 1
+#degree: 4
 #category: 
-#rank: 1
+#rank: 4
 #type: Temporal
 #color: 
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Milan, la passion de saint Pierre, de l’Ordre des Frères Prêcheurs, Martyr, tué par les hérétiques en haine de la foi catholique. Sa fête se célèbre le 3 des calendes de mai (29 avril).
+À Véléhrad en Moravie (aujourd’hui en République tchèque), l’anniversaire de saint Méthode, Évêque et Confesseur. De concert avec saint Cyrille, son frère, également Évêque, dont l’anniversaire est mentionné le 16 des calendes de mars (14 février), il conduisit à la foi du Christ plusieurs nations slaves avec leurs rois. La fête de ces deux saints se célèbre aux nones de juillet (7 juillet).
+En Macédoine, les saints Martyrs Thimothée et Diogène.
+En Perse, cent vingt bienheureux martyrs.
+À Ascalon, en Palestine, la passion des saints Platonide et de deux autres martyrs.
+À Carthage, saint Marcellin, Martyr, qui, pour avoir défendu la foi catholique, fut tué par les hérétiques.
+Au Danemark, saint Guillaume, Abbé, célèbre par sa vie et par ses miracles.
 
 
 #office: 
@@ -27,7 +33,7 @@
 
 #messe: 
     ##commemoration: 
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:

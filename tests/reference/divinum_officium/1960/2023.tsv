@@ -1,0 +1,366 @@
+date	origine	titre	rang	complement	autre	indications
+2023-01-01	temporal	Die Octavæ Nativitatis Domini	I. classis			
+2023-01-02	temporal	Sanctissimi Nominis Jesu	II. classis			
+2023-01-03	temporal	Die Tertia Januarii	IV. classis			
+2023-01-04	temporal	Die Quarta Januarii	IV. classis			
+2023-01-05	temporal	Die Quinta Januarii	IV. classis		Commemoratio ad Laudes tantum: S. Telesphori Papæ et Martyris	Vesp. de seq.; nihil de præc.
+2023-01-06	temporal	In Epiphania Domini	I. classis			
+2023-01-07	temporal	Sanctæ Mariæ Sabbato	IV. classis			Vesp. de seq.
+2023-01-08	temporal	Sanctæ Familiæ Jesu Mariæ Joseph	II. classis			
+2023-01-09	temporal	Die Nona Januarii	IV. classis			
+2023-01-10	temporal	Die Decima Januarii	IV. classis			
+2023-01-11	temporal	Die Undecima Januarii	IV. classis		Commemoratio ad Laudes tantum: S. Hygini Papæ et Martyris	
+2023-01-12	temporal	Die Duodecima Januarii	IV. classis			
+2023-01-13	temporal	Commemoratio Baptismatis Domini Nostri Jesu Christi	II. classis			
+2023-01-14	sanctoral	S. Hilarii Episcopi Confessoris Ecclesiæ Doctoris	III. classis	Commemoratio ad Laudes tantum: S. Felicis Presbyteri et Martyris	Tempora: Sabbato infra Hebd I post Epiphaniam	Vesp. de seq.; nihil de præc.
+2023-01-15	temporal	Dominica II post Epiphaniam	II. classis			
+2023-01-16	sanctoral	S. Marcelli Papæ et Martyris	III. classis		Tempora: Feria II infra Hebd II post Epiphaniam	
+2023-01-17	sanctoral	S. Antonii Abbatis	III. classis		Tempora: Feria III infra Hebd II post Epiphaniam	
+2023-01-18	temporal	Feria IV infra Hebd II post Epiphaniam	IV. classis		Commemoratio ad Laudes tantum: S. Priscæ Virginis et Martyris	
+2023-01-19	temporal	Feria V infra Hebd II post Epiphaniam	IV. classis		Commemoratio ad Laudes tantum: Ss. Marii, Marthæ, Audifacis, et Abachum Martyrum & S. Canuti Regis et Martyrum	
+2023-01-20	sanctoral	Ss. Fabiani et Sebastiani Martyrum	III. classis		Tempora: Feria VI infra Hebd II post Epiphaniam	
+2023-01-21	sanctoral	S. Agnetis Virginis et Martyris	III. classis		Tempora: Sabbato infra Hebd II post Epiphaniam	Vesp. de seq.; nihil de præc.
+2023-01-22	temporal	Dominica III Post Epiphaniam	II. classis			
+2023-01-23	sanctoral	S. Raymundi de Peñafort Confessoris	III. classis	Commemoratio ad Laudes tantum: S. Emerentianæ Virginis et Martyris	Tempora: Feria II infra Hebd III post Epiphaniam	
+2023-01-24	sanctoral	S. Timothei Episcopi et Martyris	III. classis		Tempora: Feria III infra Hebd III post Epiphaniam	
+2023-01-25	sanctoral	In Conversione S. Pauli Apostoli	III. classis		Tempora: Feria IV infra Hebd III post Epiphaniam	
+2023-01-26	sanctoral	S. Polycarpi Episcopi et Martyris	III. classis		Tempora: Feria V infra Hebd III post Epiphaniam	
+2023-01-27	sanctoral	S. Joannis Chrysostomi Episcopi Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Feria VI infra Hebd III post Epiphaniam	
+2023-01-28	sanctoral	S. Petri Nolasci Confessoris	III. classis	Commemoratio ad Laudes tantum: S. Agnetis Virginis et Martyris secundo	Tempora: Sabbato infra Hebd III post Epiphaniam	Vesp. de seq.; nihil de præc.
+2023-01-29	temporal	Dominica IV Post Epiphaniam	II. classis			
+2023-01-30	sanctoral	S. Martinæ Virginis et Martyris	III. classis		Tempora: Feria Secunda infra Hebd IV post Epiphaniam	
+2023-01-31	sanctoral	S. Joannis Bosco Confessoris	III. classis		Tempora: Feria Tertia infra Hebd IV post Epiphaniam	
+2023-02-01	sanctoral	S. Ignatii Episcopi et Martyris	III. classis		Tempora: Feria IV infra Hebd IV post Epiphaniam	
+2023-02-02	sanctoral	In Purificatione Beatæ Mariæ Virginis	II. classis		Tempora: Feria V infra Hebd IV post Epiphaniam	
+2023-02-03	temporal	Feria VI infra Hebd IV post Epiphaniam	IV. classis		Commemoratio ad Laudes tantum: S. Blasii Episcopi et Martyris	
+2023-02-04	sanctoral	S. Andreæ Corsini Episcopi et Confessoris	III. classis		Tempora: Sabbato infra Hebd IV post Epiphaniam	Vesp. de seq.; nihil de præc.
+2023-02-05	temporal	Dominica in Septuagesima	II. classis			
+2023-02-06	sanctoral	S. Titi Episcopi et Confessoris	III. classis	Commemoratio ad Laudes tantum: S. Dorotheæ Virginis et Martyris	Tempora: Feria II infra Hebd Septuagesimæ	
+2023-02-07	sanctoral	S. Romualdi Abbatis	III. classis		Tempora: Feria III infra Hebd Septuagesimæ	
+2023-02-08	sanctoral	S. Joannis de Matha Confessoris	III. classis		Tempora: Feria IV infra Hebd Septuagesimæ	
+2023-02-09	sanctoral	S. Cyrilli Episc. Alexandrini Confessoris et Ecclesiæ Doctoris	III. classis	Commemoratio ad Laudes tantum: S. Apolloniæ Virginis et Martyris	Tempora: Feria V infra Hebd Septuagesimæ	
+2023-02-10	sanctoral	S. Scholasticæ Virginis	III. classis		Tempora: Feria VI infra Hebd Septuagesimæ	
+2023-02-11	sanctoral	In Apparitione Beatæ Mariæ Virginis Immaculatæ	III. classis		Tempora: Sabbato infra Hebd Septuagesimæ	Vesp. de seq.; nihil de præc.
+2023-02-12	temporal	Dominica in Sexagesima	II. classis			
+2023-02-13	temporal	Feria II infra Hebd Sexagesimæ	IV. classis			
+2023-02-14	temporal	Feria III infra Hebd Sexagesimæ	IV. classis		Commemoratio ad Laudes tantum: S. Valentini Presbyteri et Martyris	
+2023-02-15	temporal	Feria IV infra Hebd Sexagesimæ	IV. classis		Commemoratio ad Laudes tantum: SS. Faustini et Jovitæ	
+2023-02-16	temporal	Feria V infra Hebd Sexagesimæ	IV. classis			
+2023-02-17	temporal	Feria VI infra Hebd Sexagesimæ	IV. classis			
+2023-02-18	temporal	Sanctæ Mariæ Sabbato	IV. classis		Commemoratio ad Laudes tantum: S. Simeonis Episcopi et Martyris	Vesp. de seq.
+2023-02-19	temporal	Dominica in Quinquagesima	II. classis			
+2023-02-20	temporal	Feria II infra Hebd Quinquagesimæ	IV. classis			
+2023-02-21	temporal	Feria III infra Hebd Quinquagesimæ	IV. classis			
+2023-02-22	temporal	Feria IV Cinerum	I. classis			
+2023-02-23	temporal	Feria V post Cineres	III. classis		Commemoratio ad Laudes tantum: S. Petri Damiani Episcopi Confessoris et Ecclesiæ Doctoris	
+2023-02-24	sanctoral	S. Matthiæ Apostoli	II. classis		Commemoratio: Feria VI post Cineres	
+2023-02-25	temporal	Sabbato post Cineres	III. classis			Vesp. de seq.
+2023-02-26	temporal	Dominica I in Quadr	I. classis			
+2023-02-27	temporal	Feria Secunda infra Hebd I in Quadr	III. classis		Commemoratio ad Laudes tantum: S. Gabrielis a Virgine Perdolente Confessoris	
+2023-02-28	temporal	Feria Tertia infra Hebd I in Quadr	III. classis			
+2023-03-01	temporal	Feria Quarta Quattuor Temporum Quadragesimæ	II. classis			
+2023-03-02	temporal	Feria Quinta infra Hebd I in Quadr	III. classis			
+2023-03-03	temporal	Feria Sexta Quattuor Temporum Quadragesimæ	II. classis			
+2023-03-04	temporal	Sabbato Quattuor Temporum Quadragesimæ	II. classis		Commemoratio ad Laudes tantum: S. Casimiri Confessoris & S. Lucii I Papæ et Martyris	Vesp. de seq.
+2023-03-05	temporal	Dominica II in Quadr	I. classis			
+2023-03-06	temporal	Feria Secunda infra Hebd II in Quadr	III. classis		Commemoratio ad Laudes tantum: Ss. Perpetuæ et Felicitatis Martyrum	
+2023-03-07	temporal	Feria Tertia infra Hebd II in Quadr	III. classis		Commemoratio ad Laudes tantum: S. Thomæ de Aquino Confessoris et Ecclesiæ Doctoris	
+2023-03-08	temporal	Feria Quarta infra Hebd II in Quadr	III. classis		Commemoratio ad Laudes tantum: S. Joannis de Deo Confessoris	
+2023-03-09	temporal	Feria Quinta infra Hebd II in Quadr	III. classis		Commemoratio ad Laudes tantum: S. Franciscæ Romanæ Viduæ	
+2023-03-10	temporal	Feria Sexta infra Hebd II in Quadr	III. classis		Commemoratio ad Laudes tantum: Ss. Quadraginta Martyrum	
+2023-03-11	temporal	Sabbato infra Hebd II in Quadr	III. classis			Vesp. de seq.
+2023-03-12	temporal	Dominica III in Quadr	I. classis			
+2023-03-13	temporal	Feria Secunda infra Hebd III in Quadr	III. classis			
+2023-03-14	temporal	Feria Tertia infra Hebd III in Quadr	III. classis			
+2023-03-15	temporal	Feria Quarta infra Hebd III in Quadr	III. classis			
+2023-03-16	temporal	Feria Quinta infra Hebd III in Quadr	III. classis			
+2023-03-17	temporal	Feria Sexta infra Hebd III in Quadr	III. classis		Commemoratio ad Laudes tantum: S. Patricii Episcopi et Confessoris	
+2023-03-18	temporal	Sabbato infra Hebd III in Quadr	III. classis		Commemoratio ad Laudes tantum: S. Cyrilli Episcopi Hierosolymitani Confessoris et Ecclesiæ Doctoris	Vesp. de seq.
+2023-03-19	temporal	Dominica IV in Quadr	I. classis		Transfer: S. Joseph Sponsi B.M.V. Confessoris	Vesp. de præc.; com. de seq.
+2023-03-20	sanctoral	S. Joseph Sponsi B.M.V. Confessoris	I. classis		Commemoratio: Feria Secunda infra Hebd IV in Quadr	
+2023-03-21	temporal	Feria Tertia infra Hebd IV in Quadr	III. classis		Commemoratio ad Laudes tantum: S. Benedicti Abbatis	
+2023-03-22	temporal	Feria Quarta infra Hebd IV in Quadr	III. classis			
+2023-03-23	temporal	Feria Quinta infra Hebd IV in Quadr	III. classis			
+2023-03-24	temporal	Feria Sexta infra Hebd IV in Quadr	III. classis		Commemoratio ad Laudes tantum: S. Gabrielis Archangeli	Vesp. de seq.; com. de præc.
+2023-03-25	sanctoral	In Annuntiatione Beatæ Mariæ Virginis	I. classis		Commemoratio: Sabbato infra Hebd IV in Quadr	Vesp. de præc.; com. de seq. Dominica
+2023-03-26	temporal	Dominica I Passionis	I. classis			
+2023-03-27	temporal	Feria Secunda infra Hebd Passionis	III. classis		Commemoratio ad Laudes tantum: S. Joannis Damasceni Confessoris et Ecclesiæ Doctoris	
+2023-03-28	temporal	Feria Tertia infra Hebd Passionis	III. classis		Commemoratio ad Laudes tantum: S. Joannis a Capistrano Confessoris	
+2023-03-29	temporal	Feria Quarta infra Hebd Passionis	III. classis			
+2023-03-30	temporal	Feria Quinta infra Hebd Passionis	III. classis			
+2023-03-31	temporal	Feria Sexta infra Hebd Passionis	III. classis			
+2023-04-01	temporal	Sabbato infra Hebd Passionis	III. classis			Vesp. de seq.
+2023-04-02	temporal	Dominica II Passionis seu in Palmis	I. classis			
+2023-04-03	temporal	Feria Secunda Hebdomadæ Sanctæ	I. classis			
+2023-04-04	temporal	Feria Tertia Hebdomadæ Sanctæ	I. classis			
+2023-04-05	temporal	Feria Quarta Hebdomadæ Sanctæ	I. classis			
+2023-04-06	temporal	Feria Quinta in Cena Domini	I. classis			
+2023-04-07	temporal	Feria Sexta in Passione et Morte Domini	I. classis			
+2023-04-08	temporal	Sabbato Sancto	I. classis			
+2023-04-09	temporal	Dominica Resurrectionis	I. classis			
+2023-04-10	temporal	Die II infra octavam Paschæ	Dies Octavæ I. classis			
+2023-04-11	temporal	Die III infra octavam Paschæ	Dies Octavæ I. classis			
+2023-04-12	temporal	Die IV infra octavam Paschæ	Dies Octavæ I. classis			
+2023-04-13	temporal	Die V infra octavam Paschæ	Dies Octavæ I. classis			
+2023-04-14	temporal	Die VI infra octavam Paschæ	Dies Octavæ I. classis			
+2023-04-15	temporal	Sabbato in Albis	Dies Octavæ I. classis			Vesp. de seq.
+2023-04-16	temporal	Dominica in Albis in Octava Paschæ	I. classis			
+2023-04-17	temporal	Feria Secunda infra Hebd I post Octavam Paschæ	IV. classis		Commemoratio ad Laudes tantum: S. Aniceti Papæ et Martyris	
+2023-04-18	temporal	Feria Tertia infra Hebd I post Octavam Paschæ	IV. classis			
+2023-04-19	temporal	Feria Quarta infra Hebd I post Octavam Paschæ	IV. classis			
+2023-04-20	temporal	Feria Quinta infra Hebd I post Octavam Paschæ	IV. classis			
+2023-04-21	sanctoral	S. Anselmi Episcopi Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Feria Sexta infra Hebd I post Octavam Paschæ	
+2023-04-22	sanctoral	SS. Soteris et Caii Summorum Pontificum et Martyrum	III. classis		Tempora: Sabbato infra Hebd I post Octavam Paschæ	Vesp. de seq.; nihil de præc.
+2023-04-23	temporal	Dominica II Post Pascha	II. classis			
+2023-04-24	sanctoral	S. Fidelis de Sigmaringa Martyris	III. classis		Tempora: Feria Secunda infra Hebd II post Octavam Paschæ	
+2023-04-25	sanctoral	S. Marci Evangelistæ	II. classis		Tempora: Feria Tertia infra Hebd II post Octavam Paschæ	
+2023-04-26	sanctoral	SS. Cleti et Marcellini Summorum Pontificum et Martyrum	III. classis		Tempora: Feria Quarta infra Hebd II post Octavam Paschæ	
+2023-04-27	sanctoral	S. Petri Canisii Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Feria Quinta infra Hebd II post Octavam Paschæ	
+2023-04-28	sanctoral	S. Pauli a Cruce Confessoris	III. classis		Tempora: Feria Sexta infra Hebd II post Octavam Paschæ	
+2023-04-29	sanctoral	S. Petri Martyris	III. classis		Tempora: Sabbato infra Hebd II post Octavam Paschæ	Vesp. de seq.; nihil de præc.
+2023-04-30	temporal	Dominica III Post Pascha	II. classis			Vesp. de seq.; com. de præc.
+2023-05-01	sanctoral	S. Joseph Opificis	I. classis			
+2023-05-02	sanctoral	S. Athanasii Episcopi Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Feria Tertia infra Hebd III post Octavam Paschæ	
+2023-05-03	temporal	Feria Quarta infra Hebd III post Octavam Paschæ	IV. classis		Commemoratio ad Laudes tantum: Ss. Alexandri I Papæ, Eventii et Theoduli Mm. ac Juvenalis Ep. et Conf.	
+2023-05-04	sanctoral	S. Monicæ Viduæ	III. classis		Tempora: Feria Quinta infra Hebd III post Octavam Paschæ	
+2023-05-05	sanctoral	S. Pii V Papæ et Confessoris	III. classis		Tempora: Feria Sexta infra Hebd III post Octavam Paschæ	
+2023-05-06	temporal	Sanctæ Mariæ Sabbato	IV. classis			Vesp. de seq.
+2023-05-07	temporal	Dominica IV Post Pascha	II. classis			
+2023-05-08	temporal	Feria Secunda infra Hebd IV post Octavam Paschæ	IV. classis			
+2023-05-09	sanctoral	S. Gregorii Nazianzeni Episcopi Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Feria Tertia infra Hebd IV post Octavam Paschæ	
+2023-05-10	sanctoral	S. Antonini Episcopi et Confessoris	III. classis	Commemoratio ad Laudes tantum: Ss. Gordiani et Epimachi Martyrum	Tempora: Feria Quarta infra Hebd IV post Octavam Paschæ	
+2023-05-11	sanctoral	Ss. Philippi et Jacobi Apostolorum	II. classis		Tempora: Feria Quinta infra Hebd IV post Octavam Paschæ	
+2023-05-12	sanctoral	Ss. Nerei, Achillei et Domitillæ Virg. atque Pancratii Martyrum	III. classis		Tempora: Feria Sexta infra Hebd IV post Octavam Paschæ	
+2023-05-13	sanctoral	S. Roberti Bellarmino Episcopi Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Sabbato infra Hebd IV post Octavam Paschæ	Vesp. de seq.; nihil de præc.
+2023-05-14	temporal	Dominica V Post Pascha	II. classis			
+2023-05-15	sanctoral	S. Joannis Baptistæ de la Salle Confessoris	III. classis		Tempora: Feria Secunda in Rogationibus	
+2023-05-16	sanctoral	S. Ubaldi Episcopi et Confessoris	III. classis		Tempora: Feria Tertia in Rogationibus	
+2023-05-17	temporal	In Vigilia Ascensionis	II. classis		Commemoratio ad Laudes tantum: S. Paschalis Baylon Confessoris	Vesp. de seq.
+2023-05-18	temporal	In Ascensione Domini	I. classis			
+2023-05-19	sanctoral	S. Petri Celestini Papæ et Confessoris	III. classis	Commemoratio ad Laudes tantum: S. Pudentianæ Virginis	Tempora: Feria VI post Ascensionem	
+2023-05-20	sanctoral	S. Bernardini Senensis Confessoris	III. classis		Tempora: Sabbato post Ascensionem	Vesp. de seq.; nihil de præc.
+2023-05-21	temporal	Dominica post Ascensionem	II. classis			
+2023-05-22	temporal	Feria II post Ascensionem	IV. classis			
+2023-05-23	temporal	Feria III post Ascensionem	IV. classis			
+2023-05-24	temporal	Feria IV post Ascensionem	IV. classis			
+2023-05-25	sanctoral	S. Gregorii VII Papæ et Confessoris	III. classis	Commemoratio ad Laudes tantum: S. Urbanis Papæ et Martyris	Tempora: Feria V infra Hebd post Ascensionem	
+2023-05-26	sanctoral	S. Philippi Neri Confessoris	III. classis	Commemoratio ad Laudes tantum: S. Eleutherii Papæ et Martyris	Tempora: Feria VI infra Hebd post Ascensionem	
+2023-05-27	temporal	Sabbato in Vigilia Pentecostes	I. classis			Vesp. de seq.
+2023-05-28	temporal	Dominica Pentecostes	I. classis			
+2023-05-29	temporal	Die II infra octavam Pentecostes	Dies Octavæ I. classis			
+2023-05-30	temporal	Die III infra octavam Pentecostes	Dies Octavæ I. classis			
+2023-05-31	temporal	Feria Quarta Quattuor Temporum Pentecostes	Dies Octavæ I. classis			
+2023-06-01	temporal	Die Quinta infra octavam Pentecostes	Dies Octavæ I. classis			
+2023-06-02	temporal	Feria Sexta Quattuor Temporum Pentecostes	Dies Octavæ I. classis			
+2023-06-03	temporal	Sabbato Quattuor Temporum Pentecostes	Dies Octavæ I. classis			Vesp. de seq.
+2023-06-04	temporal	Dominica Sanctissimæ Trinitatis	I. classis			
+2023-06-05	sanctoral	S. Bonifatii Episcopi et Martyris	III. classis		Tempora: Feria Secunda infra Hebd I post Octavam Pentecostes	
+2023-06-06	sanctoral	S. Norberti Episcopi et Confessoris	III. classis		Tempora: Feria Tertia infra Hebd I post Octavam Pentecostes	
+2023-06-07	temporal	Feria Quarta infra Hebd I post Octavam Pentecostes	IV. classis			Vesp. de seq.
+2023-06-08	temporal	Festum Sanctissimi Corporis Christi	I. classis			
+2023-06-09	temporal	Feria VI infra Hebd I post Octavam Pentecostes	IV. classis		Commemoratio ad Laudes tantum: Ss. Primi et Feliciani Martyrum	
+2023-06-10	sanctoral	S. Margaritæ Reginæ Viduæ	III. classis		Tempora: Sabbato infra Hebd I post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2023-06-11	temporal	Dominica II Post Pentecosten	II. classis			
+2023-06-12	sanctoral	S. Joannis a S. Facundo Confessoris	III. classis	Commemoratio ad Laudes tantum: Ss. Basilidis, Cyrini, Naboris et Nazarii Martyrum	Tempora: Feria II infra Hebd II post Octavam Pentecostes	
+2023-06-13	sanctoral	S. Antonii de Padua Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Feria III infra Hebd II post Octavam Pentecostes	
+2023-06-14	sanctoral	S. Basilii Magni, Episcopis Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Feria IV infra Hebd II post Octavam Pentecostes	
+2023-06-15	temporal	Feria V infra Hebd II post Octavam Pentecostes	IV. classis		Commemoratio ad Laudes tantum: Ss. Viti, Modesti atque Crescentiæ Martyrum	Vesp. de seq.
+2023-06-16	temporal	Sacratissimi Cordis Domini Nostri Jesu Christi	I. classis			
+2023-06-17	sanctoral	S. Gregorii Barbadici Episcopi et Confessoris	III. classis		Tempora: Sabbato infra Hebd II post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2023-06-18	temporal	Dominica III Post Pentecosten	II. classis			
+2023-06-19	sanctoral	S. Julianæ de Falconeriis Virginis	III. classis	Commemoratio ad Laudes tantum: Ss. Gervasii et Protasii Martyrum	Tempora: Feria secunda infra Hebd III post Octavam Pentecostes	
+2023-06-20	temporal	Feria tertia infra Hebd III post Octavam Pentecostes	IV. classis		Commemoratio ad Laudes tantum: S. Silverii Papæ et Martyris	
+2023-06-21	sanctoral	S. Aloisii Gonzagæ Confessoris	III. classis		Tempora: Feria quarta infra Hebd III post Octavam Pentecostes	
+2023-06-22	sanctoral	S. Paulini Episcopi et Confessoris	III. classis		Tempora: Feria quinta infra Hebd III post Octavam Pentecostes	
+2023-06-23	sanctoral	In Vigilia S. Joannis Baptistæ	II. classis		Tempora: Feria sexta infra Hebd III post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2023-06-24	sanctoral	In Nativitate S. Joannis Baptistæ	I. classis			Vesp. de præc.; com. de seq. Dominica
+2023-06-25	temporal	Dominica IV Post Pentecosten	II. classis			
+2023-06-26	sanctoral	Ss. Joannis et Pauli Martyrum	III. classis		Tempora: Feria secunda infra Hebd IV post Octavam Pentecostes	
+2023-06-27	temporal	Feria tertia infra Hebd IV post Octavam Pentecostes	IV. classis			
+2023-06-28	sanctoral	In Vigilia Ss. Petri et Pauli Apostolorum	II. classis		Tempora: Feria quarta infra Hebd IV post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2023-06-29	sanctoral	SS. Apostolorum Petri et Pauli	I. classis			
+2023-06-30	sanctoral	In Commemoratione S. Pauli Apostoli	III. classis		Tempora: Feria sexta infra Hebd IV post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2023-07-01	sanctoral	Pretiosissimi Sanguinis Domini Nostri Jesu Christi	I. classis			Vesp. de præc.; nihil de seq.
+2023-07-02	temporal	Dominica V Post Pentecosten	II. classis		Commemoratio: In Visitatione Beatæ Mariæ Virginis	
+2023-07-03	sanctoral	S. Irenæi Episcopi et Martyris	III. classis		Tempora: Feria secunda infra Hebd V post Octavam Pentecostes	
+2023-07-04	temporal	Feria tertia infra Hebd V post Octavam Pentecostes	IV. classis			
+2023-07-05	sanctoral	S. Antonii Mariæ Zaccaria Confessoris	III. classis		Tempora: Feria quarta infra Hebd V post Octavam Pentecostes	
+2023-07-06	temporal	Feria quinta infra Hebd V post Octavam Pentecostes	IV. classis			
+2023-07-07	sanctoral	Ss. Cyrilli et Methodii Pont. et Conf.	III. classis		Tempora: Feria sexta infra Hebd V post Octavam Pentecostes	
+2023-07-08	sanctoral	S. Elisabeth Reg. Portugaliæ Viduæ	III. classis		Tempora: Sabbato infra Hebd V post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2023-07-09	temporal	Dominica VI Post Pentecosten	II. classis			
+2023-07-10	sanctoral	Ss. Septem Fratrum Martyrum, ac Rufinæ et Secundæ Virginum et Martyrum	III. classis		Tempora: Feria secunda infra Hebd VI post Octavam Pentecostes	
+2023-07-11	temporal	Feria tertia infra Hebd VI post Octavam Pentecostes	IV. classis		Commemoratio ad Laudes tantum: S. Pii I Papæ et Martyris	
+2023-07-12	sanctoral	S. Joannis Gualberti Abbatis	III. classis	Commemoratio ad Laudes tantum: Ss. Naboris et Felicis Martyrum	Tempora: Feria quarta infra Hebd VI post Octavam Pentecostes	
+2023-07-13	temporal	Feria quinta infra Hebd VI post Octavam Pentecostes	IV. classis			
+2023-07-14	sanctoral	S. Bonaventuræ Episcopi Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Feria sexta infra Hebd VI post Octavam Pentecostes	
+2023-07-15	sanctoral	S. Henrici Imperatoris Confessoris	III. classis		Tempora: Sabbato infra Hebd VI post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2023-07-16	temporal	Dominica VII Post Pentecosten	II. classis			
+2023-07-17	temporal	Feria secunda infra Hebd VII post Octavam Pentecostes	IV. classis		Commemoratio ad Laudes tantum: S. Alexii Confessoris	
+2023-07-18	sanctoral	S. Camilli de Lellis Confessoris	III. classis	Commemoratio ad Laudes tantum: Ss. Symphorosæ et Septem Filiorum Martyrum	Tempora: Feria tertia infra Hebd VII post Octavam Pentecostes	
+2023-07-19	sanctoral	S. Vincentii a Paulo Confessoris	III. classis		Tempora: Feria quarta infra Hebd VII post Octavam Pentecostes	
+2023-07-20	sanctoral	S. Hieronymi Æmiliani Confessoris	III. classis	Commemoratio ad Laudes tantum: S. Margaritæ, Virginis et Martyris	Tempora: Feria quinta infra Hebd VII post Octavam Pentecostes	
+2023-07-21	sanctoral	S. Laurentii a Brundusio Confessoris et Ecclesiæ Doctoris	III. classis	Commemoratio ad Laudes tantum: S. Praxedis Virginis	Tempora: Feria sexta infra Hebd VII post Octavam Pentecostes	
+2023-07-22	sanctoral	S. Mariæ Magdalenæ Pœnitentis	III. classis		Tempora: Sabbato infra Hebd VII post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2023-07-23	temporal	Dominica VIII Post Pentecosten	II. classis			
+2023-07-24	temporal	Feria secunda infra Hebd VIII post Octavam Pentecostes	IV. classis		Commemoratio ad Laudes tantum: S. Christinæ Virginis et Martyris	
+2023-07-25	sanctoral	S. Jacobi Apostoli	II. classis	Commemoratio ad Laudes tantum: S. Christophori Martyris	Tempora: Feria tertia infra Hebd VIII post Octavam Pentecostes	
+2023-07-26	sanctoral	S. Annæ Matris B.M.V.	II. classis		Tempora: Feria quarta infra Hebd VIII post Octavam Pentecostes	
+2023-07-27	temporal	Feria quinta infra Hebd VIII post Octavam Pentecostes	IV. classis		Commemoratio ad Laudes tantum: S. Pantaleonis Martyris	
+2023-07-28	sanctoral	Ss. Nazarii et Celsi Martyrum, Victoris I Papæ et Martyris ac Innocentii I Papæ et Confessoris	III. classis		Tempora: Feria sexta infra Hebd VIII post Octavam Pentecostes	
+2023-07-29	sanctoral	S. Marthæ Virginis	III. classis	Commemoratio ad Laudes tantum: Ss. Felicis, Simplicii, Faustini et Beatricis Martyrum	Tempora: Sabbato infra Hebd VIII post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2023-07-30	temporal	Dominica IX Post Pentecosten	II. classis			
+2023-07-31	sanctoral	S. Ignatii Confessoris	III. classis		Tempora: Feria secunda infra Hebd IX post Octavam Pentecostes	
+2023-08-01	temporal	Feria tertia infra Hebd IX post Octavam Pentecostes	IV. classis		Commemoratio ad Laudes tantum: Ss. Martyrum Machabæorum	
+2023-08-02	sanctoral	S. Alfonsi Mariæ de Ligorio Episcopi Confessoris et Ecclesiæ Doctoris	III. classis	Commemoratio ad Laudes tantum: S. Stephani Papæ Martyris	Tempora: Feria quarta infra Hebd IX post Octavam Pentecostes	
+2023-08-03	temporal	Feria quinta infra Hebd IX post Octavam Pentecostes	IV. classis			
+2023-08-04	sanctoral	S. Dominici Confessoris	III. classis		Tempora: Feria sexta infra Hebd IX post Octavam Pentecostes	
+2023-08-05	sanctoral	Sanctæ Mariæ Virginis ad Nives	III. classis		Tempora: Sabbato secunda infra Hebd IX post Octavam Pentecostes	Vesp. de seq.; nihil de præc.
+2023-08-06	sanctoral	In Transfiguratione Domini Nostri Jesu Christi	II. classis			
+2023-08-07	sanctoral	S. Cajetani Confessoris	III. classis	Commemoratio ad Laudes tantum: S. Donati Episcopi et Martyris	Tempora: Feria secunda infra Hebd X post Octavam Pentecostes I. Augusti	
+2023-08-08	sanctoral	S. Joannis Mariæ Vianney Confessoris	III. classis	Commemoratio ad Laudes tantum: Ss. Cyriaci, Largi et Smaragdi Martyrum	Tempora: Feria tertia infra Hebd X post Octavam Pentecostes I. Augusti	
+2023-08-09	sanctoral	In Vigilia S. Laurentii Mart.	III. classis	Commemoratio ad Laudes tantum: S. Romani Martyris	Tempora: Feria quarta infra Hebd X post Octavam Pentecostes I. Augusti	
+2023-08-10	sanctoral	S. Laurentii Martyris	II. classis		Tempora: Feria quinta infra Hebd X post Octavam Pentecostes I. Augusti	
+2023-08-11	temporal	Feria sexta infra Hebd X post Octavam Pentecostes I. Augusti	IV. classis		Commemoratio ad Laudes tantum: Ss. Tiburtii et Susannæ Virginis, Martyrum	
+2023-08-12	sanctoral	S. Claræ Virginis	III. classis		Tempora: Sabbato infra Hebd X post Octavam Pentecostes I. Augusti	Vesp. de seq.; nihil de præc.
+2023-08-13	temporal	Dominica XI Post Pentecosten II. Augusti	II. classis			
+2023-08-14	sanctoral	In Vigilia Assumptionis B.M.V.	II. classis	Commemoratio ad Laudes tantum: S. Eusebii Confessoris	Tempora: Feria secunda infra Hebd XI post Octavam Pentecostes II. Augusti	Vesp. de seq.; nihil de præc.
+2023-08-15	sanctoral	In Assumptione Beatæ Mariæ Virginis	I. classis			
+2023-08-16	sanctoral	S. Joachim Confessoris, Patris B. M. V.	II. classis		Tempora: Feria quarta infra Hebd XI post Octavam Pentecostes II. Augusti	
+2023-08-17	sanctoral	S. Hyacinthi Confessoris	III. classis		Tempora: Feria quinta infra Hebd XI post Octavam Pentecostes II. Augusti	
+2023-08-18	temporal	Feria sexta infra Hebd XI post Octavam Pentecostes II. Augusti	IV. classis		Commemoratio ad Laudes tantum: S. Agapiti Martyris	
+2023-08-19	sanctoral	S. Joannis Eudes Confessoris	III. classis		Tempora: Sabbato infra Hebd XI post Octavam Pentecostes II. Augusti	Vesp. de seq.; nihil de præc.
+2023-08-20	temporal	Dominica XII Post Pentecosten III. Augusti	II. classis			
+2023-08-21	sanctoral	S. Joannæ Franciscæ Frémiot de Chantal Viduæ	III. classis		Tempora: Feria secunda infra Hebd XII post Octavam Pentecostes III. Augusti	
+2023-08-22	sanctoral	Immaculati Cordis Beatæ Mariæ Virginis	II. classis	Commemoratio ad Laudes tantum: Ss. Timothei, Hippolyti et Symphoriani Martyres	Tempora: Feria Tertia infra Hebd XII post Octavam Pentecostes III. Augusti	
+2023-08-23	sanctoral	S. Philippi Benitii Confessoris	III. classis		Tempora: Feria Quarta infra Hebd XII post Octavam Pentecostes III. Augusti	
+2023-08-24	sanctoral	S. Bartholomæi Apostoli	II. classis		Tempora: Feria Quinta infra Hebd XII post Octavam Pentecostes III. Augusti	
+2023-08-25	sanctoral	S. Ludovici Regis Franciæ Confessoris	III. classis		Tempora: Feria Sexta infra Hebd XII post Octavam Pentecostes III. Augusti	
+2023-08-26	temporal	Sanctæ Mariæ Sabbato	IV. classis		Commemoratio ad Laudes tantum: S. Zephyrini Papæ et Martyris	Vesp. de seq.
+2023-08-27	temporal	Dominica XIII Post Pentecosten IV. Augusti	II. classis			
+2023-08-28	sanctoral	S. Augustini Episcopi et Confessoris et Ecclesiæ Doctoris	III. classis	Commemoratio ad Laudes tantum: S. Hermetis Martyris	Tempora: Feria Secunda infra Hebd XIII post Octavam Pentecostes IV. Augusti	
+2023-08-29	sanctoral	In Decollatione S. Joannis Baptistæ	III. classis	Commemoratio ad Laudes tantum: S. Sabinæ Martyris	Tempora: Feria Tertia infra Hebd XIII post Octavam Pentecostes IV. Augusti	
+2023-08-30	sanctoral	S. Rosæ a Sancta Maria Limanæ Virginis	III. classis	Commemoratio ad Laudes tantum: Ss. Felicis et Adaucti Martyrum	Tempora: Feria Quarta infra Hebd XIII post Octavam Pentecostes IV. Augusti	
+2023-08-31	sanctoral	S. Raymundi Nonnati Confessoris	III. classis		Tempora: Feria Quinta infra Hebd XIII post Octavam Pentecostes IV. Augusti	
+2023-09-01	temporal	Feria Sexta infra Hebd XIII post Octavam Pentecostes IV. Augusti	IV. classis		Commemoratio ad Laudes tantum: S. Ægidii Abbatis & Ss. Duodecim Fratrum Mártyrum	
+2023-09-02	sanctoral	S. Stephani Hungariæ Regis Confessoris	III. classis		Tempora: Sabbato infra Hebd XIII post Octavam Pentecostes IV. Augusti	Vesp. de seq.; nihil de præc.
+2023-09-03	temporal	Dominica XIV Post Pentecosten I. Septembris	II. classis			
+2023-09-04	temporal	Feria Secunda infra Hebd XIV post Octavam Pentecostes I. Septembris	IV. classis			
+2023-09-05	sanctoral	S. Laurentii Justiniani Episcopi et Confessoris	III. classis		Tempora: Feria Tertia infra Hebd XIV post Octavam Pentecostes I. Septembris	
+2023-09-06	temporal	Feria Quarta infra Hebd XIV post Octavam Pentecostes I. Septembris	IV. classis			
+2023-09-07	temporal	Feria Quinta infra Hebd XIV post Octavam Pentecostes I. Septembris	IV. classis			
+2023-09-08	sanctoral	In Nativitate Beatæ Mariæ Virginis	II. classis	Commemoratio ad Laudes tantum: S. Hadriani Martyris	Tempora: Feria Sexta infra Hebd XIV post Octavam Pentecostes I. Septembris	
+2023-09-09	temporal	Sanctæ Mariæ Sabbato	IV. classis		Commemoratio ad Laudes tantum: S. Gorgonii Martyris	Vesp. de seq.
+2023-09-10	temporal	Dominica XV Post Pentecosten II. Septembris	II. classis			
+2023-09-11	temporal	Feria Secunda infra Hebd XV post Octavam Pentecostes II. Septembris	IV. classis		Commemoratio ad Laudes tantum: Ss. Proti et Hyacinthi Martyrum	
+2023-09-12	sanctoral	S. Nominis Beatæ Mariæ Virginis	III. classis		Tempora: Feria Tertia infra Hebd XV post Octavam Pentecostes II. Septembris	
+2023-09-13	temporal	Feria Quarta infra Hebd XV post Octavam Pentecostes II. Septembris	IV. classis			
+2023-09-14	sanctoral	In Exaltatione Sanctæ Crucis	II. classis		Tempora: Feria Quinta infra Hebd XV post Octavam Pentecostes II. Septembris	
+2023-09-15	sanctoral	Septem Dolorum Beatæ Mariæ Virginis	II. classis	Commemoratio ad Laudes tantum: S. Nicomedis Martyris	Tempora: Feria Sexta infra Hebd XV post Octavam Pentecostes II. Septembris	
+2023-09-16	sanctoral	Ss. Cornelii Papæ et Cypriani Episcopi, Martyrum	III. classis	Commemoratio ad Laudes tantum: Ss. Euphemiæ, Luciæ et Geminiani Martyrum	Tempora: Sabbato infra Hebd XV post Octavam Pentecostes II. Septembris	Vesp. de seq.; nihil de præc.
+2023-09-17	temporal	Dominica XVI Post Pentecosten III. Septembris	II. classis			
+2023-09-18	sanctoral	S. Josephi de Cupertino Confessoris	III. classis		Tempora: Feria Secunda infra Hebd XVI post Octavam Pentecostes III. Septembris	
+2023-09-19	sanctoral	S. Januarii Episcopi et Sociorum Martyrum	III. classis		Tempora: Feria Tertia infra Hebd XVI post Octavam Pentecostes III. Septembris	
+2023-09-20	temporal	Feria Quarta Quattuor Temporum Septembris	II. classis		Commemoratio ad Laudes tantum: Ss. Eustachii et Sociorum Martyrum	
+2023-09-21	sanctoral	S. Matthæi Apostoli et Evangelistæ	II. classis		Tempora: Feria Quinta infra Hebd XVI post Octavam Pentecostes III. Septembris	
+2023-09-22	temporal	Feria Sexta Quattuor Temporum Septembris	II. classis		Commemoratio ad Laudes tantum: S. Thomæ de Villanova Episcopi et Confessoris & Ss. Mauritii et Sociorum Martyrum	
+2023-09-23	temporal	Sabbato Quattuor Temporum Septembris	II. classis		Commemoratio ad Laudes tantum: S. Lini Papæ et Martyris & S. Theclæ Virginis et Martyris	Vesp. de seq.
+2023-09-24	temporal	Dominica XVII Post Pentecosten IV. Septembris	II. classis			
+2023-09-25	temporal	Feria Secunda infra Hebd XVII post Octavam Pentecostes IV. Septembris	IV. classis			
+2023-09-26	temporal	Feria Tertia infra Hebd XVII post Octavam Pentecostes IV. Septembris	IV. classis		Commemoratio ad Laudes tantum: Ss. Cypriani et Justinæ Virginis, Martyrum	
+2023-09-27	sanctoral	Ss. Cosmæ et Damiani Martyrum	III. classis		Tempora: Feria Quarta infra Hebd XVII post Octavam Pentecostes IV. Septembris	
+2023-09-28	sanctoral	S. Wenceslai Ducis et Martyris	III. classis		Tempora: Feria Quinta infra Hebd XVII post Octavam Pentecostes IV. Septembris	Vesp. de seq.; nihil de præc.
+2023-09-29	sanctoral	In Dedicatione S. Michaëlis Archangelis	I. classis			
+2023-09-30	sanctoral	S. Hieronymi Presbyteris Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Sabbato infra Hebd XVII post Octavam Pentecostes IV. Septembris	Vesp. de seq.; nihil de præc.
+2023-10-01	temporal	Dominica XVIII Post Pentecosten I. Octobris	II. classis			
+2023-10-02	sanctoral	Ss. Angelorum Custodum	III. classis		Tempora: Feria Secunda infra Hebd XVIII post Octavam Pentecostes I. Octobris	
+2023-10-03	sanctoral	S. Theresiæ a Jesu Infante Virginis	III. classis		Tempora: Feria Tertia infra Hebd XVIII post Octavam Pentecostes I. Octobris	
+2023-10-04	sanctoral	S. Francisci Confessoris	III. classis		Tempora: Feria Quarta infra Hebd XVIII post Octavam Pentecostes I. Octobris	
+2023-10-05	temporal	Feria Quinta infra Hebd XVIII post Octavam Pentecostes I. Octobris	IV. classis		Commemoratio ad Laudes tantum: Ss. Placidi et Sociorum Martyrum	
+2023-10-06	sanctoral	S. Brunonis Confessoris	III. classis		Tempora: Feria Sexta infra Hebd XVIII post Octavam Pentecostes I. Octobris	
+2023-10-07	sanctoral	Beatæ Mariæ Virginis a Rosario	II. classis	Commemoratio ad Laudes tantum: S. Marci Papæ Confessoris	Tempora: Sabbato infra Hebd XVIII post Octavam Pentecostes I. Octobris	Vesp. de præc.; com. de seq. Dominica
+2023-10-08	temporal	Dominica XIX Post Pentecosten II. Octobris	II. classis			
+2023-10-09	sanctoral	S. Joannis Leonardi Confessoris	III. classis	Commemoratio ad Laudes tantum: Ss. Dionysii Epíscopi, Rustici et Eleutherii Martyrum	Tempora: Feria Secunda infra Hebd XIX post Octavam Pentecostes II. Octobris	
+2023-10-10	sanctoral	S. Francisci Borgiæ Confessoris	III. classis		Tempora: Feria Tertia infra Hebd XIX post Octavam Pentecostes II. Octobris	
+2023-10-11	sanctoral	Maternitatis Beatæ Mariæ Virginis	II. classis		Tempora: Feria Quarta infra Hebd XIX post Octavam Pentecostes II. Octobris	
+2023-10-12	temporal	Feria Quinta infra Hebd XIX post Octavam Pentecostes II. Octobris	IV. classis			
+2023-10-13	sanctoral	S. Eduardi Regis Confessoris	III. classis		Tempora: Feria Sexta infra Hebd XIX post Octavam Pentecostes II. Octobris	
+2023-10-14	sanctoral	S. Callisti Papæ et Martyris	III. classis		Tempora: Sabbato infra Hebd XIX post Octavam Pentecostes II. Octobris	Vesp. de seq.; nihil de præc.
+2023-10-15	temporal	Dominica XX Post Pentecosten III. Octobris	II. classis			
+2023-10-16	sanctoral	S. Hedwigis Viduæ	III. classis		Tempora: Feria Secunda infra Hebd XX post Octavam Pentecostes III. Octobris	
+2023-10-17	sanctoral	S. Margaritæ Mariæ Alacoque Virginis	III. classis		Tempora: Feria Tertia infra Hebd XX post Octavam Pentecostes III. Octobris	
+2023-10-18	sanctoral	S. Lucæ Evangelistæ	II. classis		Tempora: Feria Quarta infra Hebd XX post Octavam Pentecostes III. Octobris	
+2023-10-19	sanctoral	S. Petri de Alcantara Confessoris	III. classis		Tempora: Feria Quinta infra Hebd XX post Octavam Pentecostes III. Octobris	
+2023-10-20	sanctoral	S. Joannis Cantii Confessoris	III. classis		Tempora: Feria Sexta infra Hebd XX post Octavam Pentecostes III. Octobris	
+2023-10-21	temporal	Sanctæ Mariæ Sabbato	IV. classis		Commemoratio ad Laudes tantum: S. Hilarionis Abbatis	Vesp. de seq.
+2023-10-22	temporal	Dominica XXI Post Pentecosten IV. Octobris	II. classis			
+2023-10-23	sanctoral	S. Antonii Mariæ Claret Episcopi et Confessoris	III. classis		Tempora: Feria Secunda infra Hebd XXI post Octavam Pentecostes IV. Octobris	
+2023-10-24	sanctoral	S. Raphaëlis Archangeli	III. classis		Tempora: Feria Tertia infra Hebd XXI post Octavam Pentecostes IV. Octobris	
+2023-10-25	temporal	Feria Quarta infra Hebd XXI post Octavam Pentecostes IV. Octobris	IV. classis		Commemoratio ad Laudes tantum: Ss. Chrysanthi et Dariæ Martyrum	
+2023-10-26	temporal	Feria Quinta infra Hebd XXI post Octavam Pentecostes IV. Octobris	IV. classis		Commemoratio ad Laudes tantum: S. Evaristi Papæ et Martyris	
+2023-10-27	temporal	Feria Sexta infra Hebd XXI post Octavam Pentecostes IV. Octobris	IV. classis			
+2023-10-28	sanctoral	Ss. Simonis et Judæ Apostolorum	II. classis		Tempora: Sabbato infra Hebd XXI post Octavam Pentecostes IV. Octobris	Vesp. de seq.; nihil de præc.
+2023-10-29	sanctoral	Domini Nostri Jesu Christi Regis	I. classis			
+2023-10-30	temporal	Feria Secunda infra Hebd XXII post Octavam Pentecostes V. Octobris	IV. classis			
+2023-10-31	temporal	Feria Tertia infra Hebd XXII post Octavam Pentecostes V. Octobris	IV. classis			Vesp. de seq.; nihil de præc.
+2023-11-01	sanctoral	Omnium Sanctorum	I. classis			
+2023-11-02	sanctoral	In Commemoratione Omnium Fidelium Defunctorum	I. classis			
+2023-11-03	temporal	Feria Sexta infra Hebd XXII post Octavam Pentecostes V. Octobris	IV. classis			
+2023-11-04	sanctoral	S. Caroli Episcopi et Confessoris	III. classis	Commemoratio ad Laudes tantum: Ss. Vitalis et Agricolæ, Martyrum	Tempora: Sabbato infra Hebd XXII post Octavam Pentecostes V. Octobris	Vesp. de seq.; nihil de præc.
+2023-11-05	temporal	Dominica XXIII Post Pentecosten I. Novembris	II. classis			
+2023-11-06	temporal	Feria Secunda infra Hebd XXIII post Octavam Pentecostes I. Novembris	IV. classis			
+2023-11-07	temporal	Feria Tertia infra Hebd XXIII post Octavam Pentecostes I. Novembris	IV. classis			
+2023-11-08	temporal	Feria Quarta infra Hebd XXIII post Octavam Pentecostes I. Novembris	IV. classis		Commemoratio ad Laudes tantum: Ss. Quatuor Coronatorum Martyrum	
+2023-11-09	sanctoral	In Dedicatione Archibasilicæ Ss. Salvatoris	II. classis	Commemoratio ad Laudes tantum: S. Theodori Martyris	Tempora: Feria Quinta infra Hebd XXIII post Octavam Pentecostes I. Novembris	
+2023-11-10	sanctoral	S. Andreæ Avellini Confessoris	III. classis	Commemoratio ad Laudes tantum: Ss. Tryphonis, Respicii, et Nymphæ Virg., Martyrum	Tempora: Feria Sexta infra Hebd XXIII post Octavam Pentecostes I. Novembris	
+2023-11-11	sanctoral	S. Martini Episcopi et Confessoris	III. classis	Commemoratio ad Laudes tantum: S. Mennæ Martyris	Tempora: Sabbato infra Hebd XXIII post Octavam Pentecostes I. Novembris	Vesp. de seq.; nihil de præc.
+2023-11-12	temporal	Dominica V Post Epiphaniam III. Novembris	II. classis			
+2023-11-13	sanctoral	S. Didaci Confessoris	III. classis		Tempora: Feria II infra Hebd V post Epiphaniam III. Novembris	
+2023-11-14	sanctoral	S. Josaphat Episcopi et Martyris	III. classis		Tempora: Feria III infra Hebd V post Epiphaniam III. Novembris	
+2023-11-15	sanctoral	S. Alberti Magni Episcopi Confessoris et Ecclesiæ Doctoris	III. classis		Tempora: Feria IV infra Hebd V post Epiphaniam III. Novembris	
+2023-11-16	sanctoral	S. Gertrudis Virginis	III. classis		Tempora: Feria V infra Hebd V post Epiphaniam III. Novembris	
+2023-11-17	sanctoral	S. Gregorii Thaumaturgi Episcopi et Confessoris	III. classis		Tempora: Feria VI infra Hebd V post Epiphaniam III. Novembris	
+2023-11-18	sanctoral	In Dedicatione Basilicarum Ss. Apostolorum Petri et Pauli	III. classis		Tempora: Sabbato infra Hebd V post Epiphaniam III. Novembris	Vesp. de seq.; nihil de præc.
+2023-11-19	temporal	Dominica VI Post Epiphaniam IV. Novembris	II. classis			
+2023-11-20	sanctoral	S. Felicis de Valois Confessoris	III. classis		Tempora: Feria II infra Hebd VI post Epiphaniam IV. Novembris	
+2023-11-21	sanctoral	In Præsentatione Beatæ Mariæ Virginis	III. classis		Tempora: Feria III infra Hebd VI post Epiphaniam IV. Novembris	
+2023-11-22	sanctoral	S. Cæciliæ Virginis et Martyris	III. classis		Tempora: Feria IV infra Hebd VI post Epiphaniam IV. Novembris	
+2023-11-23	sanctoral	S. Clementis Papæ et Martyris	III. classis	Commemoratio ad Laudes tantum: S. Felicitatis Martyris	Tempora: Feria V infra Hebd VI post Epiphaniam IV. Novembris	
+2023-11-24	sanctoral	S. Joannis a Cruce Confessoris et Ecclesiæ Doctoris	III. classis	Commemoratio ad Laudes tantum: S. Chrysogoni Martyris	Tempora: Feria VI infra Hebd VI post Epiphaniam IV. Novembris	
+2023-11-25	sanctoral	S. Catharinæ Virginis et Martyris	III. classis		Tempora: Sabbato infra Hebd VI post Epiphaniam IV. Novembris	Vesp. de seq.; nihil de præc.
+2023-11-26	temporal	Dominica XXIV et Ultima Post Pentecosten V. Novembris	II. classis			
+2023-11-27	temporal	Feria Secunda infra Hebd XXIV post Octavam Pentecostes V. Novembris	IV. classis			
+2023-11-28	temporal	Feria Tertia infra Hebd XXIV post Octavam Pentecostes V. Novembris	IV. classis			
+2023-11-29	temporal	Feria Quarta infra Hebd XXIV post Octavam Pentecostes V. Novembris	IV. classis		Commemoratio ad Laudes tantum: S. Saturnini Martyris	
+2023-11-30	sanctoral	S. Andreæ Apostoli	II. classis		Tempora: Feria Quinta infra Hebd XXIV post Octavam Pentecostes V. Novembris	
+2023-12-01	temporal	Feria Sexta infra Hebd XXIV post Octavam Pentecostes V. Novembris	IV. classis			
+2023-12-02	sanctoral	S. Bibianæ Virginis et Martyris	III. classis		Tempora: Sabbato infra Hebd XXIV post Octavam Pentecostes V. Novembris	Vesp. de seq.; nihil de præc.
+2023-12-03	temporal	Dominica I Adventus	I. classis			
+2023-12-04	sanctoral	S. Petri Chrysologi Episcopi Confessoris et Ecclesiæ Doctoris	III. classis	Commemoratio: S. Barbaræ Virginis et Martyris	Commemoratio: Feria II infra Hebd I Adventus	
+2023-12-05	temporal	Feria III infra Hebd I Adventus	III. classis		Commemoratio ad Laudes tantum: S. Sabbæ Abbatis	
+2023-12-06	sanctoral	S. Nicolai Episcopi et Confessoris	III. classis		Commemoratio: Feria IV infra Hebd I Adventus	
+2023-12-07	sanctoral	S. Ambrosii Episcopi Confessoris et Ecclesiæ Doctoris	III. classis		Commemoratio: Feria V infra Hebd I Adventus	Vesp. de seq.; com. de off. priv. tantum
+2023-12-08	sanctoral	In Conceptione Immaculata Beatæ Mariæ Virginis	I. classis		Commemoratio: Feria VI infra Hebd I Adventus	
+2023-12-09	temporal	Sabbato infra Hebd I Adventus	III. classis			Vesp. de seq.
+2023-12-10	temporal	Dominica II Adventus	I. classis			
+2023-12-11	sanctoral	S. Damasi Papæ et Confessoris	III. classis		Commemoratio: Feria II infra Hebd II Adventus	
+2023-12-12	temporal	Feria III infra Hebd II Adventus	III. classis			
+2023-12-13	sanctoral	S. Luciæ Virginis et Martyris	III. classis		Commemoratio: Feria IV infra Hebd II Adventus	
+2023-12-14	temporal	Feria V infra Hebd II Adventus	III. classis			
+2023-12-15	temporal	Feria VI infra Hebd II Adventus	III. classis			
+2023-12-16	sanctoral	S. Eusebii Episcopi et Martyris	III. classis		Commemoratio: Sabbato infra Hebd II Adventus	Vesp. de seq.; nihil de præc.
+2023-12-17	temporal	Dominica III Adventus	I. classis			
+2023-12-18	temporal	Feria II infra Hebd III Adventus	II. classis			
+2023-12-19	temporal	Feria III infra Hebd III Adventus	II. classis			
+2023-12-20	temporal	Feria IV Quattuor Temporum Adventus	II. classis			
+2023-12-21	sanctoral	S. Thomæ Apostoli	II. classis		Commemoratio: Feria V infra Hebd III Adventus	
+2023-12-22	temporal	Feria VI Quattuor Temporum Adventus	II. classis			
+2023-12-23	temporal	Sabbato Quattuor Temporum Adventus	II. classis			Vesp. de seq.
+2023-12-24	temporal	In Vigilia Nativitatis Domini	I. classis		Commemoratio: Dominica IV Adventus	Vesp. de seq.; nihil de præc.
+2023-12-25	temporal	In Nativitate Domini	I. classis			
+2023-12-26	temporal	S. Stephani Protomartyris	II. classis		Commemoratio: Diei II infra Octavam Nativitatis	
+2023-12-27	temporal	S. Joannis Apostoli et Evangelistæ	II. classis		Commemoratio: Diei III infra Octavam Nativitatis	
+2023-12-28	temporal	Ss. Innocentium	II. classis		Commemoratio: Diei IV infra Octavam Nativitatis	
+2023-12-29	temporal	Diei V infra Octavam Nativitatis	II. classis		Commemoratio ad Laudes tantum: S. Thomæ Cantuariensis Episcopi et Martyris	
+2023-12-30	temporal	Diei VI infra Octavam Nativitatis	II. classis			Vesp. de seq.
+2023-12-31	temporal	Dominica Infra Octavam Nativitatis	II. classis			Vesp. de seq.; nihil de præc.

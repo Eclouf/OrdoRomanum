@@ -1,35 +1,57 @@
 # -*- encoding:utf-8 -*-
-from typing import Dict, Union
+"""
+    Fenêtre de l'application : elle affiche les pages de views/web, servies par cet ordinateur.
+"""
+import ctypes
+import sys
+import webbrowser
+from pathlib import Path
+
 import toga
-from views.GUI.pages.MainPage import MainPage
-from views.GUI.pages.SettingsPage import SettingsPage
+from toga.style.pack import Pack
 
-GenericPage = Union[MainPage, SettingsPage]
+from views.web import serveur
+
+RESSOURCES = Path(__file__).resolve().parent / 'resources'
 
 
-class TogaApp(toga.App):
+def preparer_affichage_web() -> None:
+    """
+    Charge la bibliothèque de l'affichage web de Windows (WebView2) par son chemin complet : le Python du Microsoft
+    Store ne la trouve pas seul, et la fenêtre reste alors vide derrière un message d'erreur.
+    """
+    if sys.platform == 'win32' and toga.backend == 'toga_winforms':
+        import WebView2
+        ctypes.WinDLL(str(WebView2.webview_runtime_dir / 'WebView2Loader.dll'))
+
+
+class OrdoApp(toga.App):
+    def __init__(self):
+        super().__init__('Ordo Romanum', 'com.eclouf.ordoromanum', icon=RESSOURCES / 'ordo200x200.png',
+                         author='Eclouf', description="Ordo liturgique romain, rubriques de 1960")
+
     def startup(self):
-        self.main_window = toga.MainWindow()
-        self.current_page_container = toga.Box()
-
-        # Create page instances
-        self.pages: Dict[str, MainPage | SettingsPage] = {
-            "main": MainPage(app=self),
-            "settings": SettingsPage(app=self),
-        }
-
-        # Set active page
-        self.go_to_page("main")
-
+        self.serveur, self.adresse = serveur.demarrer()
+        try:
+            preparer_affichage_web()
+            self.pages = toga.WebView(url=self.adresse, style=Pack(flex=1))
+        except Exception as e:
+            # Affichage web absent de ce système (Linux sans WebKit) : la fenêtre garde le serveur en marche
+            print(f'Affichage web indisponible ({e}) : ouverture dans le navigateur.')
+            self.pages = toga.Label(f"L'ordo est ouvert dans le navigateur : {self.adresse}\n"
+                                    "Laissez cette fenêtre ouverte.", style=Pack(margin=20))
+            webbrowser.open(self.adresse)
+        self.commands.add(toga.Command(
+            self.ouvrir_navigateur, 'Ouvrir dans le navigateur', group=toga.Group.FILE,
+            tooltip="Affiche l'ordo dans le navigateur, par exemple pour l'imprimer"))
+        self.main_window = toga.MainWindow(size=(1240, 820))
+        self.main_window.content = self.pages
         self.main_window.show()
 
-    def go_to_page(self, page_name: str):
-        # get the page wanted
-        next_page = self.pages.get(page_name)
-        if next_page is not None:
-            self.page = next_page
-        else:
-            self.page = MainPage(app=self)
+    def ouvrir_navigateur(self, commande, **_):
+        webbrowser.open(self.adresse)
 
-        # replace the current page by the new one
-        self.main_window.content = self.page.container
+    def on_exit(self):
+        self.serveur.shutdown()
+        self.serveur.server_close()
+        return True

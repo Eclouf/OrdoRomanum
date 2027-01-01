@@ -1,0 +1,1347 @@
+﻿fichier;champ;avant;apres;motif
+Sanctoral/01/01-05.txt;title;Très Saint Nom de Jésus;Férie;figé sur 2025
+Sanctoral/01/01-05.txt;degree;2;4;figé sur 2025
+Sanctoral/01/01-05.txt;#gloria;oui;;figé sur 2025
+Sanctoral/01/01-05.txt;messe;In nomine Jesu;;déplacé dans Temporal/holy_name.txt
+Sanctoral/01/01-05.txt;#credo;oui;;déplacé dans Temporal/holy_name.txt
+Sanctoral/01/01-05.txt;#preface;de la Nativité.;;déplacé dans Temporal/holy_name.txt
+Sanctoral/01/01-12.txt;title;La Sainte Famille;Férie;figé sur 2025
+Sanctoral/01/01-12.txt;degree;2;4;figé sur 2025
+Sanctoral/01/01-12.txt;rank;2;4;figé sur 2025
+Sanctoral/01/01-12.txt;#gloria;oui;;figé sur 2025
+Sanctoral/01/01-12.txt;#laudes;Commémoration: Premier Dimanche après l'Épiphanie;;figé sur 2025
+Sanctoral/01/01-12.txt;#commemoration;Premier Dimanche après l'Épiphanie;;figé sur 2025
+Sanctoral/01/01-18.txt;title;Sainte Prisque, Vierge et Martyre;Férie;simple mémoire
+Sanctoral/01/01-18.txt;degree;0;4;simple mémoire
+Sanctoral/01/01-18.txt;rank;20;4;simple mémoire
+Sanctoral/01/01-18.txt;type;Sanctoral;Temporal;simple mémoire
+Sanctoral/01/01-18.txt;color;1;;simple mémoire
+Sanctoral/01/01-18.txt;#common;11;;simple mémoire
+Sanctoral/01/01-19.txt;title;Saints Marius, Marthe Audifax et Abachum;Férie;simple mémoire
+Sanctoral/01/01-19.txt;degree;0;4;simple mémoire
+Sanctoral/01/01-19.txt;type;Sanctoral;Temporal;simple mémoire
+Sanctoral/01/01-19.txt;color;1;;simple mémoire
+Sanctoral/01/01-19.txt;#common;16;;simple mémoire
+Sanctoral/01/01-19.txt;#laudes;;Commémoration: Saints Marius, Marthe Audifax et Abachum;simple mémoire
+Sanctoral/01/01-19.txt;#commemoration;;Saints Marius, Marthe Audifax et Abachum;simple mémoire
+Sanctoral/01/01-26.txt;degree;2;3;classe
+Sanctoral/02/02-03.txt;title;Saint Blaise, Évêque et Martyr;Férie;simple mémoire
+Sanctoral/02/02-03.txt;degree;0;4;simple mémoire
+Sanctoral/02/02-03.txt;type;Sanctoral;Temporal;simple mémoire
+Sanctoral/02/02-03.txt;color;1;;simple mémoire
+Sanctoral/02/02-03.txt;#laudes;Mémoire: Saint Blaise, Évêque et Martyr;Commémoration: Saint Blaise, Évêque et Martyr;simple mémoire
+Sanctoral/02/02-03.txt;#commemoration;;Saint Blaise, Évêque et Martyr;simple mémoire
+Sanctoral/02/02-09.txt;degree;2;3;classe
+Sanctoral/02/02-14.txt;title;Saint Valentin, Prêtre et Martyr;Férie;simple mémoire
+Sanctoral/02/02-14.txt;degree;0;4;simple mémoire
+Sanctoral/02/02-14.txt;type;Sanctoral;Temporal;simple mémoire
+Sanctoral/02/02-14.txt;color;1;;simple mémoire
+Sanctoral/02/02-14.txt;#laudes;Mémoire: Saint Valentin, Prêtre et Martyr;Commémoration: Saint Valentin, Prêtre et Martyr;simple mémoire
+Sanctoral/02/02-14.txt;#commemoration;;Saint Valentin, Prêtre et Martyr;simple mémoire
+Sanctoral/02/02-15.txt;title;Saint Faustin et Jovite, Martyrs;Férie;simple mémoire
+Sanctoral/02/02-15.txt;degree;0;4;simple mémoire
+Sanctoral/02/02-15.txt;type;Sanctoral;Temporal;simple mémoire
+Sanctoral/02/02-15.txt;color;1;;simple mémoire
+Sanctoral/02/02-15.txt;#laudes;Mémoire: Saints Faustin et Jovite, Martyrs;Commémoration: Saints Faustin et Jovite, Martyrs;simple mémoire
+Sanctoral/02/02-15.txt;#commemoration;;Saints Faustin et Jovite, Martyrs;simple mémoire
+Sanctoral/02/02-18.txt;title;Saint Siméon, Évêque et Martyr;Férie;simple mémoire
+Sanctoral/02/02-18.txt;degree;0;4;simple mémoire
+Sanctoral/02/02-18.txt;type;Sanctoral;Temporal;simple mémoire
+Sanctoral/02/02-18.txt;color;1;;simple mémoire
+Sanctoral/02/02-18.txt;#laudes;Mémoire: Saint Siméon, Évêque et Martyr;Commémoration: Saint Siméon, Évêque et Martyr;simple mémoire
+Sanctoral/02/02-18.txt;#commemoration;;Saint Siméon, Évêque et Martyr;simple mémoire
+Sanctoral/02/02-23.txt;title;Dimanche de la Sexagésime;Saint Pierre Damien, Évêque, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/02/02-23.txt;degree;2;3;figé sur 2025
+Sanctoral/02/02-23.txt;rank;2;3;figé sur 2025
+Sanctoral/02/02-23.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/02/02-23.txt;#laudes;Commémoration: Saint Pierre Damien, Évêque, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/02/02-23.txt;#commemoration;Saint Pierre Damien, Évêque, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/03/03-02.txt;title;Dimanche de la Quinquagésime;Férie;figé sur 2025
+Sanctoral/03/03-02.txt;degree;2;4;figé sur 2025
+Sanctoral/03/03-02.txt;rank;2;4;figé sur 2025
+Sanctoral/03/03-02.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-05.txt;title;Mercredi des Cendres;Férie;figé sur 2025
+Sanctoral/03/03-05.txt;degree;1;4;figé sur 2025
+Sanctoral/03/03-05.txt;rank;1;4;figé sur 2025
+Sanctoral/03/03-05.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-06.txt;title;Jeudi après les Cendres;Saintes Perpétue et Félicité, Martyres;figé sur 2025
+Sanctoral/03/03-06.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-06.txt;#laudes;Commémoration: Saintes Perpétue et Félicité, Martyres;;figé sur 2025
+Sanctoral/03/03-06.txt;#commemoration;Saintes Perpétue et Félicité, Martyres;;figé sur 2025
+Sanctoral/03/03-07.txt;title;Vendredi après les Cendres;Saint Thomas d'Aquin, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/03/03-07.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-07.txt;#laudes;Commémoration: Saint Thomas d'Aquin, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/03/03-07.txt;#commemoration;Saint Thomas d'Aquin, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/03/03-08.txt;title;Samedi après les Cendres;Saint Jean de Dieu, Confesseur;figé sur 2025
+Sanctoral/03/03-08.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-08.txt;#laudes;Commémoration: Saint Jean de Dieu, Confesseur;;figé sur 2025
+Sanctoral/03/03-08.txt;#commemoration;Saint Jean de Dieu, Confesseur;;figé sur 2025
+Sanctoral/03/03-09.txt;title;Premier Dimanche de Carême;Sainte Françoise Romaine, Veuve;figé sur 2025
+Sanctoral/03/03-09.txt;degree;1;3;figé sur 2025
+Sanctoral/03/03-09.txt;rank;1;3;figé sur 2025
+Sanctoral/03/03-09.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-09.txt;#laudes;Commémoration: Sainte Françoise Romaine, Veuve;;figé sur 2025
+Sanctoral/03/03-09.txt;#commemoration;Sainte Françoise Romaine, Veuve;;figé sur 2025
+Sanctoral/03/03-10.txt;title;Lundi de la première semaine de Carême;Les Saints Quarante Martyrs;figé sur 2025
+Sanctoral/03/03-10.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-10.txt;#laudes;Commémoration: Les Saints Quarante Martyrs;;figé sur 2025
+Sanctoral/03/03-10.txt;#commemoration;Les Saints Quarante Martyrs;;figé sur 2025
+Sanctoral/03/03-11.txt;title;Mardi de la première semaine de Carême;Férie;figé sur 2025
+Sanctoral/03/03-11.txt;degree;3;4;figé sur 2025
+Sanctoral/03/03-11.txt;rank;3;4;figé sur 2025
+Sanctoral/03/03-11.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-12.txt;title;Mercredi des Quatre-Temps de Carême;Saint Grégoire le Grand, Pape, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/03/03-12.txt;degree;2;3;figé sur 2025
+Sanctoral/03/03-12.txt;rank;2;3;figé sur 2025
+Sanctoral/03/03-12.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-12.txt;#laudes;Commémoration: Saint Grégoire le Grand, Pape, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/03/03-12.txt;#commemoration;Saint Grégoire le Grand, Pape, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/03/03-13.txt;title;Jeudi de la première semaine de Carême;Férie;figé sur 2025
+Sanctoral/03/03-13.txt;degree;3;4;figé sur 2025
+Sanctoral/03/03-13.txt;rank;3;4;figé sur 2025
+Sanctoral/03/03-13.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-14.txt;title;Vendredi des Quatre-Temps de Carême;Férie;figé sur 2025
+Sanctoral/03/03-14.txt;degree;2;4;figé sur 2025
+Sanctoral/03/03-14.txt;rank;2;4;figé sur 2025
+Sanctoral/03/03-14.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-15.txt;title;Samedi des Quatre-Temps de Carême;Férie;figé sur 2025
+Sanctoral/03/03-15.txt;degree;2;4;figé sur 2025
+Sanctoral/03/03-15.txt;rank;2;4;figé sur 2025
+Sanctoral/03/03-15.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-16.txt;title;Deuxième Dimanche de Carême;Férie;figé sur 2025
+Sanctoral/03/03-16.txt;degree;1;4;figé sur 2025
+Sanctoral/03/03-16.txt;rank;1;4;figé sur 2025
+Sanctoral/03/03-16.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-17.txt;title;Lundi de la deuxième semaine de Carême;Saint Patrice, Évêque et Confesseur;figé sur 2025
+Sanctoral/03/03-17.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-17.txt;#laudes;Commémoration: Saint Patrice, Évêque et Confesseur;;figé sur 2025
+Sanctoral/03/03-17.txt;#commemoration;Saint Patrice, Évêque et Confesseur;;figé sur 2025
+Sanctoral/03/03-18.txt;title;Mardi de la deuxième semaine de Carême;Saint Cyrille de Jérusalem, Évêque de Jérusalem, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/03/03-18.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-18.txt;#laudes;Commémoration: Saint Cyrille de Jérusalem, Évêque de Jérusalem, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/03/03-18.txt;#commemoration;Saint Cyrille de Jérusalem, Évêque de Jérusalem, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/03/03-19.txt;#laudes;Commémoration: Mercredi de la deuxième semaine de Carême;;commémoraison de 2025
+Sanctoral/03/03-19.txt;#commemoration;Mercredi de la deuxième semaine de Carême;;commémoraison de 2025
+Sanctoral/03/03-20.txt;title;Jeudi de la deuxième semaine de Carême;Férie;figé sur 2025
+Sanctoral/03/03-20.txt;degree;3;4;figé sur 2025
+Sanctoral/03/03-20.txt;rank;3;4;figé sur 2025
+Sanctoral/03/03-20.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-21.txt;title;Vendredi de la deuxième semaine de Carême;Saint Benoît, Abbé;figé sur 2025
+Sanctoral/03/03-21.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-21.txt;#laudes;Commémoration: Saint Benoît, Abbé;;figé sur 2025
+Sanctoral/03/03-21.txt;#commemoration;Saint Benoît, Abbé;;figé sur 2025
+Sanctoral/03/03-22.txt;title;Samedi de la deuxième semaine de Carême;Férie;figé sur 2025
+Sanctoral/03/03-22.txt;degree;3;4;figé sur 2025
+Sanctoral/03/03-22.txt;rank;3;4;figé sur 2025
+Sanctoral/03/03-22.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-23.txt;title;Troisième Dimanche de Carême;Férie;figé sur 2025
+Sanctoral/03/03-23.txt;degree;1;4;figé sur 2025
+Sanctoral/03/03-23.txt;rank;1;4;figé sur 2025
+Sanctoral/03/03-23.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-24.txt;title;Lundi de la troisième semaine de Carême;Saint Gabriel, Archange;figé sur 2025
+Sanctoral/03/03-24.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-24.txt;#laudes;Commémoration: Saint Gabriel, Archange;;figé sur 2025
+Sanctoral/03/03-24.txt;#commemoration;Saint Gabriel, Archange;;figé sur 2025
+Sanctoral/03/03-25.txt;#laudes;Commémoration: Mardi de la troisième semaine de Carême;;commémoraison de 2025
+Sanctoral/03/03-25.txt;#commemoration;Mardi de la troisième semaine de Carême;;commémoraison de 2025
+Sanctoral/03/03-26.txt;title;Mercredi de la troisième semaine de Carême;Férie;figé sur 2025
+Sanctoral/03/03-26.txt;degree;3;4;figé sur 2025
+Sanctoral/03/03-26.txt;rank;3;4;figé sur 2025
+Sanctoral/03/03-26.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-27.txt;title;Jeudi de la troisième semaine de Carême;Saint Jean Damascène, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/03/03-27.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-27.txt;#laudes;Commémoration: Saint Jean Damascène, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/03/03-27.txt;#commemoration;Saint Jean Damascène, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/03/03-28.txt;title;Vendredi de la troisième semaine de Carême;Saint Jean de Capistran, Confesseur;figé sur 2025
+Sanctoral/03/03-28.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/03/03-28.txt;#laudes;Commémoration: Saint Jean de Capistran, Confesseur;;figé sur 2025
+Sanctoral/03/03-28.txt;#commemoration;Saint Jean de Capistran, Confesseur;;figé sur 2025
+Sanctoral/03/03-29.txt;title;Samedi de la troisième semaine de Carême;Férie;figé sur 2025
+Sanctoral/03/03-29.txt;degree;3;4;figé sur 2025
+Sanctoral/03/03-29.txt;rank;3;4;figé sur 2025
+Sanctoral/03/03-29.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-30.txt;title;Quatrième Dimanche de Carême;Férie;figé sur 2025
+Sanctoral/03/03-30.txt;degree;1;4;figé sur 2025
+Sanctoral/03/03-30.txt;rank;1;4;figé sur 2025
+Sanctoral/03/03-30.txt;#gloria;oui;;figé sur 2025
+Sanctoral/03/03-31.txt;title;Lundi de la quatrième semaine de Carême;Férie;figé sur 2025
+Sanctoral/03/03-31.txt;degree;3;4;figé sur 2025
+Sanctoral/03/03-31.txt;rank;3;4;figé sur 2025
+Sanctoral/03/03-31.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-01.txt;title;Mardi de la quatrième semaine de Carême;Férie;figé sur 2025
+Sanctoral/04/04-01.txt;degree;3;4;figé sur 2025
+Sanctoral/04/04-01.txt;rank;3;4;figé sur 2025
+Sanctoral/04/04-01.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-02.txt;title;Mercredi de la quatrième semaine de Carême;Saint François de Paule, Confesseur;figé sur 2025
+Sanctoral/04/04-02.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-02.txt;#laudes;Commémoration: Saint François de Paule, Confesseur;;figé sur 2025
+Sanctoral/04/04-02.txt;#commemoration;Saint François de Paule, Confesseur;;figé sur 2025
+Sanctoral/04/04-03.txt;title;Jeudi de la quatrième semaine de Carême;Férie;figé sur 2025
+Sanctoral/04/04-03.txt;degree;3;4;figé sur 2025
+Sanctoral/04/04-03.txt;rank;3;4;figé sur 2025
+Sanctoral/04/04-03.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-04.txt;title;Vendredi de la quatrième semaine de Carême;Saint Isidore, Évêque, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/04/04-04.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-04.txt;#laudes;Commémoration: Saint Isidore, Évêque, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/04/04-04.txt;#commemoration;Saint Isidore, Évêque, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/04/04-05.txt;title;Samedi de la quatrième semaine de Carême;Saint Vincent Ferrier, Confesseur;figé sur 2025
+Sanctoral/04/04-05.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-05.txt;#laudes;Commémoration: Saint Vincent Ferrier, Confesseur;;figé sur 2025
+Sanctoral/04/04-05.txt;#commemoration;Saint Vincent Ferrier, Confesseur;;figé sur 2025
+Sanctoral/04/04-06.txt;title;Premier Dimanche de la Passion;Férie;figé sur 2025
+Sanctoral/04/04-06.txt;degree;1;4;figé sur 2025
+Sanctoral/04/04-06.txt;rank;1;4;figé sur 2025
+Sanctoral/04/04-06.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-07.txt;title;Lundi de la première semaine de la Passion;Férie;figé sur 2025
+Sanctoral/04/04-07.txt;degree;3;4;figé sur 2025
+Sanctoral/04/04-07.txt;rank;3;4;figé sur 2025
+Sanctoral/04/04-07.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-08.txt;title;Mardi de la première semaine de la Passion;Férie;figé sur 2025
+Sanctoral/04/04-08.txt;degree;3;4;figé sur 2025
+Sanctoral/04/04-08.txt;rank;3;4;figé sur 2025
+Sanctoral/04/04-08.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-09.txt;title;Mercredi de la première semaine de la Passion;Férie;figé sur 2025
+Sanctoral/04/04-09.txt;degree;3;4;figé sur 2025
+Sanctoral/04/04-09.txt;rank;3;4;figé sur 2025
+Sanctoral/04/04-09.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-10.txt;title;Jeudi de la première semaine de la Passion;Férie;figé sur 2025
+Sanctoral/04/04-10.txt;degree;3;4;figé sur 2025
+Sanctoral/04/04-10.txt;rank;3;4;figé sur 2025
+Sanctoral/04/04-10.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-11.txt;title;Vendredi de la première semaine de la Passion;Saint Léon Premier, Pape, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/04/04-11.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-11.txt;#laudes;"Commémoration: Saint Léon Premier, Pape, Confesseur et Docteur de l'Église; Notre-Dame des Sept Douleurs";;figé sur 2025
+Sanctoral/04/04-11.txt;#commemoration;"Saint Léon Premier, Pape, Confesseur et Docteur de l'Église; Notre-Dame des Sept Douleurs";;figé sur 2025
+Temporal/fri_lent_5.txt;#laudes;Laudes II;Laudes II. Commémoration: Notre-Dame des Sept Douleurs;déplacé de Sanctoral/04/04-11.txt
+Temporal/fri_lent_5.txt;#commemoration;;Notre-Dame des Sept Douleurs;déplacé de Sanctoral/04/04-11.txt
+Sanctoral/04/04-12.txt;title;Samedi de la première semaine de la Passion;Férie;figé sur 2025
+Sanctoral/04/04-12.txt;degree;3;4;figé sur 2025
+Sanctoral/04/04-12.txt;rank;3;4;figé sur 2025
+Sanctoral/04/04-12.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-13.txt;title;Deuxième dimanche de la Passion, ou des Rameaux;Saint Herménégilde, Martyr;figé sur 2025
+Sanctoral/04/04-13.txt;degree;1;3;figé sur 2025
+Sanctoral/04/04-13.txt;rank;1;3;figé sur 2025
+Sanctoral/04/04-13.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-13.txt;#laudes;Commémoration: Saint Herménégilde, Martyr;;figé sur 2025
+Sanctoral/04/04-13.txt;#commemoration;Saint Herménégilde, Martyr;;figé sur 2025
+Sanctoral/04/04-14.txt;title;Lundi Saint;Saint Justin, Martyr;figé sur 2025
+Sanctoral/04/04-14.txt;degree;1;3;figé sur 2025
+Sanctoral/04/04-14.txt;rank;1;3;figé sur 2025
+Sanctoral/04/04-14.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-14.txt;#laudes;"Commémoration: Saint Justin, Martyr; Saints Tiburce, Valérien et Maxime, Martyrs";Commémoration: Saints Tiburce, Valérien et Maxime, Martyrs;figé sur 2025
+Sanctoral/04/04-14.txt;#commemoration;"Saint Justin, Martyr; Saints Tiburce, Valérien et Maxime, Martyrs";Saints Tiburce, Valérien et Maxime, Martyrs;figé sur 2025
+Sanctoral/04/04-15.txt;title;Mardi Saint;Férie;figé sur 2025
+Sanctoral/04/04-15.txt;degree;1;4;figé sur 2025
+Sanctoral/04/04-15.txt;rank;1;4;figé sur 2025
+Sanctoral/04/04-15.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-16.txt;title;Mercredi Saint;Férie;figé sur 2025
+Sanctoral/04/04-16.txt;degree;1;4;figé sur 2025
+Sanctoral/04/04-16.txt;rank;1;4;figé sur 2025
+Sanctoral/04/04-16.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-17.txt;title;Jeudi Saint;Férie;figé sur 2025
+Sanctoral/04/04-17.txt;degree;1;4;figé sur 2025
+Sanctoral/04/04-17.txt;rank;1;4;figé sur 2025
+Sanctoral/04/04-17.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-18.txt;title;Vendredi Saint;Férie;figé sur 2025
+Sanctoral/04/04-18.txt;degree;1;4;figé sur 2025
+Sanctoral/04/04-18.txt;rank;1;4;figé sur 2025
+Sanctoral/04/04-18.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-19.txt;title;Samedi Saint;Férie;figé sur 2025
+Sanctoral/04/04-19.txt;degree;1;4;figé sur 2025
+Sanctoral/04/04-19.txt;rank;1;4;figé sur 2025
+Sanctoral/04/04-19.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-20.txt;title;Dimanche de Pâques;Férie;figé sur 2025
+Sanctoral/04/04-20.txt;degree;1;4;figé sur 2025
+Sanctoral/04/04-20.txt;rank;1;4;figé sur 2025
+Sanctoral/04/04-20.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-21.txt;title;Lundi de Pâques;Saint Anselme, Évêque, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/04/04-21.txt;degree;1;3;figé sur 2025
+Sanctoral/04/04-21.txt;rank;1;3;figé sur 2025
+Sanctoral/04/04-21.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-21.txt;#laudes;Commémoration: Saint Anselme, Évêque, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/04/04-21.txt;#commemoration;Saint Anselme, Évêque, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/04/04-22.txt;title;Mardi de Pâques;Saints Sôter et Caïus, Pontifes Suprêmes et Martyrs;figé sur 2025
+Sanctoral/04/04-22.txt;degree;1;3;figé sur 2025
+Sanctoral/04/04-22.txt;rank;1;3;figé sur 2025
+Sanctoral/04/04-22.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-22.txt;#laudes;Commémoration: Saints Sôter et Caïus, Pontifes Suprêmes et Martyrs;;figé sur 2025
+Sanctoral/04/04-22.txt;#commemoration;Saints Sôter et Caïus, Pontifes Suprêmes et Martyrs;;figé sur 2025
+Sanctoral/04/04-23.txt;title;Mercredi de Pâques;Férie;figé sur 2025
+Sanctoral/04/04-23.txt;degree;1;4;figé sur 2025
+Sanctoral/04/04-23.txt;rank;1;4;figé sur 2025
+Sanctoral/04/04-23.txt;#gloria;oui;;figé sur 2025
+Sanctoral/04/04-24.txt;title;Jeudi de Pâques;Saint Fidèle de Sigmaringen, Martyr;figé sur 2025
+Sanctoral/04/04-24.txt;degree;1;3;figé sur 2025
+Sanctoral/04/04-24.txt;rank;1;3;figé sur 2025
+Sanctoral/04/04-24.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-24.txt;#laudes;Commémoration: Saint Fidèle de Sigmaringen, Martyr;;figé sur 2025
+Sanctoral/04/04-24.txt;#commemoration;Saint Fidèle de Sigmaringen, Martyr;;figé sur 2025
+Sanctoral/04/04-25.txt;title;Vendredi de Pâques;Saint Marc, Évangéliste;figé sur 2025
+Sanctoral/04/04-25.txt;degree;1;2;figé sur 2025
+Sanctoral/04/04-25.txt;rank;1;2;figé sur 2025
+Sanctoral/04/04-25.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-25.txt;#laudes;Commémoration: Saint Marc, Évangéliste;;figé sur 2025
+Sanctoral/04/04-25.txt;#commemoration;Saint Marc, Évangéliste;;figé sur 2025
+Sanctoral/04/04-26.txt;title;Samedi in Albis;Saints Clet et Marcellin, Souverains Pontifes et Martyrs;figé sur 2025
+Sanctoral/04/04-26.txt;degree;1;3;figé sur 2025
+Sanctoral/04/04-26.txt;rank;1;3;figé sur 2025
+Sanctoral/04/04-26.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-26.txt;#laudes;Commémoration: Saints Clet et Marcellin, Souverains Pontifes et Martyrs;;figé sur 2025
+Sanctoral/04/04-26.txt;#commemoration;Saints Clet et Marcellin, Souverains Pontifes et Martyrs;;figé sur 2025
+Sanctoral/04/04-27.txt;title;Dimanche in Albis;Saint Pierre Canisius, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/04/04-27.txt;degree;1;3;figé sur 2025
+Sanctoral/04/04-27.txt;rank;1;3;figé sur 2025
+Sanctoral/04/04-27.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/04/04-27.txt;#laudes;Commémoration: Saint Pierre Canisius, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/04/04-27.txt;#commemoration;Saint Pierre Canisius, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/05/05-04.txt;title;Deuxième dimanche après Pâques;Sainte Monique, Veuve;figé sur 2025
+Sanctoral/05/05-04.txt;degree;2;3;figé sur 2025
+Sanctoral/05/05-04.txt;rank;2;3;figé sur 2025
+Sanctoral/05/05-04.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/05/05-04.txt;#laudes;Commémoration: Sainte Monique, Veuve;;figé sur 2025
+Sanctoral/05/05-04.txt;#commemoration;Sainte Monique, Veuve;;figé sur 2025
+Sanctoral/05/05-11.txt;title;Troisième Dimanche après Pâques;Saints Philippe et Jacques, Apôtres;figé sur 2025
+Sanctoral/05/05-11.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/05/05-11.txt;#laudes;Commémoration: Saints Philippe et Jacques, Apôtres;;figé sur 2025
+Sanctoral/05/05-11.txt;#commemoration;Saints Philippe et Jacques, Apôtres;;figé sur 2025
+Sanctoral/05/05-18.txt;title;Quatrième Dimanche après Pâques;Saint Venant, Martyr;figé sur 2025
+Sanctoral/05/05-18.txt;degree;2;3;figé sur 2025
+Sanctoral/05/05-18.txt;rank;2;3;figé sur 2025
+Sanctoral/05/05-18.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/05/05-18.txt;#laudes;Commémoration: Saint Venant, Martyr;;figé sur 2025
+Sanctoral/05/05-18.txt;#commemoration;Saint Venant, Martyr;;figé sur 2025
+Sanctoral/05/05-25.txt;title;Cinquième Dimanche après Pâques;Saint Grégoire VII, Pape et Confesseur;figé sur 2025
+Sanctoral/05/05-25.txt;degree;2;3;figé sur 2025
+Sanctoral/05/05-25.txt;rank;2;3;figé sur 2025
+Sanctoral/05/05-25.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/05/05-25.txt;#laudes;"Commémoration: Saint Grégoire VII, Pape et Confesseur; Saint Urbain, Pape et Martyr";Commémoration: Saint Urbain, Pape et Martyr;figé sur 2025
+Sanctoral/05/05-25.txt;#commemoration;"Saint Grégoire VII, Pape et Confesseur; Saint Urbain, Pape et Martyr";Saint Urbain, Pape et Martyr;figé sur 2025
+Sanctoral/05/05-28.txt;title;Vigile de l'Ascension;Saint Augustin, Évêque et Confesseur;figé sur 2025
+Sanctoral/05/05-28.txt;degree;2;3;figé sur 2025
+Sanctoral/05/05-28.txt;rank;2;3;figé sur 2025
+Sanctoral/05/05-28.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/05/05-28.txt;#laudes;Commémoration: Saint Augustin, Évêque et Confesseur;;figé sur 2025
+Sanctoral/05/05-28.txt;#commemoration;Saint Augustin, Évêque et Confesseur;;figé sur 2025
+Sanctoral/05/05-29.txt;title;Ascension du Seigneur;Sainte Marie-Madeleine de Pazzi, Vierge;figé sur 2025
+Sanctoral/05/05-29.txt;degree;1;3;figé sur 2025
+Sanctoral/05/05-29.txt;rank;1;3;figé sur 2025
+Sanctoral/05/05-29.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/05/05-29.txt;#laudes;Commémoration: Sainte Marie-Madeleine de Pazzi, Vierge;;figé sur 2025
+Sanctoral/05/05-29.txt;#commemoration;Sainte Marie-Madeleine de Pazzi, Vierge;;figé sur 2025
+Sanctoral/06/06-01.txt;title;Dimanche après l'Ascension;Sainte Angèle Merici, Vierge;figé sur 2025
+Sanctoral/06/06-01.txt;degree;2;3;figé sur 2025
+Sanctoral/06/06-01.txt;rank;2;3;figé sur 2025
+Sanctoral/06/06-01.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/06/06-01.txt;#laudes;Commémoration: Sainte Angèle Merici, Vierge;;figé sur 2025
+Sanctoral/06/06-01.txt;#commemoration;Sainte Angèle Merici, Vierge;;figé sur 2025
+Sanctoral/06/06-07.txt;title;Samedi en la Vigile de la Pentecôte;Férie;figé sur 2025
+Sanctoral/06/06-07.txt;degree;1;4;figé sur 2025
+Sanctoral/06/06-07.txt;rank;1;4;figé sur 2025
+Sanctoral/06/06-07.txt;#gloria;oui;;figé sur 2025
+Sanctoral/06/06-08.txt;title;Dimanche de la Pentecôte;Férie;figé sur 2025
+Sanctoral/06/06-08.txt;degree;1;4;figé sur 2025
+Sanctoral/06/06-08.txt;rank;1;4;figé sur 2025
+Sanctoral/06/06-08.txt;#gloria;oui;;figé sur 2025
+Sanctoral/06/06-09.txt;title;Lundi de la Pentecôte;Férie;figé sur 2025
+Sanctoral/06/06-09.txt;degree;1;4;figé sur 2025
+Sanctoral/06/06-09.txt;rank;1;4;figé sur 2025
+Sanctoral/06/06-09.txt;#gloria;oui;;figé sur 2025
+Sanctoral/06/06-10.txt;title;Mardi de la Pentecôte;Sainte Marguerite, Reine et Veuve;figé sur 2025
+Sanctoral/06/06-10.txt;degree;1;3;figé sur 2025
+Sanctoral/06/06-10.txt;rank;1;3;figé sur 2025
+Sanctoral/06/06-10.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/06/06-10.txt;#laudes;Commémoration: Sainte Marguerite, Reine et Veuve;;figé sur 2025
+Sanctoral/06/06-10.txt;#commemoration;Sainte Marguerite, Reine et Veuve;;figé sur 2025
+Sanctoral/06/06-11.txt;title;Mercredi des Quatre-Temps de Pentecôte;Saint Barnabé, Apôtre;figé sur 2025
+Sanctoral/06/06-11.txt;degree;1;3;figé sur 2025
+Sanctoral/06/06-11.txt;rank;1;3;figé sur 2025
+Sanctoral/06/06-11.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/06/06-11.txt;#laudes;Commémoration: Saint Barnabé, Apôtre;;figé sur 2025
+Sanctoral/06/06-11.txt;#commemoration;Saint Barnabé, Apôtre;;figé sur 2025
+Sanctoral/06/06-12.txt;title;Jeudi de la Pentecôte;Saint Jean de Saint-Facond, Confesseur;figé sur 2025
+Sanctoral/06/06-12.txt;degree;1;3;figé sur 2025
+Sanctoral/06/06-12.txt;rank;1;3;figé sur 2025
+Sanctoral/06/06-12.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/06/06-12.txt;#laudes;"Commémoration: Saint Jean de Saint-Facond, Confesseur; Saints Basilide, Cyrin, Nabor et Nazaire, Martyrs";Commémoration: Saints Basilide, Cyrin, Nabor et Nazaire, Martyrs;figé sur 2025
+Sanctoral/06/06-12.txt;#commemoration;"Saint Jean de Saint-Facond, Confesseur; Saints Basilide, Cyrin, Nabor et Nazaire, Martyrs";Saints Basilide, Cyrin, Nabor et Nazaire, Martyrs;figé sur 2025
+Sanctoral/06/06-13.txt;title;Vendredi des Quatre-Temps de Pentecôte;Saint Antoine de Padoue, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/06/06-13.txt;degree;1;3;figé sur 2025
+Sanctoral/06/06-13.txt;rank;1;3;figé sur 2025
+Sanctoral/06/06-13.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/06/06-13.txt;#laudes;Commémoration: Saint Antoine de Padoue, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/06/06-13.txt;#commemoration;Saint Antoine de Padoue, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/06/06-14.txt;title;Samedi des Quatre-Temps de Pentecôte;Saint Basile le Grand, Évêque, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/06/06-14.txt;degree;1;3;figé sur 2025
+Sanctoral/06/06-14.txt;rank;1;3;figé sur 2025
+Sanctoral/06/06-14.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/06/06-14.txt;#laudes;Commémoration: Saint Basile le Grand, Évêque, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/06/06-14.txt;#commemoration;Saint Basile le Grand, Évêque, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/06/06-15.txt;title;Fête de la Très Sainte Trinité;Férie;figé sur 2025
+Sanctoral/06/06-15.txt;degree;1;4;figé sur 2025
+Sanctoral/06/06-15.txt;rank;1;4;figé sur 2025
+Sanctoral/06/06-15.txt;#gloria;oui;;figé sur 2025
+Sanctoral/06/06-15.txt;#laudes;"Commémoration: Premier Dimanche après la Pentecôte; Saints Vite, Modeste et Crescence, Martyrs";Commémoration: Saints Vite, Modeste et Crescence, Martyrs;figé sur 2025
+Sanctoral/06/06-15.txt;#commemoration;"Premier Dimanche après la Pentecôte; Saints Vite, Modeste et Crescence, Martyrs";Saints Vite, Modeste et Crescence, Martyrs;figé sur 2025
+Sanctoral/06/06-19.txt;title;Fête du Très Saint Corps du Christ;Sainte Julienne Falconieri, Vierge;figé sur 2025
+Sanctoral/06/06-19.txt;degree;1;3;figé sur 2025
+Sanctoral/06/06-19.txt;rank;1;3;figé sur 2025
+Sanctoral/06/06-19.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/06/06-19.txt;#laudes;"Commémoration: Sainte Julienne Falconieri, Vierge; Saints Gervais et Protais, Martyrs";Commémoration: Saints Gervais et Protais, Martyrs;figé sur 2025
+Sanctoral/06/06-19.txt;#commemoration;"Sainte Julienne Falconieri, Vierge; Saints Gervais et Protais, Martyrs";Saints Gervais et Protais, Martyrs;figé sur 2025
+Sanctoral/06/06-22.txt;title;Deuxième Dimanche après la Pentecôte;Saint Paulin, Évêque et Confesseur;figé sur 2025
+Sanctoral/06/06-22.txt;degree;2;3;figé sur 2025
+Sanctoral/06/06-22.txt;rank;2;3;figé sur 2025
+Sanctoral/06/06-22.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/06/06-22.txt;#laudes;Commémoration: Saint Paulin, Évêque et Confesseur;;figé sur 2025
+Sanctoral/06/06-22.txt;#commemoration;Saint Paulin, Évêque et Confesseur;;figé sur 2025
+Sanctoral/06/06-27.txt;title;Fête du Très Saint Cur de Jésus;Férie;figé sur 2025
+Sanctoral/06/06-27.txt;degree;1;4;figé sur 2025
+Sanctoral/06/06-27.txt;rank;1;4;figé sur 2025
+Sanctoral/06/06-27.txt;#gloria;oui;;figé sur 2025
+Sanctoral/06/06-29.txt;#laudes;Commémoration: Troisième Dimanche après la Pentecôte;;commémoraison de 2025
+Sanctoral/06/06-29.txt;#commemoration;Troisième Dimanche après la Pentecôte;;commémoraison de 2025
+Sanctoral/07/07-06.txt;title;Quatrième Dimanche après la Pentecôte;Férie;figé sur 2025
+Sanctoral/07/07-06.txt;degree;2;4;figé sur 2025
+Sanctoral/07/07-06.txt;rank;2;4;figé sur 2025
+Sanctoral/07/07-06.txt;#gloria;oui;;figé sur 2025
+Sanctoral/07/07-13.txt;title;Cinquième Dimanche après la Pentecôte;Férie;figé sur 2025
+Sanctoral/07/07-13.txt;degree;2;4;figé sur 2025
+Sanctoral/07/07-13.txt;rank;2;4;figé sur 2025
+Sanctoral/07/07-13.txt;#gloria;oui;;figé sur 2025
+Sanctoral/07/07-20.txt;title;Sixième Dimanche après la Pentecôte;Saint Jérôme Émilien, Confesseur;figé sur 2025
+Sanctoral/07/07-20.txt;degree;2;3;figé sur 2025
+Sanctoral/07/07-20.txt;rank;2;3;figé sur 2025
+Sanctoral/07/07-20.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/07/07-20.txt;#laudes;"Commémoration: Saint Jérôme Émilien, Confesseur; Sainte Marguerite, Vierge et Martyre";Commémoration: Sainte Marguerite, Vierge et Martyre;figé sur 2025
+Sanctoral/07/07-20.txt;#commemoration;"Saint Jérôme Émilien, Confesseur; Sainte Marguerite, Vierge et Martyre";Sainte Marguerite, Vierge et Martyre;figé sur 2025
+Sanctoral/07/07-27.txt;title;Septième Dimanche après la Pentecôte;Férie;figé sur 2025
+Sanctoral/07/07-27.txt;degree;2;4;figé sur 2025
+Sanctoral/07/07-27.txt;rank;2;4;figé sur 2025
+Sanctoral/07/07-27.txt;#gloria;oui;;figé sur 2025
+Sanctoral/08/08-03.txt;title;Huitième Dimanche après la Pentecôte;Férie;figé sur 2025
+Sanctoral/08/08-03.txt;degree;2;4;figé sur 2025
+Sanctoral/08/08-03.txt;rank;2;4;figé sur 2025
+Sanctoral/08/08-03.txt;#gloria;oui;;figé sur 2025
+Sanctoral/08/08-10.txt;title;Neuvième Dimanche après la Pentecôte;Saint Laurent, Martyr;figé sur 2025
+Sanctoral/08/08-10.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/08/08-10.txt;#laudes;Commémoration: Saint Laurent, Martyr;;figé sur 2025
+Sanctoral/08/08-10.txt;#commemoration;Saint Laurent, Martyr;;figé sur 2025
+Sanctoral/08/08-16.txt;title;Saint Joachim, Père de la Très Sante Vierge Marie;Saint Joachim, Père de la Très Sainte Vierge Marie;coquille
+Sanctoral/08/08-17.txt;title;Dixième Dimanche après la Pentecôte;Saint Hyacinthe, Confesseur;figé sur 2025
+Sanctoral/08/08-17.txt;degree;2;3;figé sur 2025
+Sanctoral/08/08-17.txt;rank;2;3;figé sur 2025
+Sanctoral/08/08-17.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/08/08-17.txt;#laudes;Commémoration: Saint Hyacinthe, Confesseur;;figé sur 2025
+Sanctoral/08/08-17.txt;#commemoration;Saint Hyacinthe, Confesseur;;figé sur 2025
+Sanctoral/08/08-22.txt;title;Le Cur Immaculé de la Bienheureuse Vierge Marie;Le Cœur Immaculé de la Bienheureuse Vierge Marie;coquille
+Sanctoral/08/08-24.txt;title;Onzième Dimanche après la Pentecôte;Saint Barthélemy, Apôtre;figé sur 2025
+Sanctoral/08/08-24.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/08/08-24.txt;#laudes;Commémoration: Saint Barthélemy, Apôtre;;figé sur 2025
+Sanctoral/08/08-24.txt;#commemoration;Saint Barthélemy, Apôtre;;figé sur 2025
+Sanctoral/08/08-31.txt;title;Douzième Dimanche après la Pentecôte;Saint Raymond Nonnat, Confesseur;figé sur 2025
+Sanctoral/08/08-31.txt;degree;2;3;figé sur 2025
+Sanctoral/08/08-31.txt;rank;2;3;figé sur 2025
+Sanctoral/08/08-31.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/08/08-31.txt;#laudes;Commémoration: Saint Raymond Nonnat, Confesseur;;figé sur 2025
+Sanctoral/08/08-31.txt;#commemoration;Saint Raymond Nonnat, Confesseur;;figé sur 2025
+Sanctoral/09/09-07.txt;title;Treizième Dimanche après la Pentecôte;Férie;figé sur 2025
+Sanctoral/09/09-07.txt;degree;2;4;figé sur 2025
+Sanctoral/09/09-07.txt;rank;2;4;figé sur 2025
+Sanctoral/09/09-07.txt;#gloria;oui;;figé sur 2025
+Sanctoral/09/09-14.txt;title;Quatorzième Dimanche après la Pentecôte;Exaltation de la Sainte Croix;figé sur 2025
+Sanctoral/09/09-14.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/09/09-14.txt;#laudes;Commémoration: Exaltation de la Sainte Croix;;figé sur 2025
+Sanctoral/09/09-14.txt;#commemoration;Exaltation de la Sainte Croix;;figé sur 2025
+Sanctoral/09/09-24.txt;title;Mercredi des Quatre-Temps de Septembre;Férie;figé sur 2025
+Sanctoral/09/09-24.txt;degree;2;4;figé sur 2025
+Sanctoral/09/09-24.txt;rank;2;4;figé sur 2025
+Sanctoral/09/09-24.txt;#gloria;oui;;figé sur 2025
+Sanctoral/09/09-26.txt;title;Vendredi des Quatre-Temps de Septembre;Férie;figé sur 2025
+Sanctoral/09/09-26.txt;degree;2;4;figé sur 2025
+Sanctoral/09/09-26.txt;rank;2;4;figé sur 2025
+Sanctoral/09/09-26.txt;#gloria;oui;;figé sur 2025
+Sanctoral/10/10-05.txt;title;Saints Placide et ses Compagnons, Martyrs;Férie;simple mémoire
+Sanctoral/10/10-05.txt;degree;2;4;simple mémoire
+Sanctoral/10/10-05.txt;type;Sanctoral;Temporal;simple mémoire
+Sanctoral/10/10-05.txt;occ;F3;f4;simple mémoire
+Sanctoral/10/10-05.txt;con;F3;f4;simple mémoire
+Sanctoral/10/10-05.txt;color;1;;simple mémoire
+Sanctoral/10/10-05.txt;#laudes;Mémoire: Saints Placide et ses Compagnons, Martyrs;Commémoration: Saints Placide et ses Compagnons, Martyrs;simple mémoire
+Sanctoral/10/10-12.txt;title;Dix-huitième Dimanche après la Pentecôte;Férie;figé sur 2025
+Sanctoral/10/10-12.txt;degree;2;4;figé sur 2025
+Sanctoral/10/10-12.txt;rank;2;4;figé sur 2025
+Sanctoral/10/10-12.txt;#gloria;oui;;figé sur 2025
+Sanctoral/10/10-19.txt;title;Dix-neuvième Dimanche après la Pentecôte;Saint Pierre d'Alcantara, Confesseur;figé sur 2025
+Sanctoral/10/10-19.txt;degree;2;3;figé sur 2025
+Sanctoral/10/10-19.txt;rank;2;3;figé sur 2025
+Sanctoral/10/10-19.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/10/10-19.txt;#laudes;Commémoration: Saint Pierre d'Alcantara, Confesseur;;figé sur 2025
+Sanctoral/10/10-19.txt;#commemoration;Saint Pierre d'Alcantara, Confesseur;;figé sur 2025
+Sanctoral/10/10-26.txt;title;Notre-Seigneur Jésus-Christ Roi;Férie;figé sur 2025
+Sanctoral/10/10-26.txt;degree;1;4;figé sur 2025
+Sanctoral/10/10-26.txt;rank;1;4;figé sur 2025
+Sanctoral/10/10-26.txt;type;Sanctoral;Temporal;figé sur 2025
+Sanctoral/10/10-26.txt;#gloria;oui;;figé sur 2025
+Sanctoral/10/10-26.txt;#laudes;"Commémoration: Vingtième Dimanche après la Pentecôte; Saint Évariste, Pape et Martyr";Commémoration: Saint Évariste, Pape et Martyr;figé sur 2025
+Sanctoral/10/10-26.txt;#commemoration;"Vingtième Dimanche après la Pentecôte; Saint Évariste, Pape et Martyr";Saint Évariste, Pape et Martyr;figé sur 2025
+Sanctoral/11/11-02.txt;title;Vingt-et-unième Dimanche après la Pentecôte;Commémoration de tous les Fidèles Défunts;figé sur 2025
+Sanctoral/11/11-02.txt;degree;2;1;figé sur 2025
+Sanctoral/11/11-02.txt;rank;2;1;figé sur 2025
+Sanctoral/11/11-02.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/11/11-02.txt;#gloria;oui;;figé sur 2025
+Sanctoral/11/11-03.txt;title;Commémoraison de tous les fidèles défunts;Férie;figé sur 2025
+Sanctoral/11/11-03.txt;degree;1;4;figé sur 2025
+Sanctoral/11/11-03.txt;rank;1;4;figé sur 2025
+Sanctoral/11/11-03.txt;type;Sanctoral;Temporal;figé sur 2025
+Sanctoral/11/11-03.txt;#gloria;oui;;figé sur 2025
+Sanctoral/11/11-09.txt;#laudes;"Commémoration: Vingt-deuxième Dimanche après la Pentecôte; Saint Théodore, Martyr";Commémoration: Saint Théodore, Martyr;commémoraison de 2025
+Sanctoral/11/11-09.txt;#commemoration;"Vingt-deuxième Dimanche après la Pentecôte; Saint Théodore, Martyr";Saint Théodore, Martyr;commémoraison de 2025
+Sanctoral/11/11-16.txt;title;Vingt-troisième Dimanche après la Pentecôte;Sainte Gertrude, Vierge;figé sur 2025
+Sanctoral/11/11-16.txt;degree;2;3;figé sur 2025
+Sanctoral/11/11-16.txt;rank;2;3;figé sur 2025
+Sanctoral/11/11-16.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/11/11-16.txt;#laudes;Commémoration: Sainte Gertrude, Vierge;;figé sur 2025
+Sanctoral/11/11-16.txt;#commemoration;Sainte Gertrude, Vierge;;figé sur 2025
+Sanctoral/11/11-23.txt;title;Vingt-quatrième et dernier Dimanche après la Pentecôte;Saint Clément Premier, Pape et Martyr;figé sur 2025
+Sanctoral/11/11-23.txt;degree;2;3;figé sur 2025
+Sanctoral/11/11-23.txt;rank;2;3;figé sur 2025
+Sanctoral/11/11-23.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/11/11-23.txt;#laudes;"Commémoration: Troisième Dimanche restant après l'Épiphanie; Quatrième Dimanche restant après l'Épiphanie; Cinquième Dimanche restant après l'Épiphanie; Sixième Dimanche restant après l'Épiphanie; Saint Clément Premier, Pape et Martyr; Sainte Félicité, Martyre";Commémoration: Sainte Félicité, Martyre;figé sur 2025
+Sanctoral/11/11-23.txt;#commemoration;"Troisième Dimanche restant après l'Épiphanie; Quatrième Dimanche restant après l'Épiphanie; Cinquième Dimanche restant après l'Épiphanie; Sixième Dimanche restant après l'Épiphanie; Saint Clément Premier, Pape et Martyr; Sainte Félicité, Martyre";Sainte Félicité, Martyre;figé sur 2025
+Sanctoral/11/11-30.txt;title;Premier Dimanche de l'Avent;Saint André, Apôtre;figé sur 2025
+Sanctoral/11/11-30.txt;degree;1;2;figé sur 2025
+Sanctoral/11/11-30.txt;rank;1;2;figé sur 2025
+Sanctoral/11/11-30.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/11/11-30.txt;#laudes;Commémoration: Saint André, Apôtre;;figé sur 2025
+Sanctoral/11/11-30.txt;#commemoration;Saint André, Apôtre;;figé sur 2025
+Sanctoral/12/12-01.txt;title;Lundi de la première semaine de l'Avent;Férie;figé sur 2025
+Sanctoral/12/12-01.txt;degree;3;4;figé sur 2025
+Sanctoral/12/12-01.txt;rank;3;4;figé sur 2025
+Sanctoral/12/12-01.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-02.txt;#laudes;Commémoration: Mardi de la première semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-02.txt;#commemoration;Mardi de la première semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-03.txt;#laudes;Commémoration: Mercredi de la première semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-03.txt;#commemoration;Mercredi de la première semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-04.txt;#laudes;"Commémoration: Jeudi de la première semaine de l'Avent; Sainte Barbe, Vierge et Martyre";Commémoration: Sainte Barbe, Vierge et Martyre;commémoraison de 2025
+Sanctoral/12/12-04.txt;#commemoration;"Jeudi de la première semaine de l'Avent; Sainte Barbe, Vierge et Martyre";Sainte Barbe, Vierge et Martyre;commémoraison de 2025
+Sanctoral/12/12-05.txt;title;Vendredi de la première semaine de l'Avent;Férie;figé sur 2025
+Sanctoral/12/12-05.txt;degree;3;4;figé sur 2025
+Sanctoral/12/12-05.txt;rank;3;4;figé sur 2025
+Sanctoral/12/12-05.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-06.txt;#laudes;Commémoration: Samedi de la première semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-06.txt;#commemoration;Samedi de la première semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-07.txt;title;Deuxième Dimanche de l'Avent;Saint Ambroise, Évêque, Confesseur et Docteur de l'Église;figé sur 2025
+Sanctoral/12/12-07.txt;degree;1;3;figé sur 2025
+Sanctoral/12/12-07.txt;rank;1;3;figé sur 2025
+Sanctoral/12/12-07.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/12/12-07.txt;#laudes;Commémoration: Saint Ambroise, Évêque, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/12/12-07.txt;#commemoration;Saint Ambroise, Évêque, Confesseur et Docteur de l'Église;;figé sur 2025
+Sanctoral/12/12-08.txt;#laudes;Commémoration: Lundi de la deuxième semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-08.txt;#commemoration;Lundi de la deuxième semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-09.txt;title;Mardi de la deuxième semaine de l'Avent;Férie;figé sur 2025
+Sanctoral/12/12-09.txt;degree;3;4;figé sur 2025
+Sanctoral/12/12-09.txt;rank;3;4;figé sur 2025
+Sanctoral/12/12-09.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-10.txt;title;Mercredi de la deuxième semaine de l'Avent;Férie;figé sur 2025
+Sanctoral/12/12-10.txt;degree;3;4;figé sur 2025
+Sanctoral/12/12-10.txt;rank;3;4;figé sur 2025
+Sanctoral/12/12-10.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-11.txt;#laudes;Commémoration: Jeudi de la deuxième semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-11.txt;#commemoration;Jeudi de la deuxième semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-12.txt;title;Vendredi de la deuxième semaine de l'Avent;Férie;figé sur 2025
+Sanctoral/12/12-12.txt;degree;3;4;figé sur 2025
+Sanctoral/12/12-12.txt;rank;3;4;figé sur 2025
+Sanctoral/12/12-12.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-13.txt;#laudes;Commémoration: Samedi de la deuxième semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-13.txt;#commemoration;Samedi de la deuxième semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-14.txt;title;Troisième Dimanche de l'Avent;Férie;figé sur 2025
+Sanctoral/12/12-14.txt;degree;1;4;figé sur 2025
+Sanctoral/12/12-14.txt;rank;1;4;figé sur 2025
+Sanctoral/12/12-14.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-15.txt;title;Lundi de la troisième semaine de l'Avent;Férie;figé sur 2025
+Sanctoral/12/12-15.txt;degree;3;4;figé sur 2025
+Sanctoral/12/12-15.txt;rank;3;4;figé sur 2025
+Sanctoral/12/12-15.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-16.txt;#laudes;Commémoration: Mardi de la troisième semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-16.txt;#commemoration;Mardi de la troisième semaine de l'Avent;;commémoraison de 2025
+Sanctoral/12/12-17.txt;title;Mercredi des Quatre-Temps d'Avent;Férie;figé sur 2025
+Sanctoral/12/12-17.txt;degree;2;4;figé sur 2025
+Sanctoral/12/12-17.txt;rank;2;4;figé sur 2025
+Sanctoral/12/12-17.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-18.txt;title;Jeudi de la troisième semaine de l'Avent;Férie;figé sur 2025
+Sanctoral/12/12-18.txt;degree;2;4;figé sur 2025
+Sanctoral/12/12-18.txt;rank;2;4;figé sur 2025
+Sanctoral/12/12-18.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-19.txt;title;Vendredi des Quatre-Temps d'Avent;Férie;figé sur 2025
+Sanctoral/12/12-19.txt;degree;2;4;figé sur 2025
+Sanctoral/12/12-19.txt;rank;2;4;figé sur 2025
+Sanctoral/12/12-19.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-20.txt;title;Samedi des Quatre-Temps d'Avent;Férie;figé sur 2025
+Sanctoral/12/12-20.txt;degree;2;4;figé sur 2025
+Sanctoral/12/12-20.txt;rank;2;4;figé sur 2025
+Sanctoral/12/12-20.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-21.txt;title;Quatrième Dimanche de l'Avent;Saint Thomas, Apôtre;figé sur 2025
+Sanctoral/12/12-21.txt;degree;1;2;figé sur 2025
+Sanctoral/12/12-21.txt;rank;1;2;figé sur 2025
+Sanctoral/12/12-21.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/12/12-21.txt;#laudes;Commémoration: Saint Thomas, Apôtre;;figé sur 2025
+Sanctoral/12/12-21.txt;#commemoration;Saint Thomas, Apôtre;;figé sur 2025
+Sanctoral/12/12-22.txt;title;Lundi de la quatrième semaine de l'Avent;Férie;figé sur 2025
+Sanctoral/12/12-22.txt;degree;2;4;figé sur 2025
+Sanctoral/12/12-22.txt;rank;2;4;figé sur 2025
+Sanctoral/12/12-22.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-23.txt;title;Mardi de la quatrième semaine de l'Avent;Férie;figé sur 2025
+Sanctoral/12/12-23.txt;degree;2;4;figé sur 2025
+Sanctoral/12/12-23.txt;rank;2;4;figé sur 2025
+Sanctoral/12/12-23.txt;#gloria;oui;;figé sur 2025
+Sanctoral/12/12-24.txt;#laudes;"Commémoration: Mercredi de la quatrième semaine de l'Avent; Jeudi de la quatrième semaine de l'Avent; Vendredi de la quatrième semaine de l'Avent";;commémoraison de 2025
+Sanctoral/12/12-24.txt;#commemoration;"Mercredi de la quatrième semaine de l'Avent; Jeudi de la quatrième semaine de l'Avent; Vendredi de la quatrième semaine de l'Avent";;commémoraison de 2025
+Sanctoral/12/12-28.txt;title;Dimanche dans l'Octave de la Nativité;Les Saints Innocents;figé sur 2025
+Sanctoral/12/12-28.txt;type;Temporal;Sanctoral;figé sur 2025
+Sanctoral/12/12-28.txt;#laudes;"Commémoration: Quatrième jour dans l'Octave de Noël; Les Saints Innocents";Commémoration: Quatrième jour dans l'Octave de Noël;figé sur 2025
+Sanctoral/12/12-28.txt;#commemoration;"Quatrième jour dans l'Octave de Noël; Les Saints Innocents";Quatrième jour dans l'Octave de Noël;figé sur 2025
+Temporal/1.txt;title;;La Sainte Famille;fiche vide
+Temporal/1.txt;degree;;2;fiche vide
+Temporal/1.txt;occ;;D2;fiche vide
+Temporal/1.txt;con;;D2;fiche vide
+Temporal/1.txt;color;;0;fiche vide
+Temporal/ash_wednesday.txt;title;;Mercredi des Cendres;fiche vide
+Temporal/ash_wednesday.txt;degree;;1;fiche vide
+Temporal/ash_wednesday.txt;occ;;f1;fiche vide
+Temporal/ash_wednesday.txt;con;;f1;fiche vide
+Temporal/ash_wednesday.txt;color;;3;fiche vide
+Temporal/easter_sunday.txt;title;;Dimanche de Pâques;fiche vide
+Temporal/easter_sunday.txt;degree;;1;fiche vide
+Temporal/easter_sunday.txt;occ;;D1;fiche vide
+Temporal/easter_sunday.txt;con;;D1;fiche vide
+Temporal/easter_sunday.txt;color;;0;fiche vide
+Temporal/fri_4tps_pentecost.txt;title;;Vendredi des Quatre-Temps de Septembre;fiche vide
+Temporal/fri_4tps_pentecost.txt;degree;;2;fiche vide
+Temporal/fri_4tps_pentecost.txt;occ;;f2;fiche vide
+Temporal/fri_4tps_pentecost.txt;con;;f2;fiche vide
+Temporal/fri_4tps_pentecost.txt;color;;3;fiche vide
+Temporal/fri_easter.txt;title;;Vendredi de Pâques;fiche vide
+Temporal/fri_easter.txt;degree;;1;fiche vide
+Temporal/fri_easter.txt;occ;;O1;fiche vide
+Temporal/fri_easter.txt;color;;0;fiche vide
+Temporal/fri_lent_1.txt;title;Vendredi de la 1e semaine de Carême;Vendredi des Quatre-Temps de Carême;classe
+Temporal/fri_lent_1.txt;degree;3;2;classe
+Temporal/fri_lent_1.txt;occ;f3;f2;classe
+Temporal/fri_lent_1.txt;con;f3;f2;classe
+Temporal/fri_lent_6.txt;title;Vendredi de la 6e semaine de Carême;Vendredi Saint;classe
+Temporal/fri_lent_6.txt;degree;3;1;classe
+Temporal/fri_lent_6.txt;occ;f3;f1;classe
+Temporal/fri_lent_6.txt;con;f3;f1;classe
+Temporal/mon_easter.txt;title;;Lundi de Pâques;fiche vide
+Temporal/mon_easter.txt;degree;;1;fiche vide
+Temporal/mon_easter.txt;occ;;O1;fiche vide
+Temporal/mon_easter.txt;color;;0;fiche vide
+Temporal/mon_lent_6.txt;title;Lundi de la 6e semaine de Carême;Lundi Saint;classe
+Temporal/mon_lent_6.txt;degree;3;1;classe
+Temporal/mon_lent_6.txt;occ;f3;f1;classe
+Temporal/mon_lent_6.txt;con;f3;f1;classe
+Temporal/mon_rogations.txt;title;;Lundi des Rogations;fiche vide
+Temporal/mon_rogations.txt;degree;;4;fiche vide
+Temporal/mon_rogations.txt;occ;;f4;fiche vide
+Temporal/mon_rogations.txt;con;;f4;fiche vide
+Temporal/pentecost.txt;title;;Dimanche de la Pentecôte;fiche vide
+Temporal/pentecost.txt;degree;;1;fiche vide
+Temporal/pentecost.txt;occ;;D1;fiche vide
+Temporal/pentecost.txt;con;;D1;fiche vide
+Temporal/pentecost.txt;color;;1;fiche vide
+Temporal/quinquagesima.txt;title;;Dimanche de la Quinquagésime;fiche vide
+Temporal/quinquagesima.txt;degree;;2;fiche vide
+Temporal/quinquagesima.txt;occ;;D2;fiche vide
+Temporal/quinquagesima.txt;con;;D2;fiche vide
+Temporal/quinquagesima.txt;color;;3;fiche vide
+Temporal/sat_easter.txt;title;;Samedi in Albis;fiche vide
+Temporal/sat_easter.txt;degree;;1;fiche vide
+Temporal/sat_easter.txt;occ;;O1;fiche vide
+Temporal/sat_easter.txt;color;;0;fiche vide
+Temporal/sat_lent_1.txt;title;Samedi de la 1e semaine de Carême;Samedi des Quatre-Temps de Carême;classe
+Temporal/sat_lent_1.txt;degree;3;2;classe
+Temporal/sat_lent_1.txt;occ;f3;f2;classe
+Temporal/sat_lent_1.txt;con;f3;f2;classe
+Temporal/sat_lent_6.txt;title;Samedi de la 6e semaine de Carême;Samedi Saint;classe
+Temporal/sat_lent_6.txt;degree;3;1;classe
+Temporal/sat_lent_6.txt;occ;f3;f1;classe
+Temporal/sat_lent_6.txt;con;f3;f1;classe
+Temporal/septuagesima.txt;title;;Dimanche de la Septuagésime;fiche vide
+Temporal/septuagesima.txt;degree;;2;fiche vide
+Temporal/septuagesima.txt;occ;;D2;fiche vide
+Temporal/septuagesima.txt;con;;D2;fiche vide
+Temporal/septuagesima.txt;color;;3;fiche vide
+Temporal/sexagesima.txt;title;;Dimanche de la Sexagésime;fiche vide
+Temporal/sexagesima.txt;degree;;2;fiche vide
+Temporal/sexagesima.txt;occ;;D2;fiche vide
+Temporal/sexagesima.txt;con;;D2;fiche vide
+Temporal/sexagesima.txt;color;;3;fiche vide
+Temporal/sun_easter.txt;title;;Dimanche in Albis;fiche vide
+Temporal/sun_easter.txt;degree;;1;fiche vide
+Temporal/sun_easter.txt;occ;;D1;fiche vide
+Temporal/sun_easter.txt;con;;D1;fiche vide
+Temporal/sun_easter.txt;color;;0;fiche vide
+Temporal/sun_easter_2.txt;title;;Deuxième dimanche après Pâques;fiche vide
+Temporal/sun_easter_2.txt;degree;;2;fiche vide
+Temporal/sun_easter_2.txt;occ;;D2;fiche vide
+Temporal/sun_easter_2.txt;con;;D2;fiche vide
+Temporal/sun_easter_2.txt;color;;0;fiche vide
+Temporal/sun_easter_3.txt;title;;Troisième Dimanche après Pâques;fiche vide
+Temporal/sun_easter_3.txt;degree;;2;fiche vide
+Temporal/sun_easter_3.txt;occ;;D2;fiche vide
+Temporal/sun_easter_3.txt;con;;D2;fiche vide
+Temporal/sun_easter_3.txt;color;;0;fiche vide
+Temporal/sun_easter_4.txt;title;;Quatrième Dimanche après Pâques;fiche vide
+Temporal/sun_easter_4.txt;degree;;2;fiche vide
+Temporal/sun_easter_4.txt;occ;;D2;fiche vide
+Temporal/sun_easter_4.txt;con;;D2;fiche vide
+Temporal/sun_easter_4.txt;color;;0;fiche vide
+Temporal/sun_easter_5.txt;title;;Cinquième Dimanche après Pâques;fiche vide
+Temporal/sun_easter_5.txt;degree;;2;fiche vide
+Temporal/sun_easter_5.txt;occ;;D2;fiche vide
+Temporal/sun_easter_5.txt;con;;D2;fiche vide
+Temporal/sun_easter_5.txt;color;;0;fiche vide
+Temporal/sun_easter_6.txt;title;;Dimanche après l'Ascension;fiche vide
+Temporal/sun_easter_6.txt;degree;;2;fiche vide
+Temporal/sun_easter_6.txt;occ;;D2;fiche vide
+Temporal/sun_easter_6.txt;con;;D2;fiche vide
+Temporal/sun_easter_6.txt;color;;0;fiche vide
+Temporal/sun_pentecost_1.txt;title;1e Dimanche après la Pentecôte;Fête de la Très Sainte Trinité;classe
+Temporal/sun_pentecost_1.txt;degree;2;1;classe
+Temporal/sun_pentecost_1.txt;occ;D2;D1;classe
+Temporal/sun_pentecost_1.txt;con;D2;D1;classe
+Temporal/thu_lent_6.txt;title;Jeudi de la 6e semaine de Carême;Jeudi Saint;classe
+Temporal/thu_lent_6.txt;degree;3;1;classe
+Temporal/thu_lent_6.txt;occ;f3;f1;classe
+Temporal/thu_lent_6.txt;con;f3;f1;classe
+Temporal/thur_ascension.txt;title;;Ascension du Seigneur;fiche vide
+Temporal/thur_ascension.txt;degree;;1;fiche vide
+Temporal/thur_ascension.txt;occ;;F1U;fiche vide
+Temporal/thur_ascension.txt;con;;F1;fiche vide
+Temporal/thur_ascension.txt;color;;0;fiche vide
+Temporal/thur_corpus_christi.txt;title;;Fête du Très Saint Corps du Christ;fiche vide
+Temporal/thur_corpus_christi.txt;degree;;1;fiche vide
+Temporal/thur_corpus_christi.txt;occ;;F1U;fiche vide
+Temporal/thur_corpus_christi.txt;con;;F1;fiche vide
+Temporal/thur_corpus_christi.txt;color;;0;fiche vide
+Temporal/thur_easter.txt;title;;Jeudi de Pâques;fiche vide
+Temporal/thur_easter.txt;degree;;1;fiche vide
+Temporal/thur_easter.txt;occ;;O1;fiche vide
+Temporal/thur_easter.txt;color;;0;fiche vide
+Temporal/tue_easter.txt;title;;Mardi de Pâques;fiche vide
+Temporal/tue_easter.txt;degree;;1;fiche vide
+Temporal/tue_easter.txt;occ;;O1;fiche vide
+Temporal/tue_easter.txt;color;;0;fiche vide
+Temporal/tue_lent_6.txt;title;Mardi de la 6e semaine de Carême;Mardi Saint;classe
+Temporal/tue_lent_6.txt;degree;3;1;classe
+Temporal/tue_lent_6.txt;occ;f3;f1;classe
+Temporal/tue_lent_6.txt;con;f3;f1;classe
+Temporal/tue_rogations.txt;title;;Mardi des Rogations;fiche vide
+Temporal/tue_rogations.txt;degree;;4;fiche vide
+Temporal/tue_rogations.txt;occ;;f4;fiche vide
+Temporal/tue_rogations.txt;con;;f4;fiche vide
+Temporal/wed_easter.txt;title;;Mercredi de Pâques;fiche vide
+Temporal/wed_easter.txt;degree;;1;fiche vide
+Temporal/wed_easter.txt;occ;;O1;fiche vide
+Temporal/wed_easter.txt;color;;0;fiche vide
+Temporal/wed_lent_1.txt;title;Mercredi de la 1e semaine de Carême;Mercredi des Quatre-Temps de Carême;classe
+Temporal/wed_lent_1.txt;degree;3;2;classe
+Temporal/wed_lent_1.txt;occ;f3;f2;classe
+Temporal/wed_lent_1.txt;con;f3;f2;classe
+Temporal/wed_lent_6.txt;title;Mercredi de la 6e semaine de Carême;Mercredi Saint;classe
+Temporal/wed_lent_6.txt;degree;3;1;classe
+Temporal/wed_lent_6.txt;occ;f3;f1;classe
+Temporal/wed_lent_6.txt;con;f3;f1;classe
+Temporal/wed_rogations.txt;title;;Vigile de l'Ascension;fiche vide
+Temporal/wed_rogations.txt;degree;;2;fiche vide
+Temporal/wed_rogations.txt;occ;;V2;fiche vide
+Temporal/wed_rogations.txt;color;;0;fiche vide
+Sanctoral/02/02-01.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-01;à compléter
+Sanctoral/02/02-02.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-02;à compléter
+Sanctoral/02/02-03.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-03;à compléter
+Sanctoral/02/02-04.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-04;à compléter
+Sanctoral/02/02-05.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-05;à compléter
+Sanctoral/02/02-06.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-06;à compléter
+Sanctoral/02/02-07.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-07;à compléter
+Sanctoral/02/02-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-08;à compléter
+Sanctoral/02/02-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-09;à compléter
+Sanctoral/02/02-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-10;à compléter
+Sanctoral/02/02-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-11;à compléter
+Sanctoral/02/02-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-12;à compléter
+Sanctoral/02/02-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-13;à compléter
+Sanctoral/02/02-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-14;à compléter
+Sanctoral/02/02-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-15;à compléter
+Sanctoral/02/02-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-16;à compléter
+Sanctoral/02/02-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-17;à compléter
+Sanctoral/02/02-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-18;à compléter
+Sanctoral/02/02-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-19;à compléter
+Sanctoral/02/02-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-20;à compléter
+Sanctoral/02/02-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-21;à compléter
+Sanctoral/02/02-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-22;à compléter
+Sanctoral/02/02-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-23;à compléter
+Sanctoral/02/02-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-24;à compléter
+Sanctoral/02/02-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-25;à compléter
+Sanctoral/02/02-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-26;à compléter
+Sanctoral/02/02-27.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-27;à compléter
+Sanctoral/02/02-28.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/02-28;à compléter
+Sanctoral/03/03-01.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-01;à compléter
+Sanctoral/03/03-02.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-02;à compléter
+Sanctoral/03/03-03.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-03;à compléter
+Sanctoral/03/03-04.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-04;à compléter
+Sanctoral/03/03-05.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-05;à compléter
+Sanctoral/03/03-06.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-06;à compléter
+Sanctoral/03/03-07.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-07;à compléter
+Sanctoral/03/03-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-08;à compléter
+Sanctoral/03/03-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-09;à compléter
+Sanctoral/03/03-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-10;à compléter
+Sanctoral/03/03-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-11;à compléter
+Sanctoral/03/03-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-12;à compléter
+Sanctoral/03/03-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-13;à compléter
+Sanctoral/03/03-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-14;à compléter
+Sanctoral/03/03-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-15;à compléter
+Sanctoral/03/03-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-16;à compléter
+Sanctoral/03/03-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-17;à compléter
+Sanctoral/03/03-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-18;à compléter
+Sanctoral/03/03-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-19;à compléter
+Sanctoral/03/03-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-20;à compléter
+Sanctoral/03/03-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-21;à compléter
+Sanctoral/03/03-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-22;à compléter
+Sanctoral/03/03-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-23;à compléter
+Sanctoral/03/03-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-24;à compléter
+Sanctoral/03/03-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-25;à compléter
+Sanctoral/03/03-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-26;à compléter
+Sanctoral/03/03-27.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-27;à compléter
+Sanctoral/03/03-28.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-28;à compléter
+Sanctoral/03/03-29.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-29;à compléter
+Sanctoral/03/03-30.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-30;à compléter
+Sanctoral/03/03-31.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/03-31;à compléter
+Sanctoral/04/04-01.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-01;à compléter
+Sanctoral/04/04-02.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-02;à compléter
+Sanctoral/04/04-03.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-03;à compléter
+Sanctoral/04/04-04.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-04;à compléter
+Sanctoral/04/04-05.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-05;à compléter
+Sanctoral/04/04-06.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-06;à compléter
+Sanctoral/04/04-07.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-07;à compléter
+Sanctoral/04/04-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-08;à compléter
+Sanctoral/04/04-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-09;à compléter
+Sanctoral/04/04-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-10;à compléter
+Sanctoral/04/04-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-11;à compléter
+Sanctoral/04/04-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-12;à compléter
+Sanctoral/04/04-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-13;à compléter
+Sanctoral/04/04-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-14;à compléter
+Sanctoral/04/04-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-15;à compléter
+Sanctoral/04/04-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-16;à compléter
+Sanctoral/04/04-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-17;à compléter
+Sanctoral/04/04-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-18;à compléter
+Sanctoral/04/04-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-19;à compléter
+Sanctoral/04/04-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-20;à compléter
+Sanctoral/04/04-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-21;à compléter
+Sanctoral/04/04-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-22;à compléter
+Sanctoral/04/04-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-23;à compléter
+Sanctoral/04/04-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-24;à compléter
+Sanctoral/04/04-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-25;à compléter
+Sanctoral/04/04-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-26;à compléter
+Sanctoral/04/04-27.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-27;à compléter
+Sanctoral/04/04-28.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-28;à compléter
+Sanctoral/04/04-29.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-29;à compléter
+Sanctoral/04/04-30.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/04-30;à compléter
+Sanctoral/05/05-01.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-01;à compléter
+Sanctoral/05/05-02.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-02;à compléter
+Sanctoral/05/05-03.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-03;à compléter
+Sanctoral/05/05-04.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-04;à compléter
+Sanctoral/05/05-05.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-05;à compléter
+Sanctoral/05/05-06.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-06;à compléter
+Sanctoral/05/05-07.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-07;à compléter
+Sanctoral/05/05-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-08;à compléter
+Sanctoral/05/05-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-09;à compléter
+Sanctoral/05/05-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-10;à compléter
+Sanctoral/05/05-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-11;à compléter
+Sanctoral/05/05-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-12;à compléter
+Sanctoral/05/05-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-13;à compléter
+Sanctoral/05/05-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-14;à compléter
+Sanctoral/05/05-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-15;à compléter
+Sanctoral/05/05-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-16;à compléter
+Sanctoral/05/05-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-17;à compléter
+Sanctoral/05/05-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-18;à compléter
+Sanctoral/05/05-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-19;à compléter
+Sanctoral/05/05-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-20;à compléter
+Sanctoral/05/05-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-21;à compléter
+Sanctoral/05/05-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-22;à compléter
+Sanctoral/05/05-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-23;à compléter
+Sanctoral/05/05-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-24;à compléter
+Sanctoral/05/05-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-25;à compléter
+Sanctoral/05/05-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-26;à compléter
+Sanctoral/05/05-27.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-27;à compléter
+Sanctoral/05/05-28.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-28;à compléter
+Sanctoral/05/05-29.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-29;à compléter
+Sanctoral/05/05-30.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-30;à compléter
+Sanctoral/05/05-31.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/05-31;à compléter
+Sanctoral/06/06-01.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-01;à compléter
+Sanctoral/06/06-02.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-02;à compléter
+Sanctoral/06/06-03.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-03;à compléter
+Sanctoral/06/06-04.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-04;à compléter
+Sanctoral/06/06-05.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-05;à compléter
+Sanctoral/06/06-06.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-06;à compléter
+Sanctoral/06/06-07.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-07;à compléter
+Sanctoral/06/06-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-08;à compléter
+Sanctoral/06/06-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-09;à compléter
+Sanctoral/06/06-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-10;à compléter
+Sanctoral/06/06-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-11;à compléter
+Sanctoral/06/06-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-12;à compléter
+Sanctoral/06/06-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-13;à compléter
+Sanctoral/06/06-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-14;à compléter
+Sanctoral/06/06-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-15;à compléter
+Sanctoral/06/06-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-16;à compléter
+Sanctoral/06/06-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-17;à compléter
+Sanctoral/06/06-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-18;à compléter
+Sanctoral/06/06-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-19;à compléter
+Sanctoral/06/06-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-20;à compléter
+Sanctoral/06/06-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-21;à compléter
+Sanctoral/06/06-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-22;à compléter
+Sanctoral/06/06-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-23;à compléter
+Sanctoral/06/06-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-24;à compléter
+Sanctoral/06/06-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-25;à compléter
+Sanctoral/06/06-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-26;à compléter
+Sanctoral/06/06-27.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-27;à compléter
+Sanctoral/06/06-28.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-28;à compléter
+Sanctoral/06/06-29.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-29;à compléter
+Sanctoral/06/06-30.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/06-30;à compléter
+Sanctoral/07/07-01.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-01;à compléter
+Sanctoral/07/07-02.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-02;à compléter
+Sanctoral/07/07-03.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-03;à compléter
+Sanctoral/07/07-04.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-04;à compléter
+Sanctoral/07/07-05.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-05;à compléter
+Sanctoral/07/07-06.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-06;à compléter
+Sanctoral/07/07-07.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-07;à compléter
+Sanctoral/07/07-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-08;à compléter
+Sanctoral/07/07-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-09;à compléter
+Sanctoral/07/07-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-10;à compléter
+Sanctoral/07/07-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-11;à compléter
+Sanctoral/07/07-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-12;à compléter
+Sanctoral/07/07-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-13;à compléter
+Sanctoral/07/07-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-14;à compléter
+Sanctoral/07/07-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-15;à compléter
+Sanctoral/07/07-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-16;à compléter
+Sanctoral/07/07-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-17;à compléter
+Sanctoral/07/07-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-18;à compléter
+Sanctoral/07/07-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-19;à compléter
+Sanctoral/07/07-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-20;à compléter
+Sanctoral/07/07-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-21;à compléter
+Sanctoral/07/07-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-22;à compléter
+Sanctoral/07/07-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-23;à compléter
+Sanctoral/07/07-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-24;à compléter
+Sanctoral/07/07-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-25;à compléter
+Sanctoral/07/07-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-26;à compléter
+Sanctoral/07/07-27.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-27;à compléter
+Sanctoral/07/07-28.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-28;à compléter
+Sanctoral/07/07-29.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-29;à compléter
+Sanctoral/07/07-30.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-30;à compléter
+Sanctoral/07/07-31.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/07-31;à compléter
+Sanctoral/08/08-01.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-01;à compléter
+Sanctoral/08/08-02.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-02;à compléter
+Sanctoral/08/08-03.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-03;à compléter
+Sanctoral/08/08-04.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-04;à compléter
+Sanctoral/08/08-05.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-05;à compléter
+Sanctoral/08/08-06.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-06;à compléter
+Sanctoral/08/08-07.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-07;à compléter
+Sanctoral/08/08-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-08;à compléter
+Sanctoral/08/08-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-09;à compléter
+Sanctoral/08/08-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-10;à compléter
+Sanctoral/08/08-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-11;à compléter
+Sanctoral/08/08-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-12;à compléter
+Sanctoral/08/08-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-13;à compléter
+Sanctoral/08/08-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-14;à compléter
+Sanctoral/08/08-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-15;à compléter
+Sanctoral/08/08-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-16;à compléter
+Sanctoral/08/08-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-17;à compléter
+Sanctoral/08/08-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-18;à compléter
+Sanctoral/08/08-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-19;à compléter
+Sanctoral/08/08-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-20;à compléter
+Sanctoral/08/08-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-21;à compléter
+Sanctoral/08/08-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-22;à compléter
+Sanctoral/08/08-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-23;à compléter
+Sanctoral/08/08-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-24;à compléter
+Sanctoral/08/08-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-25;à compléter
+Sanctoral/08/08-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-26;à compléter
+Sanctoral/08/08-27.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-27;à compléter
+Sanctoral/08/08-28.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-28;à compléter
+Sanctoral/08/08-29.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-29;à compléter
+Sanctoral/08/08-30.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-30;à compléter
+Sanctoral/08/08-31.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/08-31;à compléter
+Sanctoral/09/09-01.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-01;à compléter
+Sanctoral/09/09-02.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-02;à compléter
+Sanctoral/09/09-03.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-03;à compléter
+Sanctoral/09/09-04.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-04;à compléter
+Sanctoral/09/09-05.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-05;à compléter
+Sanctoral/09/09-06.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-06;à compléter
+Sanctoral/09/09-07.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-07;à compléter
+Sanctoral/09/09-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-08;à compléter
+Sanctoral/09/09-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-09;à compléter
+Sanctoral/09/09-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-10;à compléter
+Sanctoral/09/09-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-11;à compléter
+Sanctoral/09/09-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-12;à compléter
+Sanctoral/09/09-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-13;à compléter
+Sanctoral/09/09-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-14;à compléter
+Sanctoral/09/09-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-15;à compléter
+Sanctoral/09/09-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-16;à compléter
+Sanctoral/09/09-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-17;à compléter
+Sanctoral/09/09-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-18;à compléter
+Sanctoral/09/09-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-19;à compléter
+Sanctoral/09/09-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-20;à compléter
+Sanctoral/09/09-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-21;à compléter
+Sanctoral/09/09-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-22;à compléter
+Sanctoral/09/09-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-23;à compléter
+Sanctoral/09/09-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-24;à compléter
+Sanctoral/09/09-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-25;à compléter
+Sanctoral/09/09-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-26;à compléter
+Sanctoral/09/09-29.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-29;à compléter
+Sanctoral/09/09-30.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/09-30;à compléter
+Sanctoral/10/10-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-08;à compléter
+Sanctoral/10/10-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-09;à compléter
+Sanctoral/10/10-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-10;à compléter
+Sanctoral/10/10-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-11;à compléter
+Sanctoral/10/10-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-12;à compléter
+Sanctoral/10/10-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-13;à compléter
+Sanctoral/10/10-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-14;à compléter
+Sanctoral/10/10-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-15;à compléter
+Sanctoral/10/10-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-16;à compléter
+Sanctoral/10/10-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-17;à compléter
+Sanctoral/10/10-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-18;à compléter
+Sanctoral/10/10-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-19;à compléter
+Sanctoral/10/10-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-20;à compléter
+Sanctoral/10/10-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-21;à compléter
+Sanctoral/10/10-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-22;à compléter
+Sanctoral/10/10-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-23;à compléter
+Sanctoral/10/10-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-24;à compléter
+Sanctoral/10/10-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-25;à compléter
+Sanctoral/10/10-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-26;à compléter
+Sanctoral/10/10-27.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-27;à compléter
+Sanctoral/10/10-28.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-28;à compléter
+Sanctoral/10/10-29.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-29;à compléter
+Sanctoral/10/10-30.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-30;à compléter
+Sanctoral/10/10-31.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/10-31;à compléter
+Sanctoral/11/11-01.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-01;à compléter
+Sanctoral/11/11-02.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-02;à compléter
+Sanctoral/11/11-03.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-03;à compléter
+Sanctoral/11/11-04.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-04;à compléter
+Sanctoral/11/11-05.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-05;à compléter
+Sanctoral/11/11-06.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-06;à compléter
+Sanctoral/11/11-07.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-07;à compléter
+Sanctoral/11/11-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-08;à compléter
+Sanctoral/11/11-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-09;à compléter
+Sanctoral/11/11-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-10;à compléter
+Sanctoral/11/11-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-11;à compléter
+Sanctoral/11/11-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-12;à compléter
+Sanctoral/11/11-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-13;à compléter
+Sanctoral/11/11-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-14;à compléter
+Sanctoral/11/11-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-15;à compléter
+Sanctoral/11/11-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-16;à compléter
+Sanctoral/11/11-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-17;à compléter
+Sanctoral/11/11-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-18;à compléter
+Sanctoral/11/11-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-19;à compléter
+Sanctoral/11/11-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-20;à compléter
+Sanctoral/11/11-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-21;à compléter
+Sanctoral/11/11-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-22;à compléter
+Sanctoral/11/11-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-23;à compléter
+Sanctoral/11/11-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-24;à compléter
+Sanctoral/11/11-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-25;à compléter
+Sanctoral/11/11-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-26;à compléter
+Sanctoral/11/11-27.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-27;à compléter
+Sanctoral/11/11-28.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-28;à compléter
+Sanctoral/11/11-29.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-29;à compléter
+Sanctoral/11/11-30.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/11-30;à compléter
+Sanctoral/12/12-01.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-01;à compléter
+Sanctoral/12/12-02.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-02;à compléter
+Sanctoral/12/12-03.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-03;à compléter
+Sanctoral/12/12-04.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-04;à compléter
+Sanctoral/12/12-05.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-05;à compléter
+Sanctoral/12/12-06.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-06;à compléter
+Sanctoral/12/12-07.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-07;à compléter
+Sanctoral/12/12-08.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-08;à compléter
+Sanctoral/12/12-09.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-09;à compléter
+Sanctoral/12/12-10.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-10;à compléter
+Sanctoral/12/12-11.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-11;à compléter
+Sanctoral/12/12-12.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-12;à compléter
+Sanctoral/12/12-13.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-13;à compléter
+Sanctoral/12/12-14.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-14;à compléter
+Sanctoral/12/12-15.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-15;à compléter
+Sanctoral/12/12-16.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-16;à compléter
+Sanctoral/12/12-17.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-17;à compléter
+Sanctoral/12/12-18.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-18;à compléter
+Sanctoral/12/12-19.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-19;à compléter
+Sanctoral/12/12-20.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-20;à compléter
+Sanctoral/12/12-21.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-21;à compléter
+Sanctoral/12/12-22.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-22;à compléter
+Sanctoral/12/12-23.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-23;à compléter
+Sanctoral/12/12-24.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-24;à compléter
+Sanctoral/12/12-25.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-25;à compléter
+Sanctoral/12/12-26.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-26;à compléter
+Sanctoral/12/12-27.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-27;à compléter
+Sanctoral/12/12-28.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-28;à compléter
+Sanctoral/12/12-29.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-29;à compléter
+Sanctoral/12/12-30.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-30;à compléter
+Sanctoral/12/12-31.txt;martirologe;À compléter avec le texte du martyrologe.;texte de DO, Martyrologium/12-31;à compléter
+Temporal/sun_christmas.txt;(fiche);;Dimanche dans l'Octave de la Nativité;fiche créée
+Temporal/holy_name.txt;(fiche);;Très Saint Nom de Jésus;fiche créée
+Temporal/vigil_pentecost.txt;(fiche);;Samedi en la Vigile de la Pentecôte;fiche créée
+Temporal/sacred_heart.txt;(fiche);;Fête du Très Saint Cœur de Jésus;fiche créée
+Temporal/christ_king.txt;(fiche);;Notre-Seigneur Jésus-Christ Roi;fiche créée
+Temporal/mon_advent_1.txt;(fiche);;Lundi de la première semaine de l'Avent;fiche créée
+Temporal/tue_advent_1.txt;(fiche);;Mardi de la première semaine de l'Avent;fiche créée
+Temporal/wed_advent_1.txt;(fiche);;Mercredi de la première semaine de l'Avent;fiche créée
+Temporal/thu_advent_1.txt;(fiche);;Jeudi de la première semaine de l'Avent;fiche créée
+Temporal/fri_advent_1.txt;(fiche);;Vendredi de la première semaine de l'Avent;fiche créée
+Temporal/sat_advent_1.txt;(fiche);;Samedi de la première semaine de l'Avent;fiche créée
+Temporal/mon_advent_2.txt;(fiche);;Lundi de la deuxième semaine de l'Avent;fiche créée
+Temporal/tue_advent_2.txt;(fiche);;Mardi de la deuxième semaine de l'Avent;fiche créée
+Temporal/wed_advent_2.txt;(fiche);;Mercredi de la deuxième semaine de l'Avent;fiche créée
+Temporal/thu_advent_2.txt;(fiche);;Jeudi de la deuxième semaine de l'Avent;fiche créée
+Temporal/fri_advent_2.txt;(fiche);;Vendredi de la deuxième semaine de l'Avent;fiche créée
+Temporal/sat_advent_2.txt;(fiche);;Samedi de la deuxième semaine de l'Avent;fiche créée
+Temporal/mon_advent_3.txt;(fiche);;Lundi de la troisième semaine de l'Avent;fiche créée
+Temporal/tue_advent_3.txt;(fiche);;Mardi de la troisième semaine de l'Avent;fiche créée
+Temporal/thu_advent_3.txt;(fiche);;Jeudi de la troisième semaine de l'Avent;fiche créée
+Temporal/mon_advent_4.txt;(fiche);;Lundi de la quatrième semaine de l'Avent;fiche créée
+Temporal/tue_advent_4.txt;(fiche);;Mardi de la quatrième semaine de l'Avent;fiche créée
+Temporal/wed_advent_4.txt;(fiche);;Mercredi de la quatrième semaine de l'Avent;fiche créée
+Temporal/thu_advent_4.txt;(fiche);;Jeudi de la quatrième semaine de l'Avent;fiche créée
+Temporal/fri_advent_4.txt;(fiche);;Vendredi de la quatrième semaine de l'Avent;fiche créée
+Sanctoral/01/01-19.txt;#laudes;Commémoration: Saints Marius, Marthe Audifax et Abachum;"Commémoration: Saints Marius, Marthe Audifax et Abachum; Saint Canut, Roi et Martyr";commémoraison ajoutée, Divinum Officium
+Sanctoral/01/01-19.txt;#commemoration;Saints Marius, Marthe Audifax et Abachum;"Saints Marius, Marthe Audifax et Abachum; Saint Canut, Roi et Martyr";commémoraison ajoutée, Divinum Officium
+Sanctoral/02/02-09.txt;#laudes;;Commémoration: Sainte Apollonie, Vierge et Martyre;commémoraison ajoutée, Divinum Officium
+Sanctoral/02/02-09.txt;#commemoration;;Sainte Apollonie, Vierge et Martyre;commémoraison ajoutée, Divinum Officium
+Temporal/mon_rogations.txt;color;;3;décision du propriétaire
+Temporal/tue_rogations.txt;color;;3;décision du propriétaire
+Sanctoral/02/02-22.txt;#laudes;;Mémoire: Saint Paul (même conclusion);inséparable, Rubriques générales n. 110
+Sanctoral/06/06-30.txt;#laudes;;Mémoire: Saint Pierre (même conclusion);inséparable, Rubriques générales n. 110
+Temporal/sat_bmv.txt;(fiche);;Bienheureuse Vierge Marie le samedi;fiche créée, Rubriques générales n. 78
+Sanctoral/11/01-11.txt;(fiche);copie mal rangée;;supprimée, accord du propriétaire
+Sanctoral/12/01-12.txt;(fiche);copie mal rangée;;supprimée, accord du propriétaire
+Sanctoral/01/01-13.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/01/01-16.txt;color;0;1;Rubriques générales n. 119-132
+Sanctoral/01/01-25.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/01/01-30.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/02/02-22.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/02/02-23.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/02/02-24.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/02/02-27.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-04.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-06.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/03/03-07.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-08.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-09.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-10.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/03/03-12.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-17.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-18.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-19.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-21.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-24.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-25.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-27.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/03/03-28.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/04/04-02.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/04/04-04.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/04/04-05.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/04/04-11.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/04/04-13.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/04/04-14.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/04/04-21.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/04/04-22.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/04/04-24.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/04/04-25.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/04/04-26.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/04/04-27.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/04/04-28.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/04/04-29.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/04/04-30.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-01.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-02.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-04.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-05.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-07.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/05/05-09.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-10.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-11.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/05/05-12.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/05/05-13.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-15.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-16.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-17.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-18.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/05/05-19.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-20.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-25.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-26.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-27.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-28.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-29.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/05/05-31.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-01.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-04.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-05.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/06/06-06.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-10.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-11.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/06/06-12.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-13.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-14.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-17.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-18.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-19.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-21.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-22.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-23.txt;color;;3;Rubriques générales n. 119-132
+Sanctoral/06/06-24.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-25.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/06/06-26.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/06/06-28.txt;color;;3;Rubriques générales n. 119-132
+Sanctoral/06/06-29.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/06/06-30.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/07/07-01.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/07/07-02.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-03.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/07/07-05.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-07.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-08.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-10.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/07/07-12.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-14.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-15.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-18.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-19.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-20.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-21.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-22.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-23.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/07/07-25.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/07/07-26.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-28.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/07/07-29.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/07/07-31.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-02.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-04.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-05.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-06.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-07.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-08.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-09.txt;color;;3;Rubriques générales n. 119-132
+Sanctoral/08/08-10.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/08/08-12.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-14.txt;color;;3;Rubriques générales n. 119-132
+Sanctoral/08/08-15.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-16.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-17.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-19.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-20.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-21.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-22.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-23.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-24.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/08/08-25.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-27.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-28.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-29.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/08/08-30.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/08/08-31.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/09/09-02.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/09/09-03.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/09/09-05.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/09/09-08.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/09/09-10.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/09/09-12.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/09/09-14.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/09/09-15.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/09/09-16.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/09/09-18.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/09/09-19.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/09/09-21.txt;color;0;1;Rubriques générales n. 119-132
+Sanctoral/09/09-22.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/09/09-23.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/09/09-30.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-06.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-08.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-09.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-10.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-11.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-13.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-14.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/10/10-15.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-16.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-17.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-18.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/10/10-19.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-20.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-23.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-24.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/10/10-28.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/11/11-01.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-02.txt;color;;4;Rubriques générales n. 119-132
+Sanctoral/11/11-04.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-09.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-10.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-11.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-12.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/11/11-13.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-14.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/11/11-15.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-16.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-17.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-18.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-19.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-20.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-21.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-22.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/11/11-23.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/11/11-24.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-25.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/11/11-26.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/11/11-30.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/12/12-02.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/12/12-03.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/12/12-04.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/12/12-06.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/12/12-07.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/12/12-08.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/12/12-11.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/12/12-13.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/12/12-16.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/12/12-21.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/12/12-24.txt;color;;3;Rubriques générales n. 119-132
+Sanctoral/12/12-25.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/12/12-26.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/12/12-27.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/12/12-28.txt;color;;1;Rubriques générales n. 119-132
+Sanctoral/12/12-29.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/12/12-30.txt;color;;0;Rubriques générales n. 119-132
+Sanctoral/12/12-31.txt;color;;0;Rubriques générales n. 119-132
+Temporal/fri_lent_6.txt;color;3;4;Rubriques générales n. 119-132
+Temporal/sun_pentecost_1.txt;color;2;0;Rubriques générales n. 119-132
+Temporal/wen_4tps_pentecost.txt;color;5;3;Rubriques générales n. 119-132
+Sanctoral/01/01-14.txt;#prime;test;;valeur d'essai retirée
+Sanctoral/01/01-14.txt;#terce;test;;valeur d'essai retirée
+Sanctoral/01/01-14.txt;#sext;test;;valeur d'essai retirée
+Sanctoral/01/01-14.txt;#none;test;;valeur d'essai retirée
+Sanctoral/01/01-14.txt;#compline;test;;valeur d'essai retirée
+Category.txt;0 et 1;Âpotre, Âpotres;Apôtre, Apôtres;faute de frappe
+it/Diocese/Florence/03-26.txt;title;Dedicase de l'Eglise Metropolitaine de Florence;Dédicace de l'Église Métropolitaine de Florence;faute de frappe
+Sanctoral/01/01-14.txt;#credo;oui;;pas de Credo à cette messe (RG 475 et 476)
+Sanctoral/01/01-25.txt;#credo;oui;;pas de Credo à cette messe (RG 475 et 476)
+Sanctoral/06/06-23.txt;#gloria;oui;;pas de Gloria à cette messe (RG 431 et 432)
+Sanctoral/06/06-28.txt;#gloria;oui;;pas de Gloria à cette messe (RG 431 et 432)
+Sanctoral/08/08-09.txt;#gloria;oui;;pas de Gloria à cette messe (RG 431 et 432)
+Sanctoral/08/08-14.txt;#gloria;oui;;pas de Gloria à cette messe (RG 431 et 432)
+Sanctoral/12/12-24.txt;#gloria;oui;;pas de Gloria à cette messe (RG 431 et 432)
+Temporal/fri_lent_5.txt;#preface;du Carême;de la Sainte Croix;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/mon_lent_5.txt;#preface;du Carême;de la Sainte Croix;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/mon_lent_6.txt;#preface;du Carême;de la Sainte Croix;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/sat_lent_5.txt;#preface;du Carême;de la Sainte Croix;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/sat_lent_6.txt;#preface;du Carême;de Pâques;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/thu_lent_5.txt;#preface;du Carême;de la Sainte Croix;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/thu_lent_6.txt;#preface;du Carême;de la Sainte Croix;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/tue_lent_5.txt;#preface;du Carême;de la Sainte Croix;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/tue_lent_6.txt;#preface;du Carême;de la Sainte Croix;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/wed_lent_5.txt;#preface;du Carême;de la Sainte Croix;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/wed_lent_6.txt;#preface;du Carême;de la Sainte Croix;préface du temps, vérifiée sur Divinum Officium (RG 482 à 499)
+Temporal/fri_lent_6.txt;#preface;du Carême;;pas de messe le Vendredi saint, demandé par le propriétaire
+Sanctoral/09/09-29.txt;#preface;commune;de la Sainte Trinité;préface calculée, demandé par le propriétaire

@@ -5,7 +5,7 @@
 #occ: f2
 #con: f2
 #type: Temporal
-#color: 5
+#color: 3
 
 #office: 
     ##common: 

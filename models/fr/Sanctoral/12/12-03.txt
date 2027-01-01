@@ -6,17 +6,27 @@
 #category: 15
 #rank: 3
 #type: Sanctoral
-#color: 
+#color: 0
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+Saint François Xavier, Prêtre de la Compagnie de Jésus et Confesseur, apôtre des Indes, patron céleste de la société et de l’œuvre de la Propagation de la foi, ainsi que de toutes les Missions. Il s’endormit en paix la veille de ce jour.
+En Judée, saint Sophonie, Prophète.
+À Rome, les saints Martyrs Claude, tribun, Hilarie, son épouse, Jason et Maur, leurs enfants, et soixante-dix soldats. Claude fut lié à une grosse pierre et précipité dans le fleuve par ordre de l’empereur Numérien. Les soldats et les deux fils de Claude furent condamnés à la peine capitale. La bienheureuse Hilarie, après avoir enseveli ses deux fils, fut arrêtée par les païens alors qu’elle priait près de leur tombe. Jetée ensuite en prison, elle s’en alla vers le Seigneur.
+À Tanger, en Mauritanie (aujourd’hui au Maroc), la passion de saint Cassien, Martyr. Il avait été longtemps greffier du prétoire. Rempli d’admiration pour les réponses courageuses et la constance inébranlable dans la foi du Christ du bienheureux centurion Marcel, sous une inspiration venue du ciel, il jugea crime exécrable de contribuer au meurtre des chrétiens. Il renonça donc à son emploi, et, décapité lui-même pour avoir fait profession de christianisme, il mérita de parvenir à la gloire du martyre.
+En Afrique encore, les saints Martyrs Claude, Crispin, Magine, Jean et Étienne.
+En Pannonie (aujourd’hui en Hongrie), saint Agricola, Martyr.
+À Nicomédie, la passion des saints Ambique, Victor et Jules.
+À Milan, saint Miroclès, Évêque et Confesseur, dont saint Ambroise fait quelquefois mention.
+À Dorchester, en Angleterre, saint Birin, premier Évêque de cette ville.
+À Coire, en Germanie (aujourd’hui en Suisse), saint Lucius, Roi des Bretons. De tous les souverains de cette nation, il fut le premier à embrasser la foi du Christ, cela au temps du pape saint Éleuthère.
+À Sienne, en Toscane, saint Galgan, Ermite.
 
 
 #office: 
     ##common: commun des confesseurs non pontifes
     ##matins: 
-    ##laudes: Commémoration: Mercredi de la première semaine de l'Avent
+    ##laudes:
     ##prime: 
     ##terce: 
     ##sext: 
@@ -26,7 +36,7 @@
 
 
 #messe: 
-    ##commemoration: Mercredi de la première semaine de l'Avent
+    ##commemoration:
     ##gloria: oui
     ##credo:
     

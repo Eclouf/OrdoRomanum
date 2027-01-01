@@ -1,16 +1,27 @@
-#title: Commémoraison de tous les fidèles défunts
+#title: Férie
 #date: 
     ##day: 3
     ##month: 11
-#degree: 1
+#degree: 4
 #category: 
-#rank: 1
-#type: Sanctoral
+#rank: 4
+#type: Temporal
 #color: 
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Milan, l’anniversaire de saint Charles Borromée, Cardinal, Évêque de Milan, et Confesseur. Éminent par sa sainteté et illustre par ses miracles, il a été inscrit au nombre des saints par le pape Paul V. Sa fête se célèbre le jour suivant.
+Le même jour, l’anniversaire de saint Quart, disciple des Apôtres.
+À Viterbe, les saints Martyrs Valentin, Prêtre, et Hilaire, Diacre. Durant la persécution de Maximien, ils furent, pour la foi du Christ, précipités dans le Tibre une grosse pierre au cou, mais un ange les en retira miraculeusement. Ils eurent enfin la tête tranchée et reçurent la couronne du martyre.
+À Césarée de Cappadoce (aujourd’hui Kayseri en Turquie), les saints Martyrs Germain, Théophile, Césaire et Vital, qui rendirent un généreux témoignage de leur foi, durant la persécution de Dèce.
+À Saragosse, en Espagne, une multitude innombrable de saints martyrs, qui, sous Dacien, préfet des Espagnes, souffrirent pour le Christ une mort glorieuse.
+En Angleterre, sainte Wénéfride, Vierge et Martyre.
+Au monastère de Clairvaux, en France, la mise au tombeau de saint Malachie, Évêque de Connor en Irlande, rendu célèbre en son temps par ses nombreuses vertus. Sa vie a été écrite par saint Bernard, Abbé.
+Le même jour, saint Hubert, Évêque de Tongres.
+À Vienne, en Gaule, saint Domnus, Évêque et Confesseur.
+De plus, la mise au tombeau de saint Pirmin, Évêque de Meaux.
+À Urgel, dans l’Espagne Tarragonaise, saint Hermengaud, Évêque.
+À Rome, sainte Silvie, mère du pape saint Grégoire.
 
 
 #office: 
@@ -27,7 +38,7 @@
 
 #messe: 
     ##commemoration: 
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:

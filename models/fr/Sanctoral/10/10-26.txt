@@ -1,22 +1,28 @@
-#title: Notre-Seigneur Jésus-Christ Roi
+#title: Férie
 #date: 
     ##day: 26
     ##month: 10
-#degree: 1
+#degree: 4
 #category: 
-#rank: 1
-#type: Sanctoral
+#rank: 4
+#type: Temporal
 #color: 
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Rome, saint Évariste, Pape et Martyr, qui, sous l’empereur Adrien, empourpra de son sang l’Église de Dieu.
+En Afrique, les saints Martyrs Rogatien, Prêtre, et Félicissime. Pendant la persécution de Valérien et de Gallien, ils reçurent la couronne d’un glorieux martyre. Saint Cyprien fait leur éloge dans sa Lettre aux Confesseurs.
+À Nicomédie, les saints Martyrs Lucien, Flore et leurs compagnons.
+À Narbonne, en Gaule, saint Rustique, Évêque et Confesseur, qui se rendit célèbre du temps des empereurs Valentinien et Léon.
+À Salerne, saint Gaudiose, Évêque.
+À Pavie, saint Foulque, Évêque.
+Le même jour, saint Quadragésime, Sous-diacre, qui ressuscita un mort.
 
 
 #office: 
     ##common: 
     ##matins: 
-    ##laudes: Commémoration: Vingtième Dimanche après la Pentecôte; Saint Évariste, Pape et Martyr
+    ##laudes: Commémoration: Saint Évariste, Pape et Martyr
     ##prime: 
     ##terce: 
     ##sext: 
@@ -26,8 +32,8 @@
 
 
 #messe: 
-    ##commemoration: Vingtième Dimanche après la Pentecôte; Saint Évariste, Pape et Martyr
-    ##gloria: oui
+    ##commemoration: Saint Évariste, Pape et Martyr
+    ##gloria:
     ##credo:
     
 #notes:

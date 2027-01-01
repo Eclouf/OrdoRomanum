@@ -1,22 +1,29 @@
-#title: Vendredi de la première semaine de la Passion
+#title: Saint Léon Premier, Pape, Confesseur et Docteur de l'Église
 #date: 
     ##day: 11
     ##month: 4
 #degree: 3
 #category: 
 #rank: 3
-#type: Temporal
-#color: 
+#type: Sanctoral
+#color: 0
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+Saint Léon Ier, Pape, surnommé le Grand, Confesseur et Docteur de l’Église. Son anniversaire est mentionné le 4 des ides de novembre (10 novembre).
+À Pergame, en Asie, saint Antipas, le témoin fidèle dont parle saint Jean dans l’Apocalypse. Sous l’empereur Domitien, il fut enfermé dans un bœuf d’airain brûlant, et y consomma son martyre.
+À Salone, en Dalmatie, les saints Martyrs Domnion, Évêque et huit soldats.
+À Gortyne, en Crète, saint Philippe, Évêque, très célèbre par sa sainteté et sa science. À l’époque de Marc Antonin Verus et de Lucius Aurèle Commode, il gouverna l’Église confiée à ses soins, la défendant contre la fureur des païens et les pièges des hérétiques.
+À Nicomédie, saint Eustorge, Prêtre.
+À Spolète, saint Isaac, Moine et Confesseur, dont le pape saint Grégoire rappelle les vertus.
+À Gaza, en Palestine, saint Barsanuphe, Anachorète, sous l’empereur Justinien.
+À Lucques, en Toscane, sainte Gemma Galgani, Vierge. Admirable par sa contemplation de la Passion du Seigneur et la sainteté de sa vie, elle a été inscrite au nombre des Saintes par le pape Pie XII.
 
 
 #office: 
     ##common: 
     ##matins: 
-    ##laudes: Commémoration: Saint Léon Premier, Pape, Confesseur et Docteur de l'Église; Notre-Dame des Sept Douleurs
+    ##laudes:
     ##prime: 
     ##terce: 
     ##sext: 
@@ -26,7 +33,7 @@
 
 
 #messe: 
-    ##commemoration: Saint Léon Premier, Pape, Confesseur et Docteur de l'Église; Notre-Dame des Sept Douleurs
+    ##commemoration:
     ##gloria: oui
     ##credo:
     

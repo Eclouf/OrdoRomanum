@@ -21,7 +21,7 @@ class TemporalFiche:
     little_hours: Optional[str] = None
     vespers: Optional[str] = None
     compline: Optional[str] = None
-    mass: str = ''
+    mass: Optional[Dict[str, Any]] = None
     com: str = ''
     note: str = ''
     degree: Optional[int] = None
@@ -57,8 +57,13 @@ class TemporalFileDAO(AbstractFileDAO):
         f = TemporalFiche()
         f.id = id_
         f.title = str(data.get('title', '')).strip()
-        f.mass = str(data.get('messe', '')).strip() or str(data.get('mass', '')).strip()
-        f.note = str(data.get('notes', '')).strip() or str(data.get('note', '')).strip()
+        # Même forme que pour le sanctoral : {'title': ..., 'commemoration': ..., 'gloria': ...}
+        messe = data.get('messe', data.get('mass', ''))
+        messe = messe if isinstance(messe, dict) else {'_value': str(messe)}
+        f.mass = {'title' if k == '_value' else k: v.strip() for k, v in messe.items()
+                  if isinstance(v, str) and v.strip()}
+        note = data.get('notes', data.get('note', ''))
+        f.note = str(note.get('_value', '') if isinstance(note, dict) else note).strip()
         # ints
         def to_int(x):
             try:

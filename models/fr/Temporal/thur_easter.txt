@@ -1,9 +1,11 @@
-#title: 
-#degree: 
+#title: Jeudi de Pâques
+#degree: 1
 #category: 
+#occ: O1
+#con:
 #rank: 
 #type: Temporal
-#color: 
+#color: 0
 
 #office: 
     ##common: 

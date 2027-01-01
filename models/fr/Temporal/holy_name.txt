@@ -1,0 +1,28 @@
+#title: Très Saint Nom de Jésus
+#degree: 2
+#category:
+#occ: F2U
+#con: F2
+#rank:
+#type: Temporal
+#color: 0
+
+#office:
+    ##common:
+    ##matins:
+    ##laudes:
+    ##prime:
+    ##terce:
+    ##sext:
+    ##none:
+    ##vespers:
+    ##compline:
+
+
+#messe: In nomine Jesu
+    ##commemoration:
+    ##gloria: oui
+    ##credo: oui
+    ##preface: de la Nativité.
+
+#notes:

@@ -1,16 +1,24 @@
-#title: Mercredi de la troisième semaine de Carême
+#title: Férie
 #date: 
     ##day: 26
     ##month: 3
-#degree: 3
+#degree: 4
 #category: 
-#rank: 3
+#rank: 4
 #type: Temporal
 #color: 
 
 
 #martirologe:
-À compléter avec le texte du martyrologe.
+À Rome, sur la voie Labicana, saint Castule, Martyr. Intendant des étuves du palais, il logeait chez lui des Chrétiens. Pour ce motif, il fut trois fois suspendu par les persécuteurs, trois fois interrogé par le juge. Comme il persévérait à confesser le Seigneur, on le jeta dans une fosse, on fit tomber sur lui un monceau de sable et il reçut ainsi la couronne du martyre.
+À Rome encore, les couronnes méritées par les saints Pierre, Marcien, Jovin, Thècle, Cassien et plusieurs autres martyrs.
+Dans la Pentapole de Libye, l’anniversaire des saints Martyrs Théodore, Évêque, Irénée, Diacre, Sérapion et Ammone, Lecteurs.
+À Sirmium (aujourd’hui Sremska Mitrovica en Serbie), les saints Martyrs Montan, Prêtre, et Maxime, qui pour la foi du Christ furent noyés dans le fleuve.
+De plus, les saints Quadrat, Théodose, Emmanuel et quarante autres martyrs.
+À Alexandrie, les saints Martyrs Eutiche et plusieurs autres. Au temps de l’empereur Constance, sous l’évêque arien Georges, ils furent passés au fil de l’épée, pour la foi catholique.
+Le même jour, saint Ludger, Évêque de Munster, qui prêcha l’Évangile aux Saxons.
+À Saragosse, en Espagne, saint Braulion, Évêque et Confesseur.
+À Trèves, saint Félix, Évêque.
 
 
 #office: 
@@ -27,7 +35,7 @@
 
 #messe: 
     ##commemoration: 
-    ##gloria: oui
+    ##gloria:
     ##credo:
     
 #notes:
