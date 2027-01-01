@@ -4,7 +4,6 @@
 
     Le texte enrichi de Qt n'est qu'un petit sous-ensemble de HTML : des tableaux, des paragraphes, des classes simples.
 """
-import unicodedata
 from datetime import date
 from html import escape as echapper
 
@@ -16,15 +15,12 @@ MARTYROLOGE, MESSE = 'Martyrologe', 'Messe'
 MESSE_ET_OFFICE = 'Messe et office'
 
 SERIF = "'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif"
-CLAIR = {'encre': '#1e1b1c', 'doux': '#645d60', 'trait': '#dcd8da', 'rubrique': '#b3182a', 'choisi': '#fbebed', 'survol': '#f4f2f3'}
-SOMBRE = {'encre': '#efebec', 'doux': '#aba3a6', 'trait': '#3a3437', 'rubrique': '#ff8590', 'choisi': '#3a2226', 'survol': '#2a2628'}
+CLAIR = {'fond': '#f3f3f5', 'surface': '#ffffff', 'encre': '#1e1b1c', 'doux': '#645d60', 'trait': '#dedbdd', 'rubrique': '#a91a2c',
+         'sur_rubrique': '#ffffff', 'choisi': '#fbebed', 'survol': '#eceaec'}
+SOMBRE = {'fond': '#171517', 'surface': '#211e20', 'encre': '#efebec', 'doux': '#aba3a6', 'trait': '#3a3538', 'rubrique': '#ff8c97',
+          'sur_rubrique': '#1e1b1c', 'choisi': '#40262b', 'survol': '#302b2e'}
 # Couleurs liturgiques : toujours doublées de leur nom
 TONS = {'Blanc': '#ffffff', 'Rouge': '#c4192d', 'Vert': '#22804a', 'Violet': '#6a3fa0', 'Noir': '#111111', 'Rose': '#ec94ae'}
-
-
-def sans_accent(texte: str) -> str:
-    lettres = unicodedata.normalize('NFD', texte).lower().replace('’', ' ').replace("'", ' ')
-    return ''.join(c for c in lettres if not unicodedata.combining(c))
 
 
 def escape(texte: str) -> str:
@@ -34,6 +30,15 @@ def escape(texte: str) -> str:
 
 def date_longue(jour: date) -> str:
     return f"{JOURS[jour.weekday()]} {'1er' if jour.day == 1 else jour.day} {MOIS[jour.month - 1]} {jour.year}"
+
+
+def periode(debut: date, fin: date) -> str:
+    """« 3 – 9 janvier 2027 », « 27 déc. 2026 – 2 janv. 2027 »"""
+    noms = MOIS if debut.month == fin.month else MOIS_COURTS
+
+    def jour(d: date, mois: bool, annee: bool) -> str:
+        return ('1er' if d.day == 1 else str(d.day)) + (f' {noms[d.month - 1]}' if mois else '') + (f' {d.year}' if annee else '')
+    return f'{jour(debut, debut.month != fin.month, debut.year != fin.year)} – {jour(fin, True, True)}'
 
 
 def feuille(couleurs: dict, taille: float) -> str:
@@ -60,7 +65,7 @@ def _tableau(lignes: list[tuple[str, str]], largeur: str) -> str:
 
 
 def _definitions(lignes: list[dict]) -> str:
-    return _tableau([(f"<b>{escape(l['label'])}</b>", escape(l['text']).replace('\n', '<br>')) for l in lignes], '24%')
+    return _tableau([(f"<b>{escape(l['label'])}</b>", escape(l['text']).replace('\n', '<br>')) for l in lignes], '28%')
 
 
 def _doux(texte: str) -> str:
@@ -84,7 +89,7 @@ def _heure(h: dict) -> str:
     forme = f' &nbsp;{_doux(h["form"])}' if h.get('form') else ''
     return f'<h3>{escape(h["name"])}{forme}</h3>' + _tableau([
         (escape(p['name']) + (f'<br>{_doux(p["source"])}' if p.get('source') else ''), '<br>'.join(map(_ligne, p['lines'])))
-        for p in h['parts']], '24%')
+        for p in h['parts']], '28%')
 
 
 def onglets(jour: dict, simple: bool) -> dict[str, str]:
@@ -109,8 +114,9 @@ def traits(jour: dict) -> list[str]:
                         origine and f'fête transférée du {date_longue(date.fromisoformat(origine))}') if t]
 
 
-def memoires(jour: dict) -> str:
-    return ' ; '.join(c['title'] + (' (à laudes seulement)' if c.get('lauds_only') else '') for c in jour['commemorations'])
+def memoires(jour: dict, noms: bool = False) -> str:
+    """`noms` : sans dire à quelles heures."""
+    return ' ; '.join(c['title'] + (' (à laudes seulement)' if c.get('lauds_only') and not noms else '') for c in jour['commemorations'])
 
 
 # --- Impression -------------------------------------------------------------------------------

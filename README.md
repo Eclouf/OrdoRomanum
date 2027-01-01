@@ -27,8 +27,14 @@ python commandlines.py --help      # command line
 python commandlines.py calendar 2026 --rubriques 1955
 ```
 
-The desktop application calls the ordo engine directly: no server, no web page, no Internet. It prints a day, a month or
-a year, and saves them as PDF. The web pages (`views/web`) are a separate interface, served by your own computer only.
+The desktop application calls the ordo engine directly: no server, no web page, no Internet.
+
+- The calendar by week, month or year, or as a list, next to what must be said on the chosen day, in short or hour by hour
+- A search box (`Ctrl+F`) for a date (`25 décembre 2030`, `mars 2028`), a feast, a commemoration, a colour, a rank or a
+  weekday, alone or together (`violet mars`), and, when asked, for the texts of the Mass, the office and the martyrology
+- Light and dark colours, printing and PDF of a day, a week, a month, a year or a search
+
+The web pages (`views/web`) are a separate interface, served by your own computer only.
 macOS and Linux have not been tested yet.
 
 ## 🛠️ Languages and Frameworks

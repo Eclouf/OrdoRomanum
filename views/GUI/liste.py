@@ -1,6 +1,6 @@
 # -*- encoding:utf-8 -*-
 """
-    Liste des jours : la date, la couleur, la fête et ses mémoires, le rang.
+    Liste des jours : la date, la couleur, la fête et ses mémoires (ou le passage trouvé par la recherche), le rang.
 """
 from datetime import date
 
@@ -9,8 +9,8 @@ from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QPen
 from PySide6.QtWidgets import QListView, QStyle, QStyledItemDelegate
 
 from views.GUI import textes
+from views.GUI.calendrier import JOUR, resume
 
-JOUR = Qt.ItemDataRole.UserRole
 MARGE, INTERVALLE, PASTILLE = 10, 8, 13
 COUPER = int(Qt.TextFlag.TextWordWrap | Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
 
@@ -39,10 +39,12 @@ class Jours(QAbstractListModel):
         if role == JOUR:
             return jour
         if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.AccessibleTextRole):     # ce que lit un lecteur d'écran
-            dites = textes.memoires(jour)
-            return ', '.join(t for t in (textes.date_longue(date.fromisoformat(jour['date'])), jour['title'], jour['color'],
-                                         textes.rang_court(jour), dites and f'mémoires : {dites}') if t)
+            return ' — '.join(t for t in (resume(jour), jour.get('extrait')) if t)
         return None
+
+
+def sous_titre(jour: dict) -> str:
+    return jour.get('extrait') or (f'Mém. {dites}' if (dites := textes.memoires(jour)) else '')
 
 
 class Ligne(QStyledItemDelegate):
@@ -64,8 +66,8 @@ class Ligne(QStyledItemDelegate):
         d = date.fromisoformat(jour['date'])
         titre = gras if textes.solennel(jour) or d.weekday() == 6 else courant
         haut = QFontMetrics(titre).boundingRect(QRect(0, 0, place, 10_000), COUPER, jour['title']).height()
-        dites = textes.memoires(jour)
-        bas = QFontMetrics(petit).boundingRect(QRect(0, 0, place, 10_000), COUPER, f'Mém. {dites}').height() if dites else 0
+        dites = sous_titre(jour)
+        bas = QFontMetrics(petit).boundingRect(QRect(0, 0, place, 10_000), COUPER, dites).height() if dites else 0
         return {'courant': courant, 'titre': titre, 'petit': petit, 'gras': gras, 'd': d, 'gauche': gauche, 'fete': fete, 'rang': rang,
                 'place': place, 'haut': haut, 'bas': bas, 'dites': dites, 'ligne': m.height()}
 
@@ -103,6 +105,6 @@ class Ligne(QStyledItemDelegate):
         painter.drawEllipse(r.left() + m['gauche'], y + (m['ligne'] - PASTILLE) // 2, PASTILLE, PASTILLE)
         ecrire(r.left() + m['fete'], m['place'], jour['title'], m['titre'], 'encre')
         if m['dites']:
-            ecrire(r.left() + m['fete'], m['place'], f"Mém. {m['dites']}", m['petit'], 'doux', y + m['haut'])
+            ecrire(r.left() + m['fete'], m['place'], m['dites'], m['petit'], 'doux', y + m['haut'])
         ecrire(r.right() - MARGE - m['rang'], m['rang'] + 2, textes.rang_court(jour), m['petit'], 'doux')
         painter.restore()

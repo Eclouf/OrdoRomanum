@@ -57,9 +57,9 @@ def format_epi_file(filepath: Path) -> None:
     numero = int(match.group(1))
     # Gestion des ordinaux pour l'Épiphanie (1ER, 2E, etc.)
     if numero == 1:
-        title = "1ER DIMANCHE APRÈS L'ÉPIPHANIE"
+        title = "1er Dimanche après l'Épiphanie"
     else:
-        title = f"{numero}E DIMANCHE APRÈS L'ÉPIPHANIE"
+        title = f"{numero}e Dimanche après l'Épiphanie"
 
     # Lire le contenu actuel
     try:

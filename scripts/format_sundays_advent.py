@@ -57,9 +57,9 @@ def format_advent_file(filepath: Path) -> None:
     numero = int(match.group(1))
     # Gestion des ordinaux pour l'Avent (1ER, 2e, 3e, 4e)
     if numero == 1:
-        title = "1ER DIMANCHE DE L'AVENT"
+        title = "1er Dimanche de l'Avent"
     else:
-        title = f"{numero}e DIMANCHE DE L'AVENT"
+        title = f"{numero}e Dimanche de l'Avent"
 
     # Lire le contenu actuel
     try:

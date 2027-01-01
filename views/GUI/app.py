@@ -2,29 +2,47 @@
 """
     L'application : une fenêtre Qt qui interroge le moteur directement, sans serveur ni page web.
 
+    À gauche le calendrier (semaine, mois, année ou liste) ou les résultats de la recherche, à droite le jour choisi.
     Le calcul d'une année prend jusqu'à une seconde : il se fait à part (`Calcul`), et seule la dernière demande s'affiche.
 """
 import sys
 import traceback
 from datetime import date, timedelta
+from functools import lru_cache
 from pathlib import Path
 
-from PySide6.QtCore import QBuffer, QEvent, QIODevice, QMarginsF, QObject, QSettings, Qt, QThreadPool, QTimer, Signal
-from PySide6.QtGui import (QAction, QActionGroup, QColor, QIcon, QKeySequence, QPageLayout, QPageSize, QPainter, QPalette, QPdfWriter,
-                           QPixmap, QTextDocument)
+from PySide6.QtCore import QBuffer, QIODevice, QMarginsF, QObject, QSettings, Qt, QThreadPool, QTimer, Signal
+from PySide6.QtGui import QAction, QActionGroup, QGuiApplication, QIcon, QKeySequence, QPageLayout, QPageSize, QPdfWriter, QTextDocument
 from PySide6.QtPrintSupport import QPrintDialog, QPrinter
-from PySide6.QtWidgets import (QApplication, QButtonGroup, QComboBox, QFileDialog, QHBoxLayout, QLabel, QLineEdit, QListView,
-                               QMainWindow, QMessageBox, QPushButton, QRadioButton, QSpinBox, QSplitter, QTabBar, QTextBrowser,
-                               QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QFileDialog, QFrame, QHBoxLayout, QLabel, QLineEdit, QListView, QMainWindow,
+                               QMenu, QMessageBox, QSplitter, QStackedWidget, QToolButton, QVBoxLayout, QWidget)
 
-from views import donnees
-from views.GUI import textes
-from views.GUI.liste import JOUR, Jours, Ligne
+from views import donnees, recherche
+from views.GUI import style, textes
+from views.GUI.calendrier import JOUR, Annee, Case, Grille, Saut, Semaine, mois, semaine
+from views.GUI.liste import Jours, Ligne
+from views.GUI.panneau import Panneau
+from views.GUI.style import Choix, Icone, bouton
 
-ICONE = Path(__file__).resolve().parent / 'resources' / 'ordo200x200.png'
+ICONE = style.RESSOURCES / 'ordo200x200.png'
 PREMIER, DERNIER = date(donnees.ANNEES[0], 1, 1), date(donnees.ANNEES[-1], 12, 31)
 TAILLES = range(8, 19)      # corps du texte, en points
-TOUTE_L_ANNEE = 12
+SEMAINE, MOIS, ANNEE, LISTE = VUES = ['Semaine', 'Mois', 'Année', 'Liste']
+THEMES = {'systeme': Qt.ColorScheme.Unknown, 'clair': Qt.ColorScheme.Light, 'sombre': Qt.ColorScheme.Dark}
+
+
+def _demande(cle: tuple, **suite) -> dict:
+    return dict(zip(('rubrics', 'country', 'diocese'), cle)) | suite
+
+
+@lru_cache(maxsize=60)
+def jour_entier(cle: tuple, quand: date) -> dict:
+    return donnees.jour(_demande(cle, date=quand.isoformat()))
+
+
+@lru_cache(maxsize=800)
+def textes_du_jour(cle: tuple, quand: str) -> list[tuple[str, str, str]]:
+    return recherche.index(donnees.jour(_demande(cle, date=quand)))
 
 
 class Calcul(QObject):
@@ -55,76 +73,122 @@ class Fenetre(QMainWindow):
     def __init__(self, reglages: QSettings) -> None:
         super().__init__()
         self.reglages, self.calcul = reglages, Calcul(self)
-        self.date, self.jours, self.jour = date.today(), [], None
-        self.cle = None                 # (année, rubriques, calendrier) de self.jours
-        self.demande = 0
-        self.simple = reglages.value('simple', True, bool)
+        self.date, self.jours, self.jour = date.today(), {}, None
+        self.cle = None                 # (rubriques, pays, diocèse) de self.jours
+        self.demande = self.quete = 0   # dernière demande d'un jour, dernière recherche
+        self.resultats, self.cherchee, self.annee_cherchee = [], None, 0
+        self.resumes, self.a_ouvrir, self.muet = {}, False, False
         self.taille = reglages.value('taille', 11, int)
-        self.onglet = reglages.value('onglet', textes.MESSE)
-        self.pages = {}
+        self.theme = theme if (theme := reglages.value('theme', 'systeme')) in THEMES else 'systeme'
+        self.lundi = reglages.value('lundi', False, bool)
+        self.vue = vue if (vue := reglages.value('vue', MOIS)) in VUES else MOIS
         self.setWindowTitle('Ordo Romanum')
         self._construire()
         self._menus()
-        self.resize(1240, 820)
+        self.resize(1380, 860)
         if geometrie := reglages.value('geometrie'):
             self.restoreGeometry(geometrie)
-        if partage := reglages.value('partage'):
-            self.partage.restoreState(partage)
-        self._colorer()
+        if volets := reglages.value('volets'):
+            self.volets.restoreState(volets)
+        self.panneau.setVisible(reglages.value('panneau', True, bool))
+        QGuiApplication.styleHints().colorSchemeChanged.connect(self._colorer)
+        self._choisir_le_theme(self.theme)
         self._annoncer('Ouverture de l’ordo…')
         self.calcul.lancer(lambda: (donnees.rubriques({}), donnees.calendriers({})), self._ouvrir)
 
     # --- Construction ---
 
     def _construire(self) -> None:
-        self.rubriques, self.calendrier, self.recherche = QComboBox(), QComboBox(), QLineEdit()
-        self.recherche.setPlaceholderText('saint Joseph, Avent…')
+        self.panneau = Panneau(self.reglages.value('simple', True, bool), self.reglages.value('onglet', textes.MESSE))
+        self.panneau.avance.connect(self._avancer)
+        self.panneau.ferme.connect(lambda: self._montrer_le_panneau(False))
+        self.panneau.change.connect(lambda: self.actions_de_mode[self.panneau.simple].setChecked(True))
+        gauche = QWidget()
+        colonne = QVBoxLayout(gauche)
+        colonne.setContentsMargins(0, 0, 0, 0)
+        colonne.addLayout(self._barre_du_calendrier())
+        colonne.addWidget(self._vues(), 1)
+        self.volets = QSplitter()
+        self.volets.addWidget(gauche)
+        self.volets.addWidget(self.panneau)
+        self.volets.setChildrenCollapsible(False)
+        self.volets.setHandleWidth(12)
+        self.volets.setSizes([880, 470])
+        self.volets.setStretchFactor(0, 2)
+        self.volets.setStretchFactor(1, 1)
+        centre = QWidget()
+        centre.setObjectName('centre')
+        pile = QVBoxLayout(centre)
+        pile.setContentsMargins(16, 12, 16, 14)
+        pile.setSpacing(12)
+        pile.addLayout(self._barre_du_haut())
+        pile.addWidget(self.volets, 1)
+        self.setCentralWidget(centre)
+
+    def _barre_du_haut(self) -> QHBoxLayout:
+        self.recherche, self.rubriques, self.calendrier = QLineEdit(), QComboBox(), QComboBox()
+        self.recherche.setPlaceholderText('Rechercher : saint Joseph, 25 décembre, mars 2028, violet, Quatre-Temps…')
+        self.recherche.setAccessibleName('Rechercher dans l’ordo')
         self.recherche.setClearButtonEnabled(True)
-        barre = self.addToolBar('Choix')
-        barre.setObjectName('choix')
-        barre.setMovable(False)
-        barre.toggleViewAction().setVisible(False)      # elle porte les seuls réglages : on ne la ferme pas
-        choix = QWidget()
-        rangee = QHBoxLayout(choix)
-        rangee.setContentsMargins(6, 4, 6, 4)
-        for nom, champ, place in (('&Rubriques', self.rubriques, 0), ('&Calendrier', self.calendrier, 0),
-                                  ('Rec&herche dans l’année', self.recherche, 1)):
+        self.recherche.setMaximumWidth(620)
+        self.recherche.setFixedHeight(36)
+        self.loupe = self.recherche.addAction(QIcon(), QLineEdit.ActionPosition.LeadingPosition)
+        self.attente = QTimer(self, singleShot=True, interval=180)      # une recherche par mot, pas par lettre
+        self.attente.timeout.connect(self.chercher)
+        self.recherche.textChanged.connect(self._taper)
+        self.recherche.returnPressed.connect(self._valider_la_recherche)
+        self.bouton_imprimer = Icone('imprimer', 'Imprimer le jour', lambda: self.imprimer(False))
+        self.bouton_menu = Icone('menu', 'Menu (F10)')
+        self.bouton_menu.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        rangee = QHBoxLayout()
+        rangee.setSpacing(8)
+        rangee.addWidget(self.recherche, 1)
+        rangee.addStretch()
+        for nom, champ in (('Rubriques', self.rubriques), ('Calendrier', self.calendrier)):
             etiquette = QLabel(nom)
-            etiquette.setBuddy(champ)
-            if isinstance(champ, QComboBox):
-                champ.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+            etiquette.setObjectName('etiquette')
+            champ.setAccessibleName(nom)
+            champ.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
             rangee.addWidget(etiquette)
-            rangee.addWidget(champ, place)
-            rangee.addSpacing(10)
-        barre.addWidget(choix)
-        self.partage = QSplitter()
-        self.partage.addWidget(self._colonne_des_jours())
-        self.partage.addWidget(self._panneau_du_jour())
-        self.partage.setChildrenCollapsible(False)
-        self.partage.setSizes([520, 700])
-        self.setCentralWidget(self.partage)
+            rangee.addWidget(champ)
+        rangee.addWidget(self.bouton_imprimer)
+        rangee.addWidget(self.bouton_menu)
         self.rubriques.currentIndexChanged.connect(self._changer_de_rubriques)
-        self.calendrier.currentIndexChanged.connect(lambda _: self.aller(self.date))
-        self.recherche.textChanged.connect(lambda _: self._montrer_la_liste())
+        self.calendrier.currentIndexChanged.connect(lambda _: self._recalculer())
+        return rangee
 
-    def _bouton(self, texte: str, action, nom: str = '', largeur: int = 0) -> QPushButton:
-        bouton = QPushButton(texte)
-        bouton.clicked.connect(lambda _=False: action())
-        bouton.setToolTip(nom)
-        bouton.setAccessibleName(nom or texte)
-        if largeur:
-            bouton.setFixedWidth(largeur)
-        return bouton
+    def _barre_du_calendrier(self) -> QHBoxLayout:
+        self.saut = Saut(self)
+        self.saut.choisi.connect(self._sauter_au_mois)
+        self.avant, self.apres = (Icone(dessin, '', lambda sens=sens: self._sauter(sens)) for dessin, sens in (('avant', -1), ('apres', 1)))
+        self.periode = bouton('', lambda: self.saut.ouvrir(self.date.year, self.periode), 'Choisir un mois et une année')
+        self.periode.setObjectName('periode')
+        self.annonce = QLabel()
+        self.annonce.setObjectName('annonce')
+        self.annonce.setWordWrap(True)
+        self.choix_de_vue = Choix('Vue', VUES, self.vue)
+        self.choix_de_vue.choisi.connect(self.changer_de_vue)
+        self.partout = QCheckBox('Aussi dans les textes')
+        self.partout.setToolTip('Chercher aussi dans la messe, l’office et le martyrologe de chaque jour')
+        self.partout.toggled.connect(lambda _: self.chercher())
+        self.retour = bouton('Fermer', self._fermer_la_recherche, 'Revenir au calendrier (Échap)')
+        rangee = QHBoxLayout()
+        rangee.setSpacing(6)
+        for champ in (bouton('Aujourd’hui', self.aujourd_hui), self.avant, self.apres, self.periode):
+            rangee.addWidget(champ)
+        rangee.addWidget(self.annonce, 1)
+        for champ in (self.partout, self.retour, self.choix_de_vue):
+            rangee.addWidget(champ)
+        return rangee
 
-    def _colonne_des_jours(self) -> QWidget:
-        self.mois, self.annee, self.titre_liste = QComboBox(), QSpinBox(), QLabel()
-        self.mois.addItems([m.capitalize() for m in textes.MOIS] + ['Toute l’année'])
-        self.mois.setMaxVisibleItems(13)
-        self.mois.setAccessibleName('Mois')
-        self.annee.setRange(donnees.ANNEES[0], donnees.ANNEES[-1])
-        self.annee.setKeyboardTracking(False)           # l'année se calcule une fois écrite, pas à chaque chiffre
-        self.annee.setAccessibleName('Année')
-        self.titre_liste.setWordWrap(True)
+    def _vues(self) -> QStackedWidget:
+        self.semaine, self.mois, self.annee = Semaine('Semaine', Case), Grille('Mois', Case), Annee()
+        for vue in (self.semaine, self.mois, self.annee):
+            vue.choisi.connect(self._cliquer)
+            vue.deplace.connect(self._avancer)
+            vue.tourne.connect(self._sauter)
+            vue.ouvre.connect(lambda: self._montrer_le_panneau(True))
+        self.annee.mois_choisi.connect(self._ouvrir_le_mois)
         self.liste, self.modele = QListView(), Jours(self)
         self.liste.setModel(self.modele)
         self.ligne = Ligne(self.liste)
@@ -136,100 +200,77 @@ class Fenetre(QMainWindow):
         self.liste.setMouseTracking(True)
         self.liste.setAccessibleName('Jours')
         self.liste.selectionModel().currentChanged.connect(self._choisir)
-        rangee = QHBoxLayout()
-        rangee.addWidget(self._bouton('‹', lambda: self._sauter(-1), 'Mois précédent', 32))
-        rangee.addWidget(self.mois)
-        rangee.addWidget(self.annee)
-        rangee.addWidget(self._bouton('›', lambda: self._sauter(1), 'Mois suivant', 32))
-        rangee.addStretch()
-        rangee.addWidget(self._bouton('Aujourd’hui', self.aujourd_hui))
-        self.mois.activated.connect(self._choisir_le_mois)
-        self.annee.valueChanged.connect(self._choisir_l_annee)
-        colonne = QWidget()
-        pile = QVBoxLayout(colonne)
-        pile.addLayout(rangee)
-        pile.addWidget(self.titre_liste)
-        pile.addWidget(self.liste, 1)
-        colonne.setMinimumWidth(330)
-        return colonne
-
-    def _panneau_du_jour(self) -> QWidget:
-        self.quand, self.titre, self.traits, self.memoires = QLabel(), QLabel(), QLabel(), QLabel()
-        for etiquette in (self.quand, self.titre, self.traits, self.memoires):
-            etiquette.setWordWrap(True)
-            etiquette.setTextFormat(Qt.TextFormat.PlainText)
-            etiquette.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        self.onglets, self.texte = QTabBar(), QTextBrowser()
-        self.onglets.setExpanding(False)
-        self.onglets.setDrawBase(False)
-        self.onglets.setUsesScrollButtons(True)
-        self.onglets.setAccessibleName('Parties du jour')
-        self.onglets.currentChanged.connect(self._montrer_l_onglet)
-        self.texte.setOpenLinks(False)
-        self.modes = QButtonGroup(self)
-        rangee = QHBoxLayout()
-        rangee.addWidget(self._bouton('‹ Veille', lambda: self._avancer(-1), 'Jour précédent'))
-        rangee.addWidget(self._bouton('Lendemain ›', lambda: self._avancer(1), 'Jour suivant'))
-        rangee.addStretch()
-        for nom, simple in (('Simple', True), ('Détaillé', False)):
-            bouton = QRadioButton(nom, checked=self.simple == simple)
-            self.modes.addButton(bouton, int(simple))
-            rangee.addWidget(bouton)
-        self.modes.idClicked.connect(lambda simple: self.changer_de_mode(bool(simple)))
-        panneau = QWidget()
-        pile = QVBoxLayout(panneau)
-        pile.addLayout(rangee)
-        self.pastille, couleur = QLabel(), QHBoxLayout()
-        couleur.addWidget(self.pastille)
-        couleur.addWidget(self.traits, 1)
-        pile.addWidget(self.quand)
-        pile.addWidget(self.titre)
-        pile.addLayout(couleur)
-        pile.addWidget(self.memoires)
-        pile.addSpacing(4)
-        pile.addWidget(self.onglets)
-        pile.addWidget(self.texte, 1)
-        panneau.setMinimumWidth(400)
-        return panneau
+        self.liste.clicked.connect(lambda _: self._montrer_le_panneau(True))
+        self.liste.activated.connect(lambda _: self._fermer_la_recherche())
+        self.cadre = QFrame()                       # la liste seule est sur une carte : les autres vues ont les leurs
+        self.cadre.setObjectName('carte')
+        QVBoxLayout(self.cadre).addWidget(self.liste)
+        self.pages = QStackedWidget()
+        for page in (self.semaine, self.mois, self.annee, self.cadre):
+            self.pages.addWidget(page)
+        return self.pages
 
     def _menus(self) -> None:
-        def action(menu, texte: str, suite, *raccourcis) -> QAction:
+        def action(menu: QMenu, texte: str, suite, *raccourcis, coche: bool | None = None) -> QAction:
             a = QAction(texte, self)
             a.setShortcuts([QKeySequence(r) for r in raccourcis])
             a.triggered.connect(lambda _=False: suite())
+            if coche is not None:
+                a.setCheckable(True)
+                a.setChecked(coche)
             menu.addAction(a)
+            self.addAction(a)                       # le raccourci vaut dans toute la fenêtre, menu fermé
             return a
 
-        fichier, aller, affichage, aide = (self.menuBar().addMenu(m) for m in ('&Fichier', '&Aller', 'Aff&ichage', 'Ai&de'))
-        action(fichier, 'Imprimer le &jour…', lambda: self.imprimer(False), QKeySequence.StandardKey.Print)
-        action(fichier, 'Imprimer la &liste…', lambda: self.imprimer(True), 'Ctrl+Shift+P')
-        fichier.addSeparator()
-        action(fichier, '&Enregistrer le jour en PDF…', lambda: self.enregistrer(False), QKeySequence.StandardKey.Save)
-        action(fichier, 'Enregistrer la li&ste en PDF…', lambda: self.enregistrer(True), 'Ctrl+Shift+S')
-        fichier.addSeparator()
-        action(fichier, '&Quitter', self.close, 'Ctrl+Q')
+        def un_seul(actions) -> None:
+            groupe = QActionGroup(self)
+            for a in actions:
+                groupe.addAction(a)
+
+        menu = QMenu(self)
+        self.bouton_menu.setMenu(menu)
+        ouvrir = QAction(self, shortcut='F10')
+        ouvrir.triggered.connect(self.bouton_menu.showMenu)
+        self.addAction(ouvrir)
+        aller, affichage = QMenu('&Aller', menu), QMenu('A&ffichage', menu)
+        action(menu, 'Imprimer le &jour…', lambda: self.imprimer(False), QKeySequence.StandardKey.Print)
+        action(menu, 'Imprimer la &liste…', lambda: self.imprimer(True), 'Ctrl+Shift+P')
+        action(menu, '&Enregistrer le jour en PDF…', lambda: self.enregistrer(False), QKeySequence.StandardKey.Save)
+        action(menu, 'Enregistrer la li&ste en PDF…', lambda: self.enregistrer(True), 'Ctrl+Shift+S')
+        menu.addSeparator()
+        menu.addMenu(aller)
+        menu.addMenu(affichage)
+        menu.addSeparator()
+        action(menu, 'À &propos', self._a_propos)
+        action(menu, '&Quitter', self.close, 'Ctrl+Q')
+        action(aller, '&Rechercher', self._ecrire_la_recherche, QKeySequence.StandardKey.Find)
         action(aller, '&Aujourd’hui', self.aujourd_hui, 'Ctrl+T')
+        aller.addSeparator()
         action(aller, '&Veille', lambda: self._avancer(-1), 'Alt+Left')
         action(aller, '&Lendemain', lambda: self._avancer(1), 'Alt+Right')
-        action(aller, 'Mois &précédent', lambda: self._sauter(-1), 'Alt+Up')
-        action(aller, 'Mois &suivant', lambda: self._sauter(1), 'Alt+Down')
+        action(aller, 'Période &précédente', lambda: self._sauter(-1), 'Alt+Up')
+        action(aller, 'Période &suivante', lambda: self._sauter(1), 'Alt+Down')
         aller.addSeparator()
-        action(aller, '&Heure précédente', lambda: self._tourner(-1), 'Ctrl+PgUp')
-        action(aller, 'Heure s&uivante', lambda: self._tourner(1), 'Ctrl+PgDown')
-        aller.addSeparator()
-        action(aller, '&Rechercher', self.recherche.setFocus, QKeySequence.StandardKey.Find)
-        groupe = QActionGroup(self)
-        self.actions_de_mode = {}
-        for texte, simple, raccourci in (('Mode &simple', True, 'Ctrl+1'), ('Mode &détaillé', False, 'Ctrl+2')):
-            a = action(affichage, texte, lambda simple=simple: self.changer_de_mode(simple), raccourci)
-            a.setCheckable(True)
-            a.setChecked(self.simple == simple)
-            groupe.addAction(a)
-            self.actions_de_mode[simple] = a
+        action(aller, '&Heure précédente', lambda: self.panneau.onglets.tourner(-1), 'Ctrl+PgUp')
+        action(aller, 'Heure s&uivante', lambda: self.panneau.onglets.tourner(1), 'Ctrl+PgDown')
+        self.actions_de_vue = {v: action(affichage, v, lambda v=v: self.changer_de_vue(v), f'Ctrl+{n}', coche=v == self.vue)
+                               for n, v in enumerate(VUES, 1)}
+        un_seul(self.actions_de_vue.values())
+        affichage.addSeparator()
+        self.actions_de_mode = {simple: action(affichage, texte, lambda simple=simple: self.panneau.changer_de_mode(simple), raccourci,
+                                               coche=self.panneau.simple == simple)
+                                for texte, simple, raccourci in (('Mode simpl&e', True, 'Ctrl+5'), ('Mode &détaillé', False, 'Ctrl+6'))}
+        un_seul(self.actions_de_mode.values())
+        affichage.addSeparator()
+        self.action_du_panneau = action(affichage, '&Panneau du jour', lambda: self._montrer_le_panneau(self.panneau.isHidden()), 'F9',
+                                        coche=self.reglages.value('panneau', True, bool))
+        action(affichage, 'Semaine commençant le l&undi', self._changer_de_semaine, coche=self.lundi)
         affichage.addSeparator()
         action(affichage, 'Texte plus &grand', lambda: self._agrandir(1), QKeySequence.StandardKey.ZoomIn, 'Ctrl+=')
-        action(affichage, 'Texte plus &petit', lambda: self._agrandir(-1), QKeySequence.StandardKey.ZoomOut)
-        action(aide, 'À &propos', self._a_propos)
+        action(affichage, 'Texte plus pe&tit', lambda: self._agrandir(-1), QKeySequence.StandardKey.ZoomOut)
+        affichage.addSeparator()
+        un_seul([action(affichage, texte, lambda cle=cle: self._choisir_le_theme(cle), coche=cle == self.theme)
+                 for cle, texte in (('systeme', 'Couleurs du s&ystème'), ('clair', 'Couleurs &claires'), ('sombre', 'Couleurs s&ombres'))])
 
     # --- Navigation ---
 
@@ -245,7 +286,7 @@ class Fenetre(QMainWindow):
             boite.setCurrentIndex(max(0, boite.findData(self.reglages.value(cle, ''))))
             boite.blockSignals(False)
         self._changer_de_rubriques()
-        self.liste.setFocus()
+        self.pages.currentWidget().setFocus()
 
     def _changer_de_rubriques(self, _=None) -> None:
         """Les calendriers propres sont ceux de 1960."""
@@ -255,203 +296,318 @@ class Fenetre(QMainWindow):
             self.calendrier.setCurrentIndex(0)
             self.calendrier.blockSignals(False)
         self.calendrier.setEnabled(propres)
+        self._recalculer()
+
+    def _recalculer(self) -> None:
         self.aller(self.date)
+        if self.recherche.text().strip():
+            self.chercher()
+
+    def _cle(self) -> tuple:
+        return (self.rubriques.currentData(), *self.calendrier.currentData().split('/'))
 
     def aller(self, jour: date) -> None:
         if not PREMIER <= jour <= DERNIER or self.rubriques.currentIndex() < 0:
             return
         self.date = jour
         self.demande += 1
-        numero, rubriques = self.demande, self.rubriques.currentData()
-        pays, diocese = self.calendrier.currentData().split('/')
-        choix, cle = {'rubrics': rubriques, 'country': pays, 'diocese': diocese}, (jour.year, rubriques, pays, diocese)
-        if cle != self.cle:
+        numero, cle = self.demande, self._cle()
+        sept = [d for d in semaine(jour, self.lundi) if d] if self.vue == SEMAINE else [jour]
+        annees = sorted({d.year for d in (*sept, jour)})
+        if cle != self.cle or any(date(a, 1, 1) not in self.jours for a in annees):
             self._annoncer(f'Calcul de l’année {jour.year}…')
 
-        def calculer() -> tuple:
+        def calculer() -> tuple | None:
             if numero != self.demande:              # dépassée avant d'avoir commencé
-                return None, None
-            return donnees.annee(choix | {'year': jour.year})['days'], donnees.jour(choix | {'date': jour.isoformat()})
+                return None
+            return ({date.fromisoformat(j['date']): j for a in annees for j in donnees.annee(_demande(cle, year=a))['days']},
+                    jour_entier(cle, jour), {d: jour_entier(cle, d)['summary'] for d in sept})
 
         def montrer(resultat) -> None:
             if numero != self.demande:
                 return
             if isinstance(resultat, Exception):
                 return self._refuser(resultat)
-            self.jours, self.jour = resultat
+            jours, self.jour, self.resumes = resultat
+            if cle != self.cle or jours.keys() != self.jours.keys():        # sinon, les mêmes jours : rien à redessiner
+                self.jours = jours
             self.cle = cle
-            self.statusBar().clearMessage()
-            self._montrer_la_liste()
-            self._montrer_le_jour()
+            self._annoncer('')
+            self._montrer_la_vue()
+            self.setWindowTitle(f"{self.jour['title']} – Ordo Romanum")
+            self.panneau.montrer(self.jour)
 
         self.calcul.lancer(calculer, montrer)
 
     def aujourd_hui(self) -> None:
-        self._vider_la_recherche()
+        self._oublier_la_recherche()
         self.aller(date.today())
+
+    def _cliquer(self, jour: date) -> None:
+        self._montrer_le_panneau(True)
+        self.aller(jour)
 
     def _avancer(self, jours: int) -> None:
         self.aller(self.date + timedelta(jours))
 
     def _sauter(self, sens: int) -> None:
-        """Mois voisin, ou année voisine quand la liste montre toute l'année."""
-        self._vider_la_recherche()
-        if self.mois.currentIndex() == TOUTE_L_ANNEE:
-            self.annee.setValue(self.annee.value() + sens)
-            return
-        n = self.date.year * 12 + self.date.month - 1 + sens
-        if PREMIER.year <= n // 12 <= DERNIER.year:
-            self.aller(date(n // 12, n % 12 + 1, 1))
-
-    def _choisir_le_mois(self, mois: int) -> None:
-        self._vider_la_recherche()
-        if mois == TOUTE_L_ANNEE or mois == self.date.month - 1:
-            self._montrer_la_liste()
+        """Semaine, mois ou année voisine ; pendant une recherche, la même dans l'année voisine."""
+        if self.recherche.text().strip():
+            if self.annee_cherchee + sens in donnees.ANNEES:
+                self.annee_cherchee += sens
+                self.chercher()
+        elif self.vue == SEMAINE:
+            self._avancer(7 * sens)
+        elif self.vue == ANNEE:
+            self._sauter_au_mois(self.date.year + sens, self.date.month)
         else:
-            self.aller(date(self.date.year, mois + 1, 1))
+            n = self.date.year * 12 + self.date.month - 1 + sens
+            self._sauter_au_mois(n // 12, n % 12 + 1)
 
-    def _choisir_l_annee(self, annee: int) -> None:
-        self.aller(date(annee, self.date.month, 1))
+    def _sauter_au_mois(self, annee: int, numero: int) -> None:
+        if annee in donnees.ANNEES:
+            self.aller(date(annee, numero, 1))
+
+    def _ouvrir_le_mois(self, numero: int) -> None:
+        self.date = self.date if self.date.month == numero else date(self.date.year, numero, 1)
+        self.changer_de_vue(MOIS)
+
+    def changer_de_vue(self, vue: str) -> None:
+        self._oublier_la_recherche()
+        self.vue = vue
+        self.choix_de_vue.choisir(vue)
+        self.actions_de_vue[vue].setChecked(True)
+        self.aller(self.date)
+        self._montrer_la_vue()
+        (self.liste if vue == LISTE else self.pages.currentWidget()).setFocus()
+
+    def _changer_de_semaine(self) -> None:
+        self.lundi = not self.lundi
+        self.aller(self.date)
+
+    def _montrer_le_panneau(self, visible: bool) -> None:
+        self.panneau.setVisible(visible)
+        self.action_du_panneau.setChecked(visible)
 
     def _choisir(self, index, _=None) -> None:
         if index.isValid() and (jour := date.fromisoformat(index.data(JOUR)['date'])) != self.date:
             self.aller(jour)
 
-    def _tourner(self, sens: int) -> None:
-        self.onglets.setCurrentIndex((self.onglets.currentIndex() + sens) % max(1, self.onglets.count()))
+    # --- Recherche ---
 
-    def _vider_la_recherche(self) -> None:
-        self.recherche.blockSignals(True)
+    def _ecrire_la_recherche(self) -> None:
+        self.recherche.setFocus()
+        self.recherche.selectAll()
+
+    def _taper(self, texte: str) -> None:
+        if self.muet:
+            return
+        if texte.strip():
+            self.annee_cherchee = 0
+            self.attente.start()
+        else:
+            self._fermer_la_recherche()
+
+    def _oublier_la_recherche(self) -> None:
+        self.attente.stop()
+        self.quete += 1
+        self.cherchee = None
+        self.muet = True                # `blockSignals` laisserait la croix d'effacement affichée
         self.recherche.clear()
-        self.recherche.blockSignals(False)
+        self.muet = False
+
+    def _fermer_la_recherche(self) -> None:
+        """Retour au calendrier, sur le jour choisi."""
+        if self.cherchee or self.attente.isActive():
+            self._oublier_la_recherche()
+            self._annoncer('')
+            self.aller(self.date)
+            self._montrer_la_vue()
+
+    def _valider_la_recherche(self) -> None:
+        """Entrée : une date s'ouvre dans le calendrier ; sinon, le premier résultat."""
+        if self.attente.isActive():
+            self.attente.stop()
+            self.chercher()
+        if self.cherchee:
+            self.a_ouvrir = True
+            self._ouvrir_le_premier()
+
+    def _ouvrir_le_premier(self) -> None:
+        if not self.resultats or not self.a_ouvrir:
+            return
+        self.a_ouvrir = False
+        self.aller(date.fromisoformat(self.resultats[0]['date']))
+        if self.cherchee.mots:
+            self.liste.setFocus()
+        else:
+            self._oublier_la_recherche()
+            self._montrer_la_vue()
+            self.pages.currentWidget().setFocus()
+
+    def chercher(self) -> None:
+        texte = self.recherche.text().strip()
+        if not texte or self.rubriques.currentIndex() < 0:
+            return
+        self.quete += 1
+        self.a_ouvrir = False
+        numero, cle, partout = self.quete, self._cle(), self.partout.isChecked()
+        lue = recherche.lire(texte, self.date.year, date.today())
+        if not self.annee_cherchee:
+            self.annee_cherchee = lue.annee
+        lue = recherche.replace(lue, annee=self.annee_cherchee)
+        self.cherchee, self.resultats = lue, []
+        if lue.annee not in donnees.ANNEES:
+            self._montrer_la_vue()
+            return self._annoncer(f'L’ordo va de {donnees.ANNEES[0]} à {donnees.ANNEES[-1]}.')
+        self._annoncer('Recherche…')
+
+        def par_les_noms() -> tuple | None:
+            if numero != self.quete:
+                return None
+            jours = donnees.annee(_demande(cle, year=lue.annee))['days']
+            trouves, corrigee = recherche.trouver(jours, lue), None
+            if not trouves and not partout and (corrigee := recherche.corriger(jours, lue)):
+                trouves = recherche.trouver(jours, corrigee)
+            return trouves, ' '.join(corrigee.mots) if trouves and corrigee else '', lue.dates(jours)
+
+        def montrer(resultat) -> None:
+            if numero != self.quete:
+                return
+            if isinstance(resultat, Exception):
+                return self._refuser(resultat)
+            self.resultats, corrige, jours = resultat
+            self._annoncer(f'Rien pour « {texte} » : voici « {corrige} ».' if corrige else '' if self.resultats or partout else
+                           'Aucun jour de ce nom cette année-là.' if lue.mots else 'Cette date n’existe pas.')
+            self._montrer_la_vue()
+            if partout and lue.mots:
+                deja = {j['date'] for j in self.resultats}
+                continuer([j for j in jours if j['date'] not in deja])
+            self._ouvrir_le_premier()
+
+        def continuer(reste: list[dict]) -> None:
+            """Les textes se cherchent par quinze jours : la fenêtre peut demander autre chose entre-temps."""
+            if not reste:
+                self._annoncer('' if self.resultats else 'Rien non plus dans les textes cette année-là.')
+                return self._ouvrir_le_premier()
+            self._annoncer(f"Recherche dans les textes : {textes.MOIS[int(reste[0]['date'][5:7]) - 1]}…")
+
+            def lire_les_textes() -> list[dict]:
+                return [j | {'extrait': e} for j in reste[:15] if numero == self.quete
+                        and (e := recherche.dans_les_textes(textes_du_jour(cle, j['date']), lue))]
+
+            def ajouter(trouves) -> None:
+                if numero != self.quete:
+                    return
+                if isinstance(trouves, Exception):
+                    return self._refuser(trouves)
+                self.resultats = self.resultats + trouves
+                if trouves:
+                    self._montrer_la_vue()
+                continuer(reste[15:])
+
+            self.calcul.lancer(lire_les_textes, ajouter)
+
+        self.calcul.lancer(par_les_noms, montrer)
 
     # --- Affichage ---
 
-    def _choisis(self) -> tuple[str, list[dict], bool]:
-        """Titre de la liste, ses jours, et si elle dépasse un mois."""
-        cherche, annee = textes.sans_accent(self.recherche.text().strip()), self.date.year
-        if cherche:
-            jours = [j for j in self.jours if cherche in textes.sans_accent(' '.join([j['title'], *(c['title'] for c in j['commemorations'])]))]
-            return f"{len(jours)} jour{'s' if len(jours) > 1 else ''} en {annee}", jours, True
-        if self.mois.currentIndex() == TOUTE_L_ANNEE:
-            return f'Ordo de l’année {annee}', self.jours, True
-        return f'{textes.MOIS[self.date.month - 1].capitalize()} {annee}', [
-            j for j in self.jours if j['date'].startswith(f'{self.date:%Y-%m}')], False
+    def _choisis(self) -> tuple[str, list[dict]]:
+        """La période affichée et ses jours ; pendant une recherche, ses résultats."""
+        if self.cherchee:
+            n = len(self.resultats)
+            return f"{n or 'Aucun'} jour{'s' if n > 1 else ''} en {self.cherchee.annee}", self.resultats
+        d = self.date
+        if self.vue == SEMAINE:
+            sept = [x for x in semaine(d, self.lundi) if x]
+            return textes.periode(sept[0], sept[-1]), [self.jours[x] for x in sept if x in self.jours]
+        if self.vue == ANNEE:
+            return str(d.year), [j for x, j in self.jours.items() if x.year == d.year]
+        return f'{textes.MOIS[d.month - 1].capitalize()} {d.year}', [j for x, j in self.jours.items() if (x.year, x.month) == (d.year, d.month)]
 
-    def _titre_de_la_liste(self) -> str:
-        precisions = [*([f'rubriques {self.rubriques.currentText()}'] if self.rubriques.currentIndex() else []),
-                      *([self.calendrier.currentText()] if self.calendrier.currentIndex() else [])]
-        return self._choisis()[0] + (f" ({', '.join(precisions)})" if precisions else '')
+    def _montrer_la_vue(self) -> None:
+        titre, jours = self._choisis()
+        en_liste = bool(self.cherchee) or self.vue == LISTE
+        self.periode.setText(titre)
+        self.periode.setEnabled(not self.cherchee)
+        self.periode.setToolTip('' if self.cherchee else 'Choisir un mois et une année')
+        for champ in (self.partout, self.retour):
+            champ.setVisible(bool(self.cherchee))
+        self.choix_de_vue.setVisible(not self.cherchee)
+        quoi = 'Année' if self.cherchee or self.vue == ANNEE else 'Semaine' if self.vue == SEMAINE else 'Mois'
+        for b, sens in ((self.avant, 'précédent'), (self.apres, 'suivant')):
+            b.setToolTip(f"{quoi} {sens}{'e' if quoi != 'Mois' else ''}")
+            b.setAccessibleName(b.toolTip())
+        self.pages.setCurrentIndex(VUES.index(LISTE) if en_liste else VUES.index(self.vue))
+        if en_liste:
+            self._montrer_la_liste(jours)
+        elif self.jours and self.date in self.jours:
+            if self.vue == MOIS:
+                self.mois.montrer(mois(self.date.year, self.date.month, self.lundi), self.jours, self.date)
+            elif self.vue == ANNEE:
+                self.annee.montrer(self.date.year, self.jours, self.date, self.lundi)
+            else:
+                self.semaine.montrer_la_semaine(semaine(self.date, self.lundi), self.jours, self.date, self.resumes)
 
-    def _montrer_la_liste(self) -> None:
-        if not self.jours:
-            return
-        if self.mois.currentIndex() != TOUTE_L_ANNEE:
-            self.mois.setCurrentIndex(self.date.month - 1)
-        self.annee.blockSignals(True)
-        self.annee.setValue(self.date.year)
-        self.annee.blockSignals(False)
-        _, jours, avec_mois = self._choisis()
-        self.titre_liste.setText(self._titre_de_la_liste())
+    def _montrer_la_liste(self, jours: list[dict]) -> None:
+        """Le changement de liste ne choisit pas un autre jour."""
+        avec_mois = bool(self.cherchee)
         if jours != self.modele.jours or avec_mois != self.modele.avec_mois:
             self.modele.montrer(jours, avec_mois)
-        self.statusBar().showMessage('' if jours else 'Aucune fête ni mémoire de ce nom cette année-là.')
         if (rang := self.modele.rang(self.date)) is not None:
             self.liste.setCurrentIndex(self.modele.index(rang))
-            self._suivre_le_jour()
+            QTimer.singleShot(0, self, lambda: self.liste.scrollTo(self.liste.currentIndex()))      # une fois la liste mise en page
 
-    def _suivre_le_jour(self) -> None:
-        """Le jour choisi reste visible, une fois la liste mise en page."""
-        QTimer.singleShot(0, self, lambda: self.liste.scrollTo(self.liste.currentIndex()))
-
-    def _montrer_le_jour(self) -> None:
-        if not self.jour:
-            return
-        quand, dites = textes.date_longue(date.fromisoformat(self.jour['date'])), textes.memoires(self.jour)
-        self.quand.setText(quand.capitalize())
-        self.titre.setText(self.jour['title'])
-        self.pastille.setPixmap(self._dessiner_la_pastille(textes.TONS.get(self.jour['color'], self.couleurs['survol'])))
-        self.traits.setText('  ·  '.join(textes.traits(self.jour)))
-        self.memoires.setText(f'Mémoires : {dites}')
-        self.memoires.setVisible(bool(dites))
-        self.setWindowTitle(f"{self.jour['title']} – Ordo Romanum")
-        self.pages = textes.onglets(self.jour, self.simple)
-        self.onglets.blockSignals(True)
-        while self.onglets.count():
-            self.onglets.removeTab(0)
-        for nom in self.pages:
-            self.onglets.addTab(nom)
-        voulu = self.onglet if self.onglet in self.pages else next(iter(self.pages))
-        self.onglets.setCurrentIndex(list(self.pages).index(voulu))
-        self.onglets.blockSignals(False)
-        self._afficher(voulu)
-
-    def _dessiner_la_pastille(self, ton: str) -> QPixmap:
-        echelle = self.devicePixelRatioF()
-        image = QPixmap(round(16 * echelle), round(16 * echelle))
-        image.setDevicePixelRatio(echelle)
-        image.fill(Qt.GlobalColor.transparent)
-        peintre = QPainter(image)
-        peintre.setRenderHint(QPainter.RenderHint.Antialiasing)
-        peintre.setPen(QColor(self.couleurs['doux']))
-        peintre.setBrush(QColor(ton))
-        peintre.drawEllipse(1, 1, 13, 13)
-        peintre.end()
-        return image
-
-    def _montrer_l_onglet(self, rang: int) -> None:
-        if rang >= 0:
-            self.onglet = self.onglets.tabText(rang).replace('&', '')
-            self._afficher(self.onglet)
-
-    def _afficher(self, nom: str) -> None:
-        self.texte.document().setDefaultStyleSheet(textes.feuille(self.couleurs, self.taille))
-        self.texte.setHtml(f'<body>{self.pages[nom]}</body>')
-
-    def changer_de_mode(self, simple: bool) -> None:
-        self.simple = simple
-        self.modes.button(int(simple)).setChecked(True)
-        self.actions_de_mode[simple].setChecked(True)
-        self._montrer_le_jour()
+    def _titre_de_la_liste(self) -> str:
+        titre = f'« {self.recherche.text().strip()} » : {self._choisis()[0].lower()}' if self.cherchee else self._choisis()[0]
+        precisions = [*([f'rubriques {self.rubriques.currentText()}'] if self.rubriques.currentIndex() else []),
+                      *([self.calendrier.currentText()] if self.calendrier.currentIndex() else [])]
+        return ('Ordo de l’année ' if self.vue == ANNEE and not self.cherchee else '') + titre + (
+            f" ({', '.join(precisions)})" if precisions else '')
 
     def _agrandir(self, sens: int) -> None:
         if self.taille + sens in TAILLES:
             self.taille += sens
             self._colorer()
 
-    def _colorer(self) -> None:
-        """Couleurs et polices, selon le thème clair ou sombre du système et la taille choisie."""
-        fond = self.palette().color(QPalette.ColorRole.Base)
-        self.couleurs = (textes.SOMBRE if fond.lightness() < 128 else textes.CLAIR) | {'fond': fond.name()}
-        self.ligne.couleurs = self.couleurs
-        police = self.font()
-        police.setPointSizeF(self.taille - 1)
-        self.liste.setFont(police)
-        self.texte.document().setDocumentMargin(14)
-        doux, serif = self.couleurs['doux'], f'font-family: {textes.SERIF}; font-weight: 600'
-        self.quand.setStyleSheet(f'color: {doux}; font-size: {self.taille}pt')
-        self.titre.setStyleSheet(f'{serif}; font-size: {self.taille * 1.8:.0f}pt')
-        self.titre_liste.setStyleSheet(f'{serif}; font-size: {self.taille * 1.3:.0f}pt')
-        for etiquette in (self.traits, self.memoires):
-            etiquette.setStyleSheet(f'font-size: {self.taille}pt')
-        self.liste.scheduleDelayedItemsLayout()
-        self._suivre_le_jour()
-        self._montrer_le_jour()
+    def _choisir_le_theme(self, theme: str) -> None:
+        self.theme = theme
+        QGuiApplication.styleHints().setColorScheme(THEMES[theme])
+        self._colorer()
 
-    def changeEvent(self, evenement: QEvent) -> None:
-        super().changeEvent(evenement)
-        if evenement.type() == QEvent.Type.PaletteChange and hasattr(self, 'couleurs') \
-                and self.palette().color(QPalette.ColorRole.Base).name() != self.couleurs['fond']:
-            self._colorer()
+    def _colorer(self, _=None) -> None:
+        """Couleurs et polices, selon le thème et la taille choisis."""
+        systeme_sombre = QGuiApplication.styleHints().colorScheme() == Qt.ColorScheme.Dark
+        c = self.couleurs = textes.SOMBRE if self.theme == 'sombre' or self.theme == 'systeme' and systeme_sombre else textes.CLAIR
+        QApplication.setPalette(style.palette(c))
+        self.setStyleSheet(style.feuille(c, self.taille))
+        self.loupe.setIcon(style.icone('chercher', c['doux']))
+        for i in (self.avant, self.apres, self.bouton_imprimer, self.bouton_menu, *self.saut.icones):
+            i.colorer(c)
+        self.ligne.couleurs = c
+        for vue in (self.semaine, self.mois):
+            vue.couleurs, vue.taille = c, self.taille
+            vue.viewport().update()
+        self.annee.colorer(c, self.taille)
+        self.liste.scheduleDelayedItemsLayout()
+        self.panneau.colorer(c, self.taille)
+        if self.jour:
+            self._montrer_la_vue()
+
+    def keyPressEvent(self, evenement) -> None:
+        if evenement.key() == Qt.Key.Key_Escape:
+            self._fermer_la_recherche()
+        else:
+            super().keyPressEvent(evenement)
 
     def _annoncer(self, texte: str) -> None:
-        self.statusBar().showMessage(texte)
+        self.annonce.setText(texte)
 
     def _refuser(self, erreur: Exception) -> None:
         self.cle = None
         if not isinstance(erreur, (donnees.Refus, ValueError)):
             traceback.print_exception(erreur)
-        self.statusBar().clearMessage()
+        self._annoncer('')
         QMessageBox.warning(self, 'Ordo Romanum', f'L’ordo n’a pas pu être calculé.\n\n{erreur.args[-1] if erreur.args else erreur}')
 
     def _a_propos(self) -> None:
@@ -465,7 +621,7 @@ class Fenetre(QMainWindow):
         document = QTextDocument(self)
         document.setDefaultStyleSheet(textes.feuille(textes.CLAIR, 10))
         document.setHtml('<body>' + (textes.page_de_la_liste(self._titre_de_la_liste(), self._choisis()[1]) if liste
-                                     else textes.page_du_jour(self.jour, self.simple)) + '</body>')
+                                     else textes.page_du_jour(self.jour, self.panneau.simple)) + '</body>')
         return document
 
     def pdf(self, liste: bool) -> bytes:
@@ -489,7 +645,11 @@ class Fenetre(QMainWindow):
     def enregistrer(self, liste: bool) -> None:
         if not self.jour:
             return
-        nom = f"ordo-{self.date.isoformat()[:4 if liste and self.mois.currentIndex() == TOUTE_L_ANNEE else 7 if liste else 10]}.pdf"
+        quoi = self.date.isoformat()
+        if liste:
+            quoi = f'recherche-{self.cherchee.annee}' if self.cherchee else f'semaine-{self.date}' if self.vue == SEMAINE \
+                else quoi[:4 if self.vue == ANNEE else 7]
+        nom = f'ordo-{quoi}.pdf'
         chemin, _ = QFileDialog.getSaveFileName(self, 'Enregistrer en PDF', nom, 'PDF (*.pdf)')
         if chemin:
             try:
@@ -501,9 +661,11 @@ class Fenetre(QMainWindow):
 
     def closeEvent(self, evenement) -> None:
         self.demande += 1                           # plus rien à afficher
+        self.quete += 1
         self.calcul.fil.waitForDone()
-        for cle, valeur in (('simple', self.simple), ('taille', self.taille), ('onglet', self.onglet),
-                            ('geometrie', self.saveGeometry()), ('partage', self.partage.saveState())):
+        for cle, valeur in (('simple', self.panneau.simple), ('taille', self.taille), ('onglet', self.panneau.onglet), ('vue', self.vue),
+                            ('theme', self.theme), ('lundi', self.lundi), ('panneau', not self.panneau.isHidden()),
+                            ('geometrie', self.saveGeometry()), ('volets', self.volets.saveState())):
             self.reglages.setValue(cle, valeur)
         if self.rubriques.currentIndex() >= 0:
             self.reglages.setValue('rubriques', self.rubriques.currentData())
@@ -516,6 +678,7 @@ def lancer() -> int:
         import ctypes
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('Eclouf.OrdoRomanum')     # son icône dans la barre des tâches
     application = QApplication(sys.argv[:1])
+    application.setStyle('Fusion')              # le même dessin partout ; les couleurs sont dans style.py
     application.setApplicationName('Ordo Romanum')
     application.setWindowIcon(QIcon(str(ICONE)))
     fenetre = Fenetre(QSettings('Eclouf', 'OrdoRomanum'))
