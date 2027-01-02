@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta
 import pytest
 
 from controllers import Rubriques1954 as R
+from controllers.Ordo1906 import OCTAVES_1906
 from controllers.Ordo1954 import OCTAVES
 from references import ANNEES, ANNEES_1954, calendrier_1957, office_1954, ordo
 from test_rubriques_1955 import decrire, meme as meme_1955
@@ -28,7 +29,7 @@ def fixes(ordo_1954, jour: str) -> R.Journee:
     j = next(d for d in (date(a, mois, quantieme) for a in range(2025, 2032) if a != 2028)
              if all((d + timedelta(n)).weekday() != 6 for n in (-1, 0, 1)))
     presentes = [c for c in ordo_1954._celebrations(j) if re.match(r'\d\d-\d\d', c.ident) or c.ident == R.DEFUNTS]
-    return R.resoudre(j, presentes) if presentes else None
+    return ordo_1954.regles.resoudre(j, presentes) if presentes else None
 
 
 def memoires_du_missel(texte: str) -> int:
@@ -86,7 +87,7 @@ def meme(latin: str, c: R.Celebration) -> bool:
     if '/mémoire' in c.ident:
         return 'Apostoli' in latin and ('Pauli' in latin) == ('Paul' in c.titre)
     if re.search(r'infra octavam|(de|pro) Octava|^Octavæ|Feria VI post Octavam', latin, re.I) and not latin.startswith('Dominica'):
-        mot = OCTAVES.get(c.octave, ('', '', ''))[2] or {'Pasc2-3': 'Joseph', 'Pasc5-4': 'Ascens', 'Pent01-4': 'Corporis',
+        mot = (OCTAVES_1906 | OCTAVES).get(c.octave, ('', '', ''))[2] or {'Pasc2-3': 'Joseph', 'Pasc5-4': 'Ascens', 'Pent01-4': 'Corporis',
                                                          'Pent02-5': 'Cordis'}.get(c.octave, '')
         return c.nature == R.OCTAVE and mot in latin
     if latin.startswith('Feri'):
@@ -94,7 +95,7 @@ def meme(latin: str, c: R.Celebration) -> bool:
     return meme_1955(latin, c)
 
 
-def rapprocher(attendues: list[str], celebrations: list[R.Celebration]) -> tuple[set[str], bool]:
+def rapprocher(attendues: list[str], celebrations: list[R.Celebration], meme=meme) -> tuple[set[str], bool]:
     """Titres sans pendant d'un côté ou de l'autre, et si l'ordre est le même."""
     restantes, rangs, seules = list(attendues), [], set()
     for c in celebrations:
@@ -172,8 +173,6 @@ ECARTS_DES_MEMOIRES = {
     'octave ou dimanche en 1re classe': '2024-06-06V 2026-06-11V 2038-07-01V 2038-08-14V 2038-08-15L',
     'Précieux Sang': '2038-07-03L',
     'Sacré-Cœur': '2026-06-12L',
-    # NOT 9 : le vendredi après l'Ascension et la vigile de la Pentecôte, comme des jours dans une octave commune
-    'vigile de la Pentecôte': '2024-05-17V 2038-06-11V',
     # NOT 15 : les féries des Rogations à laudes seulement
     'Rogations': '2026-05-11V',
     # RB V, 2 : le simple qu'une férie majeure réduira demain à une mémoire l'a déjà ce soir

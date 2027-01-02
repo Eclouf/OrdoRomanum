@@ -130,7 +130,7 @@ def _solennel(jour: dict) -> bool:
 
 
 def _noms(jour: dict) -> tuple[list[str], list[str]]:
-    return mots(jour['title']), mots(' '.join(c['title'] for c in jour['commemorations']))
+    return mots(jour['title']), mots(' '.join([*(c['title'] for c in jour['commemorations']), jour.get('also', '')]))
 
 
 def trouver(jours: list[dict], demande: Demande) -> list[dict]:

@@ -299,6 +299,26 @@ def _admise(vepres: Celebration, m: Commemoraison, precedent: bool, du_lendemain
     return not du_lendemain or la not in ('IC', 'SIM', 'OS', 'SAB')
 
 
+def retenir(office: Celebration, candidates: list, admise, ordre) -> list[Commemoraison]:
+    """Mémoires de vêpres, chacune une fois et dans l'ordre. Une candidate : mémoire, vient de ce jour, office en concurrence."""
+    retenues: list[tuple[tuple, Commemoraison]] = []
+    octaves: set[str] = {office.octave or office.ident}
+    if any(m.celebration.ident == APRES_L_ASCENSION for m, _, _ in candidates):     # le vendredi et la vigile disent la même oraison
+        candidates = [x for x in candidates if x[0].celebration.ident != VEILLE_DE_LA_PENTECOTE]
+    # Le jour octave de demain plutôt que le septième (NOT 11)
+    for m, de_ce_jour, concurrent in sorted(candidates, key=lambda x: not x[0].celebration.jour_octave):
+        c = m.celebration
+        if meme_personne(office, c) or c.octave in octaves or not admise(m, de_ce_jour):
+            continue
+        if any(meme_personne(c, r.celebration) or c.ident == r.celebration.ident for _, r in retenues):
+            continue
+        if c.octave:
+            octaves.add(c.octave)
+        # AV VII, 5 : d'abord l'office en concurrence ; à égalité, les premières vêpres avant les secondes
+        retenues.append(((not concurrent, *ordre(m, office), de_ce_jour), m))
+    return [m for _, m in sorted(retenues, key=lambda r: r[0])]
+
+
 def vepres(j: Journee, lendemain: Journee) -> Vepres:
     """RB XI ; AV VI et VII ; tables et Notanda."""
     ici, suivant = j.office, _premieres_vepres(lendemain)
@@ -332,23 +352,7 @@ def vepres(j: Journee, lendemain: Journee) -> Vepres:
     candidates += [(m, True, False) for m in j.commemoraisons if m.secondes and m.celebration.nature != MEMOIRE]
     candidates += [(m, False, False) for m in lendemain.commemoraisons if m.premieres and m.celebration.nature != MEMOIRE]
 
-    retenues: list[tuple[tuple, Commemoraison]] = []
-    octaves: set[str] = {office.octave or office.ident}
-    # Le jour octave de demain plutôt que le septième (NOT 11)
-    for m, de_ce_jour, concurrent in sorted(candidates, key=lambda x: not x[0].celebration.jour_octave):
-        c = m.celebration
-        if meme_personne(office, c) or c.octave in octaves:
-            continue
-        if not _admise(office, m, precedent=veille and de_ce_jour, du_lendemain=not veille and not de_ce_jour):
-            continue
-        if any(meme_personne(c, r.celebration) or c.ident == r.celebration.ident for _, r in retenues):
-            continue
-        if c.octave:
-            octaves.add(c.octave)
-        # AV VII, 5 : d'abord l'office en concurrence ; à égalité, les premières vêpres avant les secondes
-        retenues.append(((not concurrent, *_ordre(m, office), de_ce_jour), m))
-    retenues.sort(key=lambda r: r[0])
-    return Vepres(de, office, (*_inseparables(office),
-                               *(x for _, m in retenues for x in (m, *_inseparables(m.celebration)))),
+    retenues = retenir(office, candidates, lambda m, de_ce_jour: _admise(
+        office, m, precedent=veille and de_ce_jour, du_lendemain=not veille and not de_ce_jour), _ordre)
+    return Vepres(de, office, (*_inseparables(office), *(x for m in retenues for x in (m, *_inseparables(m.celebration)))),
                   n == 5 and egaux and veille)
-

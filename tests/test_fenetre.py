@@ -86,7 +86,7 @@ HEURES = ['Messe', 'Matines', 'Laudes', 'Prime', 'Tierce', 'Sexte', 'None', 'Vê
 def test_ouverture(ouvrir):
     f = ouvrir()
     assert f.date == date.today() and f.panneau.quand.text().lower() == textes.date_longue(date.today())
-    assert [f.rubriques.itemText(n) for n in range(f.rubriques.count())] == ['de 1960', 'de 1955', 'de 1954', 'de 1939']
+    assert [f.rubriques.itemText(n) for n in range(f.rubriques.count())] == ['de 1960', 'de 1955', 'de 1954', 'de 1939', 'de 1906']
     assert f.calendrier.count() == 4 and f.panneau.onglets.noms == ['Messe et office', 'Martyrologe']
     assert f.vue == app.MOIS and f.mois.currentIndex().data(app.JOUR)['date'] == date.today().isoformat()
 
@@ -119,6 +119,20 @@ def test_modes_et_heures(ouvrir):
     f._avancer(1)                                                               # l'heure choisie reste d'un jour à l'autre
     attendre(f)
     assert f.date == date(2026, 8, 23) and p.onglets.courant == 'Vêpres'
+
+
+def test_rubriques_sans_heures(ouvrir):
+    """1906 n'a pas encore les heures : une seule page, même au mode détaillé, et le choix du mode s'efface."""
+    f = ouvrir()
+    p = f.panneau
+    p.changer_de_mode(False)
+    choisir(f, f.rubriques, 'de 1906')
+    aller(f, '2026-12-26')
+    assert p.onglets.noms == ['Office', 'Martyrologe'] and p.modes.isHidden()
+    assert 'ne le sont pas encore' in p.texte.toPlainText() and 'Mémoires à vêpres' in p.texte.toPlainText()
+    choisir(f, f.rubriques, 'de 1939')
+    attendre(f)
+    assert p.onglets.noms == HEURES and not p.modes.isHidden()
 
 
 def test_calendrier_propre(ouvrir):

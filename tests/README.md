@@ -39,6 +39,10 @@ chaque écart a sa `raison`.
 « Divino Afflatu - 1939 ». Les règles sont celles de 1954 : ce que les tests de 1954 justifient l'est aussi, et ses
 tables ne listent que les jours en plus, avec le livre qui tranche.
 
+`test_rubriques_1906.py` compare l'ordo de 1906 à un bréviaire de cette année-là : son calendrier, jour par jour, et ce
+qu'il dit des vêpres à la fin de 135 offices. Viennent ensuite « Tridentine - 1906 », sur cinq années, et ses mémoires de
+laudes et de vêpres, sur trois. Les heures et la messe de 1906 ne sont pas encore faites.
+
 ## Fichiers de référence
 
 `reference/divinum_officium/` contient des résultats figés du projet
@@ -53,6 +57,9 @@ commit `12e1f4aa3d54dd2c6ba338758ef51cd54d8171c7`. Ils servent à vérifier, pas
 - `messe_<année>.tsv` (1954, 1955, 1960) : une ligne par messe, une colonne par partie ; `A:` précède un verset de l'Allelúja.
 - `1939/office_<année>.tsv` et `1939/messe_<année>.tsv` : les seules lignes qui diffèrent de celles de 1954 ; `references.py`
   complète avec celles-ci.
+- `1906/memoires_<année>.tsv` : une ligne par heure, laudes et vêpres ; les mémoires y sont séparées par « / ».
+- `breviaire_1906/calendrier.tsv` et `breviaire_1906/vepres.tsv` (hors de `divinum_officium/`) : le calendrier du bréviaire
+  de 1906 et ses indications pour les vêpres, tirés du texte numérisé, erreurs de lecture corrigées.
 - `missel_1939/calendrier.tsv` (hors de `divinum_officium/`) : les seuls jours où le calendrier du missel de 1939 diffère de
   celui de 1957, relevés à la lecture des pages (14) à (19).
 - `missel_1957/calendrier.tsv` (hors de `divinum_officium/`) : calendrier du missel, un jour par ligne, tiré du texte du
@@ -100,6 +107,11 @@ Pour 1939, les mêmes, et les livres d'avant le commun des souverains pontifes (
 - `B27` : *Breviarium Romanum*, partie de printemps, 1927 : <https://archive.org/details/breviarium_romanum_pars_verna_1927> ;
 - `B31` : *Breviarium Romanum*, Pustet, Ratisbonne, 1931, partie d'automne :
   <https://archive.org/details/bc.radom.pl.Breviarium-romanum-1931>.
+
+Pour 1906, `controllers/Rubriques1906.py` cite `RG`, `OCC`, `CONC`, `NOT` et `PR` de `B06` : *Breviarium Romanum*, 1906,
+quatre volumes : <https://archive.org/details/breviariumromanu01cath_0>,
+<https://archive.org/details/breviariumromanu02cath_0>, <https://archive.org/details/breviariumromanu03cath_0>,
+<https://archive.org/details/breviariumromanu04cath_0>.
 
 `reference/projet/martyrologes.json` contient l'empreinte des 40 martyrologes saisis dans le projet.
 Un test échoue si l'un d'eux est modifié.

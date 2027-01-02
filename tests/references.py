@@ -15,7 +15,7 @@ RUBRIQUES = ('1888', '1906', '1939', '1954', '1955', '1960')
 ANNEES = (2008, 2024, 2025, 2026, 2038)
 ANNEES_OFFICE = (2024, 2026, 2027, 2038)  # office heure par heure et messe, 1960
 ANNEES_1955 = (2024, 2026, 2038)          # office heure par heure et messe, 1955
-ANNEES_1954 = (2024, 2026, 2038)          # de même, 1954 et 1939
+ANNEES_1954 = (2024, 2026, 2038)          # de même, 1954 et 1939 ; mémoires seules, 1906
 ANNEES_1960 = (2000, *ANNEES[:1], 2011, 2023, *ANNEES[1:])  # trois années de plus pour le moteur
 
 
@@ -66,6 +66,24 @@ def office_1939(annee: int) -> list[dict]:
 @lru_cache(maxsize=None)
 def messe_1939(annee: int) -> list[dict]:
     return _comme_1954(messe_1954(annee), f'messe_{annee}.tsv', 'messe')
+
+
+@lru_cache(maxsize=None)
+def memoires_1906(annee: int) -> list[dict]:
+    """Titres des mémoires de laudes et de vêpres, une ligne par heure."""
+    return _lire(DO / '1906' / f'memoires_{annee}.tsv')
+
+
+@lru_cache(maxsize=None)
+def calendrier_1906() -> dict[str, str]:
+    """Calendrier d'un bréviaire de 1906 : MM-JJ, ou le jour mobile tel qu'imprimé -> texte latin."""
+    return {ligne['jour']: ligne['texte'] or '' for ligne in _lire(REFERENCE / 'breviaire_1906' / 'calendrier.tsv')}
+
+
+@lru_cache(maxsize=None)
+def vepres_1906() -> dict[str, str]:
+    """Ce que le même bréviaire dit des vêpres, à la fin d'un office : MM-JJ -> texte latin."""
+    return {ligne['jour']: ligne['texte'] for ligne in _lire(REFERENCE / 'breviaire_1906' / 'vepres.tsv')}
 
 
 @lru_cache(maxsize=None)

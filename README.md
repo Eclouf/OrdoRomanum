@@ -7,7 +7,8 @@
 ![Le mois de mars 2027 et, à droite, la fête de saint Joseph](doc/captures/mois.png)
 
 *In English: OrdoRomanum is a perpetual ordo for the traditional Roman rite. For any day from 1900 to 2100, it gives the
-feast, the commemorations, the Mass and each hour of the office, according to the rubrics of 1960, 1955, 1954 or 1939.
+feast, the commemorations, the Mass and each hour of the office, according to the rubrics of 1960, 1955, 1954 or 1939;
+for the rubrics of 1906, the calendar, the commemorations and vespers only, so far.
 The application is in French.*
 
 ## Ce que donne l'ordo
@@ -29,6 +30,7 @@ Les textes sont indiqués par leurs premiers mots ou leur référence : c'est un
 | de 1955 | universel |
 | de 1954, avant la simplification de 1955 | universel |
 | de 1939 | universel |
+| de 1906, avant la réforme du bréviaire de 1911 | universel ; calendrier, mémoires et vêpres, sans les textes pour l'instant |
 
 ## Installation
 

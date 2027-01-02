@@ -73,9 +73,12 @@ def rite(c: R.Celebration) -> tuple[str, str]:
 class Ordo1954(Ordo1955):
     rubrique, regles = '1954', R
     Office, Missel, personnes = Office1954.Office, Messe1954.Missel, PERSONNES
-    _rite = staticmethod(rite)
+    _rite, celebrer = staticmethod(rite), R.Celebration
     simples = {'Sancti/10-09t'}         # MR : saint Denis se commémore ; ces données le disent semi-double
     absents = set()                     # fêtes que ces données ont, mais non le calendrier
+    octaves, rite_du_jour_octave = OCTAVES, R.MAJEUR
+    solennelles, secondaires, du_seigneur = SOLENNELLES, O55.SECONDAIRES, O55.DU_SEIGNEUR
+    fetes_du_temporal = ('Pasc2-3', 'Pasc5-4', 'Pent01-4', 'Pent02-5')
 
     # --- Des données aux célébrations ---
 
@@ -91,28 +94,28 @@ class Ordo1954(Ordo1955):
         jour = ident.split('/')[0]
         premier = not re.search(r'/\d', ident)      # « 01-14/1 » : l'autre saint du même jour
         inseparable = INSEPARABLES.get(ident)
-        return R.Celebration(ident, self._titre(entree, jour), r, R.FETE, self._personne(jour) if premier else R.SAINTS,
-                             premier and jour in SOLENNELLES, premier and jour in O55.SECONDAIRES,
+        return self.celebrer(ident, self._titre(entree, jour), r, R.FETE, self._personne(jour) if premier else R.SAINTS,
+                             premier and jour in self.solennelles, premier and jour in self.secondaires,
                              inseparables=(inseparable,) if inseparable else (), fiche=entree, **options)
 
     @classmethod
     def _personne(cls, ident: str) -> int:
-        if ident in O55.DU_SEIGNEUR:
+        if ident in cls.du_seigneur:
             return R.SEIGNEUR
         return next((p for p, fetes in cls.personnes.items() if ident in fetes), R.SAINTS)
 
     def _dimanche(self, code: str, jour: date, **options) -> R.Celebration:
         entree = donnees('temporal', self.rubrique)[code]
         r = R.PREMIERE if DIMANCHES_DE_1RE.fullmatch(code) else R.SECONDE if DIMANCHES_DE_2DE.fullmatch(code) else R.SEMIDOUBLE
-        return R.Celebration(code, self._titre(entree, code) + self._repris(code, jour), r, R.DIMANCHE, fiche=entree, **options)
+        return self.celebrer(code, self._titre(entree, code) + self._repris(code, jour), r, R.DIMANCHE, fiche=entree, **options)
 
     # --- Octaves ---
 
     def _jour_d_octave(self, fete: str, n: int, jour: date) -> R.Celebration:
-        ordre, de, _ = OCTAVES[fete]
+        ordre, de, _ = self.octaves[fete]
         dernier = n == 8
-        rang = R.SIMPLE if ordre == R.OCTAVE_SIMPLE else R.MAJEUR if dernier else R.SEMIDOUBLE
-        return R.Celebration(f'{fete}+{n}', f'Octave {de}' if dernier else f'{n}e jour dans l’octave {de}', rang, R.OCTAVE,
+        rang = R.SIMPLE if ordre == R.OCTAVE_SIMPLE else self.rite_du_jour_octave if dernier else R.SEMIDOUBLE
+        return self.celebrer(f'{fete}+{n}', f'Octave {de}' if dernier else f'{n}e jour dans l’octave {de}', rang, R.OCTAVE,
                              self._personne(fete), octave=fete, ordre=ordre, jour_octave=dernier,
                              fiche=self._fiche_d_octave(fete, jour))
 
@@ -120,12 +123,12 @@ class Ordo1954(Ordo1955):
         """L'entrée des données pour ce jour ; elles l'omettent quand une fête l'empêche toujours."""
         if '-' in fete[:3] and fete != '12-25':
             fixes = donnees('sanctoral', self.rubrique).get(f'{jour:%m-%d}', [])
-            return next((e for e in fixes if self._est_d_une_octave(e) and OCTAVES[fete][2] in e['titre_latin']), None)
+            return next((e for e in fixes if self._est_d_une_octave(e) and self.octaves[fete][2] in e['titre_latin']), None)
         return donnees('temporal', self.rubrique).get(f'Nat{jour.day}' if fete == '12-25' else f'{semaine(jour)}-{feria(jour)}')
 
     def _octaves(self, jour: date) -> list[R.Celebration]:
         presentes = []
-        for fete, (ordre, *_) in OCTAVES.items():
+        for fete, (ordre, *_) in self.octaves.items():
             if '-' in fete[:3]:
                 annee = jour.year if (jour.month, fete[:2]) != (1, '12') else jour.year - 1
                 debut = date(annee, int(fete[:2]), int(fete[3:]))
@@ -150,22 +153,22 @@ class Ordo1954(Ordo1955):
             code = f'093-{f}'
         if f == 0:
             return self._le_dimanche(code, jour)
-        if code in ('Pasc2-3', 'Pasc5-4', 'Pent01-4', 'Pent02-5'):
+        if code in self.fetes_du_temporal:
             return [self._fete(code, temporal[code])]
         entree = temporal[code]
         if s in ('Pasc0', 'Pasc7'):
-            return [R.Celebration(code, self._titre(entree, code), R.PREMIERE if f < 3 else R.SEMIDOUBLE, R.OCTAVE, R.SEIGNEUR,
+            return [self.celebrer(code, self._titre(entree, code), R.PREMIERE if f < 3 else R.SEMIDOUBLE, R.OCTAVE, R.SEIGNEUR,
                                   octave=f'{s}-0', ordre=1, fiche=entree)]
         if code == R.APRES_L_ASCENSION:
-            return [R.Celebration(code, self._titre(entree, code), R.SEMIDOUBLE, R.OCTAVE, R.SEIGNEUR, octave='Pasc5-4',
+            return [self.celebrer(code, self._titre(entree, code), R.SEMIDOUBLE, R.OCTAVE, R.SEIGNEUR, octave='Pasc5-4',
                                   ordre=R.COMMUNE, fiche=entree)]
         if code in ('Pasc5-3', R.VEILLE_DE_LA_PENTECOTE):
             privilegiee = code != 'Pasc5-3'
-            return [R.Celebration(code, self._titre(entree, code), R.SEMIDOUBLE if privilegiee else R.SIMPLE, R.VIGILE,
+            return [self.celebrer(code, self._titre(entree, code), R.SEMIDOUBLE if privilegiee else R.SIMPLE, R.VIGILE,
                                   privilegiee=privilegiee, fiche=entree)]
         fete_ce_jour = code == 'Quad5-5'            # les Sept Douleurs : la férie garde sa place dans le temps
         titre = 'Vendredi dans la semaine de la Passion' if fete_ce_jour else self._titre(entree, code) + self._repris(code, jour)
-        presentes = [R.Celebration(code, titre, R.SIMPLE, R.FERIE, privilegiee=bool(PRIVILEGIEES.fullmatch(code)),
+        presentes = [self.celebrer(code, titre, R.SIMPLE, R.FERIE, privilegiee=bool(PRIVILEGIEES.fullmatch(code)),
                                    majeure=bool(FERIES_MAJEURES.fullmatch(code)),
                                    feries_du_temps=bool(FERIES_DU_TEMPS.fullmatch(code)), fiche=None if fete_ce_jour else entree)]
         if fete_ce_jour:
@@ -176,7 +179,7 @@ class Ordo1954(Ordo1955):
         if code == 'Pent01-0':
             # MR : « Deinde fit Commemoratio de Dominica prima post Pentecosten »
             return [self._fete(code, donnees('temporal', self.rubrique)[code]),
-                    R.Celebration('Pent01-0/dimanche', '1er dimanche après la Pentecôte', R.SEMIDOUBLE, R.DIMANCHE)]
+                    self.celebrer('Pent01-0/dimanche', '1er dimanche après la Pentecôte', R.SEMIDOUBLE, R.DIMANCHE)]
         return [self._dimanche(code, jour, dans_octave=code == 'Pent02-0')]
 
     def _de_noel_a_l_octave_de_l_epiphanie(self, jour: date, fixe: str, f: int) -> list[R.Celebration]:
@@ -193,7 +196,7 @@ class Ordo1954(Ordo1955):
         if '01-07' <= fixe <= '01-12':
             # La sainte Famille le dimanche ; le samedi 12 si le dimanche est le jour octave
             if f == 0:
-                return [self._fete('Epi1-0', temporal['Epi1-0']), R.Celebration(
+                return [self._fete('Epi1-0', temporal['Epi1-0']), self.celebrer(
                     'Epi1-0/dimanche', "1er dimanche après l'Épiphanie", R.SEMIDOUBLE, R.DIMANCHE)]
             if fixe == '01-12' and f == 6:
                 return [self._fete('Epi1-0', temporal['Epi1-0'])]
@@ -225,14 +228,20 @@ class Ordo1954(Ordo1955):
         propre = date_du_sanctoral(jour)
         if propre:
             presentes += self._du_sanctoral(f'{propre:%m-%d}')
+        presentes += self._mobiles(jour)
+        if feria(jour) == 6:
+            presentes.append(self.celebrer('sabbato', self._titre(donnees('mobiles')['Sancti/07-16sab'], ''), R.SIMPLE,
+                                           R.SAMEDI, R.VIERGE))
+        return presentes
+
+    def _mobiles(self, jour: date) -> list[R.Celebration]:
+        """Fêtes du sanctoral dont la date suit le dimanche."""
+        presentes = []
         if jour.month == 11 and (jour.day == 2 and feria(jour) or jour.day == 3 and feria(jour) == 1):
             entree = donnees('sanctoral', self.rubrique)['11-02'][0]
-            presentes.append(R.Celebration(R.DEFUNTS, self._titre(entree, '11-02'), R.DOUBLE, R.FETE, fiche=entree))    # AV IV, 6
+            presentes.append(self.celebrer(R.DEFUNTS, self._titre(entree, '11-02'), R.DOUBLE, R.FETE, fiche=entree))    # AV IV, 6
         if jour.month == 10 and feria(jour) == 0 and jour.day > 24:
             presentes.append(self._fete('10-DU', donnees('mobiles', self.rubrique)['Sancti/10-DU']))
-        if feria(jour) == 6:
-            presentes.append(R.Celebration('sabbato', self._titre(donnees('mobiles')['Sancti/07-16sab'], ''), R.SIMPLE,
-                                           R.SAMEDI, R.VIERGE))
         return presentes
 
     def _du_sanctoral(self, fixe: str) -> list[R.Celebration]:
@@ -270,7 +279,7 @@ class Ordo1954(Ordo1955):
             for entree in donnees('sanctoral', self.rubrique).get(fixe, []):
                 if self._est_vigile(entree):
                     r = R.PREMIERE if privilegiee else R.SEMIDOUBLE if fidele else R.SIMPLE
-                    presentes.append(R.Celebration(ident, self._titre(entree, fixe), r, R.VIGILE, privilegiee=privilegiee,
+                    presentes.append(self.celebrer(ident, self._titre(entree, fixe), r, R.VIGILE, privilegiee=privilegiee,
                                                    fiche=entree))
         return presentes
 
@@ -322,7 +331,7 @@ class Ordo1954(Ordo1955):
         vigiles = [c for c in inscrites if c.categorie == 'VIG' and c not in dites]
         # MR, 7 décembre : cette vigile n'est qu'au missel ; un samedi 6, elle s'avance
         if (j.jour.month, j.jour.day) == (12, 7) and feria(j.jour) or (j.jour.month, j.jour.day) == (12, 6) and feria(j.jour) == 6:
-            vigiles.append(R.Celebration(Messe1954.VEILLE_DE_L_IMMACULEE, 'Vigile de l’Immaculée Conception', R.SIMPLE, R.VIGILE, R.VIERGE))
+            vigiles.append(self.celebrer(Messe1954.VEILLE_DE_L_IMMACULEE, 'Vigile de l’Immaculée Conception', R.SIMPLE, R.VIGILE, R.VIERGE))
         return (ferie, vigiles) if ferie and j.office.categorie != 'I' else (None, [])
 
     @staticmethod

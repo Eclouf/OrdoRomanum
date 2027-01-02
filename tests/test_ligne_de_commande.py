@@ -68,6 +68,13 @@ def test_rubriques_de_1939(lancer):
     assert 'Gaudeamus omnes' in lancer('ordinarium', '2026-08-22', '--rubriques', '1939')
 
 
+def test_rubriques_de_1906(lancer):
+    sortie = lancer('calendar', '2026', '--rubriques', '1906')
+    assert 'rubriques de 1906' in sortie and '2026-05-15  Double     Blanc   Saint Jean-Baptiste de la Salle' in sortie
+    simple = lancer('ordinarium', '2026-12-26', '--rubriques', '1906', '--simple')
+    assert 'ne le sont pas encore' in simple and 'Mémoires à vêpres : Saint Jean, Apôtre et Évangéliste' in simple
+
+
 def test_calendar_json(lancer):
     jours = json.loads(lancer('calendar', '2024', '--diocese', 'strasbourg', '--format', 'json'))['days']
     assert len(jours) == 366 and all(j['title'] and j['degree'] and j['color'] for j in jours)

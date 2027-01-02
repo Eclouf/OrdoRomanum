@@ -37,7 +37,7 @@ def test_dates_impossibles():
     assert chercher('31 février') == chercher('45/13') == []
 
 
-@pytest.mark.parametrize('rubriques', ['1960', '1955', '1954', '1939'])
+@pytest.mark.parametrize('rubriques', ['1960', '1955', '1954', '1939', '1906'])
 @pytest.mark.parametrize('texte, jour', [
     ('Noël', '12-25'), ('Pâques', '03-28'), ('Toussaint', '11-01'), ('Chandeleur', '02-02'), ('fête-dieu', '05-27'),
     ('Sacré-Cœur', '06-04'), ('sacre coeur', '06-04'), ('fête des rois', '01-06'), ('jour des morts', '11-02'), ('st joseph', '03-19'),

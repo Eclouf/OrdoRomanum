@@ -12,7 +12,7 @@ COMMANDES DIRECTES:
   python commandlines.py ordinarium 2025-12-13 --country fr --diocese strasbourg
   python commandlines.py ordinarium 2026-05-31 --simple    # l'essentiel en quelques lignes
   python commandlines.py calendar 2025 --country it --diocese florence
-  python commandlines.py calendar 2025 --rubriques 1955    # ou 1954, 1939 ; calendrier universel
+  python commandlines.py calendar 2025 --rubriques 1955    # ou 1954, 1939, 1906 ; calendrier universel
   python commandlines.py dioceses
   python commandlines.py search saint
   python commandlines.py stats
@@ -862,7 +862,7 @@ def main() -> None:
     lieu.add_argument("--diocese", default="", help="Diocèse (voir la commande dioceses)")
     lieu.add_argument("--congregation", default="", help="Congrégation")
     lieu.add_argument("--rubriques", choices=list(RUBRIQUES), default=PAR_DEFAUT,
-                      help="Rubriques ; pour 1955, 1954 et 1939, calendrier universel seulement")
+                      help="Rubriques ; calendrier universel seulement avant 1960")
 
     subparsers = parser.add_subparsers(dest="command", help="Commandes disponibles")
 

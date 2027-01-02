@@ -78,6 +78,7 @@ class Panneau(QFrame):
         self.memoires.setVisible(bool(dites))
         self.ruban.setStyleSheet(f"background: {textes.TONS.get(jour['color'], self.couleurs['survol'])}; border-radius: 3px; "
                                  f"border: 1px solid {self.couleurs['doux']};")
+        self.modes.setVisible(textes.detaillable(jour))
         self.pages = textes.onglets(jour, self.simple)
         voulu = self.onglet if self.onglet in self.pages else next(iter(self.pages))
         self.onglets.montrer(list(self.pages), voulu)

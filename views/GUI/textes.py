@@ -12,7 +12,7 @@ MOIS_COURTS = ('janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'aoû
 JOURS = ('lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche')
 CLASSES = {1: 'I', 2: 'II', 3: 'III', 4: 'IV'}
 MARTYROLOGE, MESSE = 'Martyrologe', 'Messe'
-MESSE_ET_OFFICE = 'Messe et office'
+MESSE_ET_OFFICE, OFFICE = 'Messe et office', 'Office'
 
 SERIF = "'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif"
 CLAIR = {'fond': '#f3f3f5', 'surface': '#ffffff', 'encre': '#1e1b1c', 'doux': '#645d60', 'trait': '#dedbdd', 'rubrique': '#a91a2c',
@@ -92,12 +92,17 @@ def _heure(h: dict) -> str:
         for p in h['parts']], '28%')
 
 
+def detaillable(jour: dict) -> bool:
+    """Les rubriques de 1906 ne donnent pas encore les heures ni la messe."""
+    return bool(jour['office']['hours'])
+
+
 def onglets(jour: dict, simple: bool) -> dict[str, str]:
     """Nom de l'onglet -> son contenu."""
     reserves = ''.join(f'<p class="reserve">{escape(t)}</p>' for t in jour['office']['notices'])
     notes = f'<h3>Notes</h3><p>{escape(jour["notes"])}</p>'.replace('\n', '<br>') if jour['notes'] else ''
-    if simple:
-        pages = {MESSE_ET_OFFICE: reserves + _definitions(jour['summary'] + jour['mass_notes']) + notes}
+    if simple or not detaillable(jour):
+        pages = {MESSE_ET_OFFICE if detaillable(jour) else OFFICE: reserves + _definitions(jour['summary'] + jour['mass_notes']) + notes}
     else:
         pages = {MESSE: reserves + ''.join(map(_heure, jour['masses'])) + _definitions(jour['mass_notes']) + notes}
         pages |= {h['name']: reserves + _heure(h) for h in jour['office']['hours']}

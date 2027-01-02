@@ -101,7 +101,7 @@ def test_jour():
 
 
 def test_rubriques_de_1955():
-    assert [r['id'] for r in lire('/api/rubriques')] == ['1960', '1955', '1954', '1939']
+    assert [r['id'] for r in lire('/api/rubriques')] == ['1960', '1955', '1954', '1939', '1906']
     jours = lire('/api/annee?year=2025&rubrics=1955')['days']
     assert len(jours) == 365 and all(j['title'] and j['color'] and j['rank'] and j['degree'] is None for j in jours)
     jour = lire('/api/jour?date=2025-04-11&rubrics=1955')
@@ -131,6 +131,17 @@ def test_rubriques_de_1939():
     assert (jour['title'], jour['rank']) == ('Octave de l’Assomption', 'Double majeur')
     assert len(jour['office']['hours']) == 8 and jour['summary'][0]['label'] == 'Messe' and jour['martyrology']
     assert jour['masses'][0]['parts'][0]['lines'][0]['text'].startswith('Gaudeamus omnes in Domino')
+
+
+def test_rubriques_de_1906():
+    """Le calendrier, les mémoires et les vêpres ; les textes des heures et de la messe viendront ensuite."""
+    jours = lire('/api/annee?year=2026&rubrics=1906')['days']
+    assert len(jours) == 365 and all(j['title'] and j['color'] and j['degree'] is None for j in jours)
+    jour = lire('/api/jour?date=2026-12-27&rubrics=1906')
+    assert (jour['title'], jour['rank']) == ('Saint Jean, Apôtre et Évangéliste', 'Double de 2e classe')
+    assert [c['title'] for c in jour['commemorations']] == ['3e jour dans l’octave de la Nativité', '2e jour dans l’octave de saint Étienne']
+    assert jour['office']['hours'] == jour['masses'] == [] and 'ne le sont pas encore' in jour['office']['notices'][0]
+    assert [l['label'] for l in jour['summary']] == ['Vêpres', 'Mémoires à vêpres'] and jour['martyrology']
 
 
 def test_messe_d_un_diocese():
