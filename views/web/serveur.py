@@ -16,11 +16,13 @@ from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
 from views.donnees import Refus, annee, calendriers, jour, rubriques
 
 STATIQUES = Path(__file__).resolve().parent / 'static'
+LOGOS = STATIQUES.parents[1] / 'GUI' / 'resources' / 'logos'     # un par couleur liturgique, les mêmes que dans la fenêtre
 FICHIERS = {
     '/': ('index.html', 'text/html; charset=utf-8'),
     '/ordo.css': ('ordo.css', 'text/css; charset=utf-8'),
     '/ordo.js': ('ordo.js', 'text/javascript; charset=utf-8'),
     '/ordo.png': ('ordo.png', 'image/png'),
+    **{f'/{logo.name}': (logo, 'image/svg+xml') for logo in LOGOS.glob('icone-*.svg')},
 }
 PORT = 19620  # toujours le même si possible : le navigateur retient le calendrier choisi par adresse
 

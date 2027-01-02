@@ -2,6 +2,7 @@
 """
     L'apparence de la fenêtre : couleurs claires ou sombres (voir textes.py), feuille de style, icônes, boutons.
 """
+from functools import lru_cache
 from pathlib import Path
 
 from PySide6.QtCore import QByteArray, QRectF, QSize, Qt, Signal
@@ -42,6 +43,22 @@ def icone(nom: str, couleur: str) -> QIcon:
     QSvgRenderer(QByteArray(svg.encode())).render(peintre, QRectF(0, 0, 72, 72))
     peintre.end()
     return QIcon(image)
+
+
+@lru_cache
+def logo(couleur: str | None) -> QIcon:
+    """Le logo dans la couleur liturgique du jour ; en rouge, la sienne, si elle est inconnue."""
+    dessin = QSvgRenderer(str(RESSOURCES / 'logos' / f"icone-{(couleur if couleur in textes.TONS else 'Rouge').lower()}.svg"))
+    resultat = QIcon()
+    for cote in (16, 20, 24, 32, 40, 48, 64, 128, 256):     # de la barre de titre à la barre des tâches, selon l'écran
+        image = QPixmap(cote, cote)
+        image.fill(Qt.GlobalColor.transparent)
+        peintre = QPainter(image)
+        peintre.setRenderHint(QPainter.RenderHint.Antialiasing)
+        dessin.render(peintre, QRectF(0, 0, cote, cote))
+        peintre.end()
+        resultat.addPixmap(image)
+    return resultat
 
 
 def palette(c: dict) -> QPalette:

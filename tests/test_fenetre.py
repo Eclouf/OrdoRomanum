@@ -91,6 +91,16 @@ def test_ouverture(ouvrir):
     assert f.vue == app.MOIS and f.mois.currentIndex().data(app.JOUR)['date'] == date.today().isoformat()
 
 
+def test_logo_de_la_couleur_du_jour(ouvrir):
+    f = ouvrir()
+    jours = {j['color']: j['date'] for j in donnees.annee({'rubrics': '1960', 'year': 2026})['days']}
+    assert jours.keys() == textes.TONS.keys()
+    for couleur, jour in jours.items():
+        aller(f, jour)
+        image = f.windowIcon().pixmap(64, 64).toImage()
+        assert image.pixelColor(image.rect().center()).name() == textes.TONS[couleur], couleur
+
+
 def test_modes_et_heures(ouvrir):
     f = ouvrir()
     p = f.panneau

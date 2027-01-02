@@ -39,7 +39,8 @@ def lire(chemin: str):
 # --- Pages ------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize('chemin, type_', [
-    ('/', 'text/html'), ('/ordo.css', 'text/css'), ('/ordo.js', 'text/javascript'), ('/ordo.png', 'image/png')])
+    ('/', 'text/html'), ('/ordo.css', 'text/css'), ('/ordo.js', 'text/javascript'), ('/ordo.png', 'image/png'),
+    *((f'/icone-{c}.svg', 'image/svg+xml') for c in ('blanc', 'rouge', 'vert', 'violet', 'noir', 'rose'))])
 def test_fichiers(chemin, type_):
     statut, entetes, corps = demander(chemin)
     assert statut == '200 OK' and entetes['Content-Type'].startswith(type_)

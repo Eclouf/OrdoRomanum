@@ -190,6 +190,7 @@ function afficherJour(jour) {
         ...jour.martyrology.map(t => el('p', {}, t)))] : []));
   $('jour').scrollTop = 0;
   document.title = jour.title + ' – Ordo Romanum';
+  $('logo').src = $('favicon').href = `icone-${(jour.color || 'Rouge').toLowerCase()}.svg`;   // le logo prend la couleur du jour
 }
 
 /* --- Navigation ---------------------------------------------------------------------------- */

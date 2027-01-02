@@ -24,7 +24,6 @@ from views.GUI.liste import Jours, Ligne
 from views.GUI.panneau import Panneau
 from views.GUI.style import Choix, Icone, bouton
 
-ICONE = style.RESSOURCES / 'ordo200x200.png'
 PREMIER, DERNIER = date(donnees.ANNEES[0], 1, 1), date(donnees.ANNEES[-1], 12, 31)
 TAILLES = range(8, 19)      # corps du texte, en points
 SEMAINE, MOIS, ANNEE, LISTE = VUES = ['Semaine', 'Mois', 'Année', 'Liste']
@@ -335,6 +334,7 @@ class Fenetre(QMainWindow):
             self._annoncer('')
             self._montrer_la_vue()
             self.setWindowTitle(f"{self.jour['title']} – Ordo Romanum")
+            self.setWindowIcon(style.logo(self.jour['color']))
             self.panneau.montrer(self.jour)
 
         self.calcul.lancer(calculer, montrer)
@@ -680,7 +680,7 @@ def lancer() -> int:
     application = QApplication(sys.argv[:1])
     application.setStyle('Fusion')              # le même dessin partout ; les couleurs sont dans style.py
     application.setApplicationName('Ordo Romanum')
-    application.setWindowIcon(QIcon(str(ICONE)))
+    application.setWindowIcon(style.logo(None))     # jusqu'au premier jour affiché
     fenetre = Fenetre(QSettings('Eclouf', 'OrdoRomanum'))
     fenetre.show()
     return application.exec()
